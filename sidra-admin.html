@@ -28,7 +28,7 @@ input,select,textarea{width:100%;padding:11px 12px;margin:5px 0 10px;border:1px 
 const SUPABASE_URL="https://pyliahdufrfxfuysojsp.supabase.co";
 const SUPABASE_KEY="sb_publishable_UtyXJM2eeBq7VXGo9ssorg_QC9bTb8q";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const $=id=>document.getElementById(id), esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'":"&#39;"}[c]));
+const $=id=>document.getElementById(id), esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 let user=null,tab="overview",products=[],variants=[],categories=[],orders=[];
 const titles={overview:["نظرة عامة","ملخص حركة المتجر والطلبات"],products:["المنتجات والأسعار","إضافة المنتجات وإدارة الأحجام والأسعار"],categories:["التصنيفات","تنظيم العطور داخل المتجر"],orders:["الطلبات","مراجعة الطلبات وتحديث حالتها"]};
 const say=t=>$("message").textContent=t||"";
