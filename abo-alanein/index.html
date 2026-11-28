@@ -2,7 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#202b31"><meta name="description" content="أبو العنين — إكسسوارات الموبيليا ولوازم النجارة. اختار احتياجك واطلب بسهولة.">
+<meta name="theme-color" content="#202b31">
+<meta name="application-name" content="أبو العنين"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="أبو العنين"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icons/icon.svg"><meta name="description" content="أبو العنين — إكسسوارات الموبيليا ولوازم النجارة. اختار احتياجك واطلب بسهولة.">
 <title>أبو العنين | إكسسوارات الموبيليا ولوازم النجارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Changa:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -36,7 +38,7 @@ footer{background:#202b31;color:#f5f0e7;padding:42px clamp(16px,5vw,70px) 20px}.
 <header><nav class="nav">
 <a class="brand" href="#"><span class="mark" id="storeLogoMark">ع</span><span><strong>أبو العنين</strong><small>إكسسوارات الموبيليا ولوازم النجارة</small></span></a>
 <div class="navlinks"><a href="#home">الرئيسية</a><a href="#catalog">المنتجات</a><a href="#about">عن أبو العنين</a><a href="#contact">تواصل معنا</a></div>
-<div class="actions"><button class="iconbtn" id="cartOpen" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="count" id="cartCount">0</span></button></div>
+<div class="actions"><button class="iconbtn" id="pwaInstallBtn" aria-label="تثبيت التطبيق" title="تثبيت التطبيق" hidden style="width:auto;padding:0 12px;font-size:11px;font-weight:800">تثبيت التطبيق</button><button class="iconbtn" id="cartOpen" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="count" id="cartCount">0</span></button></div>
 </nav></header>
 <main>
 <section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">كل اللي صنايعي الموبيليا محتاجه</div><h1>شغل متقن يبدأ<br>من <span style="color:#d8a77a">تفصيلة صح</span></h1><p>إكسسوارات موبيليا ولوازم نجارة تختارها بسهولة. تصفّح المنتجات، اعرف التفاصيل، وابعت طلبك في دقائق.</p><a class="btn primary" href="#catalog">تصفّح المنتجات <span>←</span></a><div class="hero-stats"><span><b>اختيار أسهل</b>تصفح وابحث بسرعة</span><span><b>طلب مباشر</b>تأكيد الطلب بالتواصل</span><span><b>تواصل سريع</b>واتساب ومتابعة</span></div></div>
@@ -46,7 +48,8 @@ footer{background:#202b31;color:#f5f0e7;padding:42px clamp(16px,5vw,70px) 20px}.
 <section class="section" id="catalog"><div class="section-head"><div><div class="eyebrow">كتالوج أبو العنين</div><h2>اختار اللي محتاجه</h2><p>المنتجات والأسعار المتاحة حاليًا</p></div><div class="searchbar"><input id="search" type="search" placeholder="دور باسم المنتج أو الكود..."></div></div><div class="chips" id="categories"><button class="chip active" data-id="all">كل المنتجات</button></div><div class="products" id="products"><div class="empty">بنجهّزلك المنتجات...</div></div></section>
 <section class="cta" id="about"><div><h2>مش لاقي القطعة اللي بتدور عليها؟</h2><p>كلمنا على واتساب وابعت صورة أو اسم القطعة، وهنساعدك توصل للمطلوب.</p></div><a class="btn dark" href="https://wa.me/201024509357" target="_blank" rel="noopener">تواصل على واتساب ↗</a></section>
 </main>
-<footer id="contact"><div class="footrow"><div><div class="footbrand">أبو العنين</div><p>إكسسوارات الموبيليا ولوازم النجارة. هدفنا نسهّل عليك الوصول للقطعة المناسبة ونخلّي الطلب والمتابعة أوضح وأسرع.</p></div><div class="footlinks"><a href="#home">الرئيسية</a><a href="#catalog">المنتجات</a><a href="https://www.facebook.com/share/156uanoCLTN/" target="_blank" rel="noopener">فيسبوك</a><a href="https://wa.me/201024509357" target="_blank" rel="noopener">واتساب</a></div></div><div class="copyright">© <span id="year"></span> أبو العنين — جميع الحقوق محفوظة</div></footer>
+<section class="section" id="facebook-showcase" style="padding:28px clamp(16px,5vw,70px) 55px"><div class="section-head" style="margin-bottom:18px"><div><span class="eyebrow">من صفحة أبو العنين</span><h2>آخر الصور والمنشورات والفيديوهات</h2><p class="muted">محتوى الصفحة الرسمي — يظهر مباشرة من فيسبوك لحين استيراد ملفات الصور والفيديوهات إلى المتجر.</p></div><a class="btn light" href="https://www.facebook.com/61579748824164/" target="_blank" rel="noopener">فتح صفحة فيسبوك ↗</a></div><div style="max-width:900px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;overflow:hidden"><iframe title="صفحة أبو العنين على فيسبوك" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2F61579748824164%2F&tabs=timeline%2Cvideos&width=850&height=720&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true" width="100%" height="720" style="border:0;overflow:hidden;max-width:100%" scrolling="no" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div></section>
+<footer id="contact"><div class="footrow"><div><div class="footbrand">أبو العنين</div><p>إكسسوارات الموبيليا ولوازم النجارة. هدفنا نسهّل عليك الوصول للقطعة المناسبة ونخلّي الطلب والمتابعة أوضح وأسرع.</p></div><div class="footlinks"><a href="#home">الرئيسية</a><a href="#catalog">المنتجات</a><a href="https://www.facebook.com/61579748824164/" target="_blank" rel="noopener">فيسبوك</a><a href="https://wa.me/201024509357" target="_blank" rel="noopener">واتساب</a></div></div><div class="copyright">© <span id="year"></span> أبو العنين — جميع الحقوق محفوظة</div></footer>
 <div class="backdrop" id="backdrop"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h2>سلة مشترياتك</h2><button class="close" id="cartClose">×</button></div><div class="cartitems" id="cartItems"></div><div class="cartbottom"><div class="total"><span>الإجمالي</span><span id="cartTotal">0 ج.م</span></div><button class="btn primary" id="checkout">إتمام الطلب ←</button></div></aside>
 <div class="modalback" id="modalBack"></div><section class="modal" id="checkoutModal"><button class="close" id="modalClose" style="float:left">×</button><h2>بيانات الطلب</h2><p>املأ بياناتك وهنراجع الطلب ونتواصل معاك لتأكيد السعر والتوصيل.</p><form id="checkoutForm"><div class="formgrid"><div class="field"><label>الاسم بالكامل *</label><input name="name" required minlength="2" maxlength="120" autocomplete="name"></div><div class="field"><label>رقم الموبايل *</label><input name="phone" required inputmode="tel" minlength="8" maxlength="20" autocomplete="tel"></div><div class="field"><label>المحافظة</label><input name="governorate" autocomplete="address-level1"></div><div class="field"><label>البريد الإلكتروني</label><input name="email" type="email" autocomplete="email"></div><div class="field full"><label>العنوان بالتفصيل *</label><input name="address" required minlength="5" autocomplete="street-address"></div><div class="field full"><label>ملاحظات على الطلب</label><textarea name="notes" maxlength="1000"></textarea></div></div><div class="hint">مش هيتم خصم أي مبلغ أونلاين. الطلب هيتسجل وهنكلمك لتأكيد التفاصيل وطريقة الدفع والتوصيل.</div><button class="btn primary" id="submitOrder" type="submit">تأكيد وإرسال الطلب</button></form></section>
 <div class="toast" id="toast"></div>
@@ -88,6 +91,25 @@ $("checkout").onclick=()=>{if(!cart.length)return toast("السلة فاضية")
 $("checkoutForm").addEventListener("submit",async e=>{e.preventDefault();if(!cart.length)return toast("السلة فاضية");const btn=$("submitOrder");btn.disabled=true;btn.textContent="جاري تسجيل الطلب...";const f=new FormData(e.target),customer={name:f.get("name"),phone:f.get("phone"),governorate:f.get("governorate"),email:f.get("email"),address:f.get("address"),notes:f.get("notes")},items=cart.map(x=>({variant_id:x.variant_id,quantity:x.quantity}));let waWindow=null;try{waWindow=window.open("about:blank","_blank");const {data,error}=await db.rpc("abo_alanein_place_order",{p_customer:customer,p_items:items});if(error)throw error;const result=Array.isArray(data)?data[0]:data;const msg="أهلاً أبو العنين، سجلت طلب جديد رقم #"+result.order_number+"\nالاسم: "+customer.name+"\nالهاتف: "+customer.phone+"\nالإجمالي: "+money(result.total)+"\n\n"+cart.map(x=>x.name+" ("+x.option+") × "+x.quantity).join("\n");cart=[];saveCart();e.target.reset();modal(false);toast("تم تسجيل طلبك بنجاح — رقم "+result.order_number);if(waWindow)waWindow.location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);else toast("تم تسجيل الطلب. افتح واتساب للتواصل معنا.")}catch(err){if(waWindow)waWindow.close();console.error(err);toast(err.message||"حصلت مشكلة، حاول تاني أو كلمنا")}finally{btn.disabled=false;btn.textContent="تأكيد وإرسال الطلب"}});
 $("year").textContent=new Date().getFullYear();
 loadStoreBranding().catch(console.error);
+
+// PWA: install prompt + service worker. Checkout and live inventory still require connectivity.
+let deferredInstallPrompt=null;
+const installBtn=$("pwaInstallBtn");
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();deferredInstallPrompt=event;
+ if(installBtn)installBtn.hidden=false;
+});
+installBtn?.addEventListener("click",async()=>{
+ if(!deferredInstallPrompt)return;
+ deferredInstallPrompt.prompt();
+ await deferredInstallPrompt.userChoice;
+ deferredInstallPrompt=null;installBtn.hidden=true;
+});
+window.addEventListener("appinstalled",()=>{if(installBtn)installBtn.hidden=true;toast("تم تثبيت تطبيق أبو العنين")});
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(err=>console.warn("PWA service worker:",err)));
+}
+
 loadCatalog().catch(err=>{$("products").innerHTML='<div class="empty">تعذر تحميل الكتالوج حاليًا. تقدر تطلب المساعدة مباشرة على <a href="https://wa.me/'+WA+'" style="color:var(--wood);font-weight:800">واتساب</a>.</div>';console.error(err)});
 </script>
 </body></html>

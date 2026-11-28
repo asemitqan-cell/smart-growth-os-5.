@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#202b31"/>
+<rect x="22" y="22" width="468" height="468" rx="96" fill="none" stroke="#c28c5b" stroke-width="8"/>
+<path d="M126 345V167h62v178zm99 0V167h62v178zm99 0V167h62v178z" fill="#e9bd91" opacity=".16"/>
+<text x="256" y="325" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="255" font-weight="800" fill="#e9bd91">ع</text>
+<path d="M110 390h292" stroke="#c28c5b" stroke-width="12" stroke-linecap="round"/>
+</svg>
