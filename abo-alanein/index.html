@@ -39,7 +39,7 @@ footer{background:#2b1d14;color:#f5f0e7;padding:42px clamp(16px,5vw,70px) 20px}.
 .abu-title{text-align:center;opacity:0;animation:aIn .8s 4.2s both}
 .abu-title h1{margin:0;font:800 clamp(34px,9vw,52px) Changa,Cairo}.abu-title p{margin:4px 0 0;color:#e0c3a3;font-size:13px}
 #abuEnter{margin-top:16px;border:1px solid #e2b78f;border-radius:999px;padding:12px 30px;background:linear-gradient(120deg,#c28c5b,#98613d);color:#fff;font-weight:800;opacity:0;animation:aIn .6s 4.7s both}
-#abuSkip{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;border:1px solid #ffffff40;border-radius:99px;background:#0003;color:#eee;padding:6px 14px;font-size:12px}
+#abuIntro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#abuIntro video{transition:filter 1s,transform 1.4s}#abuIntro.hasvid .abu-stage{display:none}#abuIntro.hasvid .abu-title,#abuIntro.hasvid #abuEnter{animation:none;opacity:0;position:relative;z-index:1;transition:opacity .9s;text-shadow:0 2px 18px #000a}#abuIntro.hasvid.vdone video{filter:blur(14px) brightness(.5);transform:scale(1.1)}#abuIntro.hasvid.vdone .abu-title,#abuIntro.hasvid.vdone #abuEnter{opacity:1}#abuSkip{z-index:2;position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;border:1px solid #ffffff40;border-radius:99px;background:#0003;color:#eee;padding:6px 14px;font-size:12px}
 .sw{animation:saw .34s ease-in-out .3s 5,aOut .3s 2.1s forwards;transform-box:fill-box}
 .cut{transform-origin:50% 0;transform-box:fill-box;animation:grow 1.7s .3s both}
 .pl{animation:pOut .5s 2.2s forwards}.dust i{animation:fall 1s ease-in both}
@@ -73,7 +73,7 @@ footer{background:#2b1d14;color:#f5f0e7;padding:42px clamp(16px,5vw,70px) 20px}.
 <body>
 
 <div id="abuIntro" role="dialog" aria-modal="true" aria-label="أبو العنين">
-<button id="abuSkip" type="button">تخطي</button>
+<video id="abuVid" class="hidden" muted playsinline preload="auto" src="assets/intro.mp4"></video><button id="abuSkip" type="button">تخطي</button>
 <svg class="abu-stage" viewBox="0 0 400 290" aria-hidden="true"><defs>
 <filter id="wd" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .3" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .3 0 0 0 0 .16 0 0 0 0 .07 0 0 0 1.5 -.45" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gg"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gg"/></feMerge></filter>
 <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a672"/><stop offset="1" stop-color="#a56e43"/></linearGradient>
@@ -178,7 +178,7 @@ loadCatalog().catch(err=>{useLocal();renderCategories();renderProducts();console
 </script>
 <nav class="bnav"><a href="#home"><svg viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9H3z"/></svg>الرئيسية</a><a href="#catalog"><svg viewBox="0 0 24 24"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg>المنتجات</a><a href="#" id="bnCart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 9H6"/></svg>السلة</a><a href="#social"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>تواصل</a></nav><script>(()=>{const i=document.getElementById("abuIntro");if(!i)return;let c=0;const go=()=>{if(c)return;c=1;try{sessionStorage.setItem("abuSeen","1")}catch{}i.classList.add("is-leaving");setTimeout(()=>i.remove(),800)};
 try{if(sessionStorage.getItem("abuSeen"))return i.remove()}catch{}
-document.getElementById("abuEnter").onclick=go;document.getElementById("abuSkip").onclick=go;setTimeout(go,8000)})();
+document.getElementById("abuEnter").onclick=go;document.getElementById("abuSkip").onclick=go;const t=setTimeout(go,8000),v=document.getElementById("abuVid");if(v){v.addEventListener("canplay",()=>{clearTimeout(t);i.classList.add("hasvid");v.classList.remove("hidden");v.play().catch(go);setTimeout(go,20000)},{once:true});v.addEventListener("ended",()=>{i.classList.add("vdone");setTimeout(go,5000)})}})();
 document.getElementById("bnCart")?.addEventListener("click",e=>{e.preventDefault();openCart(true)});
 let dip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;$("installBtn").classList.remove("hidden")});
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;if(ios)$("installBtn").classList.remove("hidden");
