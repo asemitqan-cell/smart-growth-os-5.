@@ -47,9 +47,63 @@ footer{background:#202b31;color:#f5f0e7;padding:42px clamp(16px,5vw,70px) 20px}.
 @media(max-width:620px){.facebook-tab{width:43px;height:52px;top:auto;bottom:108px;transform:none}.facebook-drawer{padding:12px}.fb-posts-track>*{flex-basis:84vw}}
 @media(prefers-reduced-motion:reduce){.facebook-backdrop,.facebook-drawer{transition:none}}
 
+
+/* أبو العنين — cinematic first-visit intro */
+.intro-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#3b4949 0%,#202b31 58%,#11191d 100%);color:#f8f3eb;isolation:isolate}
+.intro-screen.hide{animation:introExit .85s ease forwards;pointer-events:none}
+.intro-grain{position:absolute;inset:0;opacity:.12;background-image:radial-gradient(#d8a77a 1px,transparent 1px);background-size:19px 19px}
+.intro-stage{position:relative;width:min(760px,94vw);height:min(570px,82vh);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.intro-kicker{font-size:11px;letter-spacing:3px;color:#d8a77a;opacity:0;animation:introText .6s .2s forwards}
+.intro-workbench{position:relative;width:min(560px,88vw);height:260px;margin:24px 0 8px}
+.intro-board{position:absolute;left:9%;right:9%;bottom:25px;height:70px;border-radius:8px;background:repeating-linear-gradient(4deg,#98613c 0 7px,#ad7549 8px 13px,#855333 14px 16px);box-shadow:0 20px 35px #0008;transform:perspective(500px) rotateX(7deg)}
+.intro-board:after{content:"";position:absolute;inset:8px;border:1px solid #e2b17c55;border-radius:4px}
+.intro-hammer{position:absolute;width:175px;height:175px;left:19%;top:2px;transform-origin:75% 82%;animation:hammerHit 1.45s .35s cubic-bezier(.4,0,.2,1) 2}
+.intro-hammer svg{width:100%;height:100%;filter:drop-shadow(0 12px 8px #0008)}
+.intro-impact{position:absolute;left:32%;bottom:89px;width:8px;height:8px;border-radius:50%;background:#f4c48d;box-shadow:0 0 0 0 #f4c48d;opacity:0;animation:impact .15s 1.18s,impact .15s 2.63s}
+.intro-saw{position:absolute;width:190px;height:190px;right:13%;top:37px;opacity:0;transform:translateY(30px) scale(.8);animation:sawEnter .6s 3.15s forwards}
+.intro-saw svg{width:100%;height:100%;filter:drop-shadow(0 12px 12px #0009)}
+.intro-saw-blade{transform-origin:100px 100px;animation:sawSpin .65s linear 3.65s 4}
+.intro-chip{position:absolute;width:9px;height:18px;background:#d6a06b;border-radius:2px;opacity:0}
+.intro-chip.c1{left:29%;bottom:94px;animation:chipFly .9s 1.18s ease-out forwards}
+.intro-chip.c2{left:34%;bottom:94px;animation:chipFly .85s 1.2s ease-out forwards;--chip-x:34px}
+.intro-chip.c3{right:32%;bottom:94px;animation:chipFly .8s 3.8s ease-out forwards;--chip-x:-28px}
+.intro-chip.c4{right:28%;bottom:94px;animation:chipFly .9s 3.9s ease-out forwards;--chip-x:25px}
+.intro-brand{display:flex;align-items:center;gap:14px;margin-top:0;opacity:0;transform:translateY(18px);animation:brandReveal .8s 4.55s forwards}
+.intro-mark{width:62px;height:62px;border:1px solid #d8a77a88;border-radius:17px;display:grid;place-items:center;background:#ffffff0b;color:#e5b783;font:800 36px Changa;box-shadow:0 0 35px #c28c5b25}
+.intro-brand strong{display:block;font:800 clamp(30px,6vw,48px)/1.2 Changa;color:#fff}
+.intro-brand small{display:block;color:#d4b18e;font-size:10px;letter-spacing:1px;margin-top:4px}
+.intro-tagline{margin-top:15px;color:#c9d0cb;font-size:12px;opacity:0;animation:introText .6s 5.2s forwards}
+.intro-skip{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:22px;border:1px solid #ffffff55;border-radius:30px;padding:9px 18px;background:#ffffff12;color:#fff;font-size:11px;backdrop-filter:blur(8px)}
+@keyframes hammerHit{0%,35%,100%{transform:rotate(-38deg)}48%,58%{transform:rotate(17deg)}68%{transform:rotate(-8deg)}}
+@keyframes impact{0%{opacity:1;box-shadow:0 0 0 0 #f4c48d}100%{opacity:0;box-shadow:0 0 0 36px #f4c48d00}}
+@keyframes sawEnter{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sawSpin{to{transform:rotate(1440deg)}}
+@keyframes chipFly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--chip-x, -22px),-95px) rotate(210deg)}}
+@keyframes brandReveal{to{opacity:1;transform:translateY(0)}}
+@keyframes introText{to{opacity:1}}
+@keyframes introExit{to{opacity:0;visibility:hidden}}
+@media(max-width:520px){.intro-workbench{height:220px}.intro-hammer{width:145px;height:145px;left:12%}.intro-saw{width:155px;height:155px;right:8%;top:35px}.intro-board{bottom:20px;height:62px}.intro-brand{gap:10px}.intro-mark{width:53px;height:53px;font-size:31px}}
+@media(prefers-reduced-motion:reduce){.intro-hammer,.intro-impact,.intro-saw,.intro-saw-blade,.intro-chip,.intro-brand,.intro-kicker,.intro-tagline{animation-duration:.01ms!important;animation-delay:0ms!important}}
+
 </style>
 </head>
 <body>
+
+<div class="intro-screen" id="aboIntro" aria-label="افتتاحية أبو العنين">
+ <div class="intro-grain"></div><div class="intro-stage">
+  <div class="intro-kicker">CRAFTED WITH PRECISION</div>
+  <div class="intro-workbench" aria-hidden="true">
+   <div class="intro-board"></div>
+   <div class="intro-hammer"><svg viewBox="0 0 180 180" fill="none"><path d="M94 69 130 105" stroke="#c58a55" stroke-width="19" stroke-linecap="round"/><path d="m119 94 16 16-9 9-16-16" fill="#80502f"/><path d="m39 33 18-18 56 56-18 18z" fill="#d6d0c4" stroke="#f2dfc5" stroke-width="4"/><path d="m29 27 25-25 17 17-25 25z" fill="#a96f43" stroke="#e0b07e" stroke-width="4"/></svg></div>
+   <div class="intro-impact"></div>
+   <div class="intro-saw"><svg viewBox="0 0 200 200" fill="none"><g class="intro-saw-blade"><circle cx="100" cy="100" r="69" fill="#aeb8b4" stroke="#e3c49f" stroke-width="5"/><circle cx="100" cy="100" r="57" stroke="#56615e" stroke-width="3" stroke-dasharray="4 5"/><path d="M100 36 111 67 100 78 89 67zM164 100 133 111 122 100 133 89zM100 164 89 133 100 122 111 133zM36 100 67 89 78 100 67 111z" fill="#56615e"/><circle cx="100" cy="100" r="17" fill="#202b31" stroke="#d8a77a" stroke-width="5"/></g><path d="M35 153 12 177h176l-23-24" fill="#805333" stroke="#d8a77a" stroke-width="4"/><path d="M48 153h104" stroke="#f0d2ad" stroke-width="3"/></svg></div>
+   <i class="intro-chip c1"></i><i class="intro-chip c2"></i><i class="intro-chip c3"></i><i class="intro-chip c4"></i>
+  </div>
+  <div class="intro-brand"><span class="intro-mark">ع</span><span><strong>أبو العنين</strong><small>إكسسوارات الموبيليا ولوازم النجارة</small></span></div>
+  <div class="intro-tagline">من أول طرقة... تبدأ الحكاية</div>
+ </div>
+ <button class="intro-skip" id="aboIntroSkip" type="button">تخطي المقدمة ←</button>
+</div>
 <div class="topline">أهلاً بيك في <b>أبو العنين</b> — إكسسوارات موبيليا ولوازم نجارة</div>
 <header><nav class="nav">
 <a class="brand" href="#"><span class="mark" id="storeLogoMark">ع</span><span><strong>أبو العنين</strong><small>إكسسوارات الموبيليا ولوازم النجارة</small></span></a>
@@ -109,6 +163,30 @@ $("facebookOpen").addEventListener("click",()=>toggleFacebookDrawer(true));
 $("facebookClose").addEventListener("click",()=>toggleFacebookDrawer(false));
 facebookBackdrop.addEventListener("click",()=>toggleFacebookDrawer(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleFacebookDrawer(false)});
+
+
+(function(){
+ const intro=document.getElementById("aboIntro");
+ if(!intro)return;
+ const key="abo-alanein-intro-seen-v1";
+ const force=new URLSearchParams(location.search).get("intro")==="1";
+ let seen=false;try{seen=localStorage.getItem(key)==="1"}catch{}
+ if(seen&&!force){intro.remove();return}
+ document.body.style.overflow="hidden";
+ let closed=false;
+ const close=()=>{
+  if(closed)return;closed=true;
+  if(!force){try{localStorage.setItem(key,"1")}catch{}}
+  intro.classList.add("hide");
+  setTimeout(()=>{intro.remove();document.body.style.overflow=""},900);
+ };
+ document.getElementById("aboIntroSkip").addEventListener("click",close);
+ const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const duration=reduce?1400:6600;
+ const timer=setTimeout(close,duration);
+ intro.addEventListener("click",e=>{if(e.target===intro)close()});
+ window.addEventListener("pagehide",()=>clearTimeout(timer),{once:true});
+})();
 
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
 function saveCart(){localStorage.setItem("abo-alanein-cart",JSON.stringify(cart));renderCart()}
