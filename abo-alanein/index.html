@@ -85,9 +85,31 @@ footer{background:#202b31;color:#f5f0e7;padding:42px clamp(16px,5vw,70px) 20px}.
 @media(max-width:520px){.intro-workbench{height:220px}.intro-hammer{width:145px;height:145px;left:12%}.intro-saw{width:155px;height:155px;right:8%;top:35px}.intro-board{bottom:20px;height:62px}.intro-brand{gap:10px}.intro-mark{width:53px;height:53px;font-size:31px}}
 @media(prefers-reduced-motion:reduce){.intro-hammer,.intro-impact,.intro-saw,.intro-saw-blade,.intro-chip,.intro-brand,.intro-kicker,.intro-tagline{animation-duration:.01ms!important;animation-delay:0ms!important}}
 
+
+/* Short photographic brand entrance */
+.brand-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#202b31;color:#fff;isolation:isolate;opacity:1;transition:opacity .55s ease}
+.brand-intro.is-leaving{opacity:0;pointer-events:none}
+.brand-intro-photo{position:absolute;inset:-3%;background-position:center;background-size:cover;transform:scale(1.08);animation:introPhotoMove 3s ease-out forwards;filter:saturate(.92)}
+.brand-intro:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111a1dd9,#111a1d78 48%,#111a1d9c),linear-gradient(0deg,#111a1d66,transparent 60%)}
+.brand-intro-content{position:relative;z-index:1;text-align:center;padding:24px;animation:introContentIn .65s .12s both}
+.brand-intro-kicker{font-size:10px;letter-spacing:3px;color:#e0b17e;margin-bottom:15px}
+.brand-intro-name{font:800 clamp(42px,9vw,76px)/1.1 Changa;color:#fff;text-shadow:0 5px 25px #0008}
+.brand-intro-rule{width:66px;height:3px;background:#c28c5b;margin:17px auto}
+.brand-intro-line{font-size:clamp(12px,2.5vw,16px);color:#f1e8dc;letter-spacing:.3px}
+.brand-intro-skip{position:absolute;z-index:2;top:calc(20px + env(safe-area-inset-top));left:20px;border:1px solid #ffffff75;border-radius:30px;padding:8px 16px;background:#111a1d66;color:white;font-size:11px;backdrop-filter:blur(8px)}
+@keyframes introPhotoMove{to{transform:scale(1)}}
+@keyframes introContentIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.brand-intro-photo,.brand-intro-content{animation:none}}
+
 </style>
 </head>
 <body>
+
+<div class="brand-intro" id="aboIntro">
+ <div class="brand-intro-photo" id="aboIntroPhoto"></div>
+ <div class="brand-intro-content"><div class="brand-intro-kicker">إكسسوارات الموبيليا ولوازم النجارة</div><div class="brand-intro-name">أبو العنين</div><div class="brand-intro-rule"></div><div class="brand-intro-line">كل تفصيلة بتفرق</div></div>
+ <button class="brand-intro-skip" id="aboIntroSkip" type="button">تخطي ←</button>
+</div>
 
 <div class="intro-screen" id="aboIntro" aria-label="افتتاحية أبو العنين">
  <div class="intro-grain"></div><div class="intro-stage">
@@ -139,7 +161,7 @@ async function loadStoreBranding(){
  const files=data.filter(x=>x.name&&!x.name.startsWith("."));
  if(!files.length)return;
  const host=$("heroSlider");if(!host)return;
- const urls=files.map(x=>MEDIA.getPublicUrl("slides/"+x.name).data.publicUrl);
+ const urls=files.map(x=>MEDIA.getPublicUrl("slides/"+x.name).data.publicUrl); const introPhoto=$("aboIntroPhoto"); if(introPhoto&&urls[0]) introPhoto.style.backgroundImage="url("+urls[0]+")";
  host.innerHTML='<div class="hero-slider-track" id="heroSliderTrack">'+urls.map((u,n)=>'<img src="'+esc(u)+'" alt="صورة من منتجات أبو العنين" draggable="false" loading="'+(n===0?"eager":"lazy")+'">').join("")+'</div>'+(urls.length>1?'<div class="slider-dots">'+urls.map((_,n)=>'<button type="button" class="slider-dot '+(n===0?"active":"")+'" data-slide="'+n+'" aria-label="الصورة '+(n+1)+'"></button>').join("")+'</div>':"");
  if(urls.length>1){
   const track=host.querySelector("#heroSliderTrack");let current=0,startX=0,dragX=0,dragging=false,autoTimer=null;
@@ -186,6 +208,19 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleFacebookDrawer
  const timer=setTimeout(close,duration);
  intro.addEventListener("click",e=>{if(e.target===intro)close()});
  window.addEventListener("pagehide",()=>clearTimeout(timer),{once:true});
+})();
+
+
+(function(){
+ const intro=document.getElementById("aboIntro");if(!intro)return;
+ const force=new URLSearchParams(location.search).get("intro")==="1";
+ let seen=false;try{seen=localStorage.getItem("abo-alanein-intro-seen-v2")==="1"}catch{}
+ if(seen&&!force){intro.remove();return}
+ document.body.style.overflow="hidden";let closed=false;
+ const close=()=>{if(closed)return;closed=true;if(!force){try{localStorage.setItem("abo-alanein-intro-seen-v2","1")}catch{}}
+ intro.classList.add("is-leaving");setTimeout(()=>{intro.remove();document.body.style.overflow=""},600)};
+ document.getElementById("aboIntroSkip").addEventListener("click",close);
+ setTimeout(close,2600);
 })();
 
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
