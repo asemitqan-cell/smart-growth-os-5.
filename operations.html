@@ -32,6 +32,47 @@ table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:13px 15p
 .empty{padding:30px;text-align:center;color:var(--muted)}.formcard button{width:100%;margin-top:14px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.msg{min-height:26px;color:var(--gold);line-height:1.7;overflow-wrap:anywhere}.hidden{display:none!important}.pill{display:inline-block;border-radius:30px;padding:5px 10px;background:var(--green2);color:#087e68;font-size:12px;font-weight:700}#message{margin:0 0 10px}
 @media(max-width:900px){.shell{grid-template-columns:1fr}aside{position:relative;top:auto;height:auto;padding:12px 14px}nav{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}main{padding:20px 15px}.layout{grid-template-columns:1fr}.top,header{padding:12px 16px}}
 @media(max-width:560px){.top,header{align-items:flex-start;flex-wrap:wrap}.top>div:last-child,header>div:last-child{width:100%;display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.top a{margin:0}.brand{font-size:18px}h1{font-size:23px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card,.formcard{padding:14px}.metric{font-size:24px}.row2{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button,nav a{font-size:12px;padding:10px 9px}}
+
+/* Premium operations workspace */
+:root{--bg:#f1f5f8;--panel:#ffffff;--line:#e3eaf0;--txt:#17283d;--muted:#738399;--green:#078c76;--green2:#e2f6f0;--navy:#10243a;--gold:#b98222;--shadow:0 14px 36px rgba(16,36,58,.065)}
+body{background:radial-gradient(circle at 88% 0%,#e7f5f1 0,transparent 28%),var(--bg)}
+#auth{border:1px solid #e4ebf1;border-radius:24px;box-shadow:0 28px 80px rgba(16,36,58,.14);padding:38px;position:relative;overflow:hidden}
+#auth:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#078c76,#58c9ad,#d2ae65)}
+#auth .brand{font-size:27px;letter-spacing:-.7px}
+#auth h2{font-size:20px}
+.top,header{padding:16px clamp(16px,3vw,34px);box-shadow:0 5px 22px rgba(16,36,58,.035);border-bottom-color:#e8eef3}
+.brand{letter-spacing:-.7px}
+.brand:before{border-radius:12px;width:38px;height:38px;box-shadow:0 7px 16px #0e9f8235}
+.shell{grid-template-columns:270px minmax(0,1fr)}
+aside{background:linear-gradient(180deg,#10243a,#142f49);box-shadow:inset -1px 0 #ffffff0a}
+nav{gap:7px}
+nav button{border:1px solid transparent}
+nav button:before{content:"";width:7px;height:7px;border-radius:50%;background:#64839e;flex:0 0 7px}
+nav button.active{background:linear-gradient(90deg,#1c4a5b,#1a3c53);border-color:#2b5c69;box-shadow:inset -3px 0 #4ed1b1}
+nav button.active:before{background:#54d8b8;box-shadow:0 0 0 4px #54d8b820}
+nav a.nav-link{border-radius:12px}
+main{padding-top:34px}
+.toolbar{margin-bottom:25px}
+h1{font-size:29px;letter-spacing:-.5px}
+.grid{gap:16px}
+.card,.formcard{border-radius:18px;box-shadow:var(--shadow);border-color:#e7edf2;transition:transform .2s ease,box-shadow .2s ease}
+.grid>.card:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(20,42,66,.09)}
+.metric{font-size:32px;letter-spacing:-1px}
+.layout{gap:20px}
+.formcard{padding:22px}
+.formcard h2,.card h2{font-size:17px}
+input,textarea,select{border-color:#dce5ed;border-radius:11px}
+button{border-radius:11px;box-shadow:0 4px 10px rgba(7,140,118,.08)}
+button.secondary{box-shadow:none}
+.list{border-radius:16px}
+th{background:#f4f8fa;color:#52677d}
+td{padding-top:14px;padding-bottom:14px}
+tbody tr:hover{background:#f4fbf8}
+.pill{padding:6px 11px}
+#message{padding:4px 0}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{border-radius:0 0 16px 16px;box-shadow:none}nav{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding-top:22px}}
+@media(max-width:560px){#auth{margin:5vh 14px;padding:26px}.shell{padding-bottom:20px}aside{border-radius:0 0 14px 14px}.top,header{box-shadow:0 3px 14px #10243a0a}h1{font-size:23px}.metric{font-size:25px}}
+
 </style></head>
 <body>
 <section id="auth"><div class="brand">Smart Growth OS</div><p class="muted">مركز إدارة المشاريع والعملاء والاشتراكات</p><h2 style="margin-top:24px">تسجيل الدخول</h2>
