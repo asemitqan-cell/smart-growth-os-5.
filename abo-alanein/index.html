@@ -181,8 +181,8 @@ try{if(sessionStorage.getItem("abuSeen"))return i.remove()}catch{}
 document.getElementById("abuEnter").onclick=go;document.getElementById("abuSkip").onclick=go;const t=setTimeout(go,8000),v=document.getElementById("abuVid");if(v){v.addEventListener("canplay",()=>{clearTimeout(t);i.classList.add("hasvid");v.classList.remove("hidden");v.play().catch(go);setTimeout(go,20000)},{once:true});v.addEventListener("ended",()=>{i.classList.add("vdone");setTimeout(go,5000)})}})();
 document.getElementById("bnCart")?.addEventListener("click",e=>{e.preventDefault();openCart(true)});
 let dip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;$("installBtn").classList.remove("hidden")});
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;if(ios)$("installBtn").classList.remove("hidden");
-$("installBtn").onclick=async()=>{if(dip){dip.prompt();await dip.userChoice;dip=null;$("installBtn").classList.add("hidden")}else toast("من زر المشاركة اختار: إضافة إلى الشاشة الرئيسية")};
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;if(!matchMedia("(display-mode: standalone)").matches&&!navigator.standalone)$("installBtn").classList.remove("hidden");
+$("installBtn").onclick=async()=>{if(dip){dip.prompt();await dip.userChoice;dip=null;$("installBtn").classList.add("hidden")}else toast(ios?"من زر المشاركة (⬆) اختار: إضافة إلى الشاشة الرئيسية":"من قائمة المتصفح (⋮) اختار: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية")};
 addEventListener("appinstalled",()=>$("installBtn").classList.add("hidden"));
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script></body></html>
