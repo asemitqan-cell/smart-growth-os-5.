@@ -107,7 +107,7 @@ async function loadStoreBranding(){
  const files=data.filter(x=>x.name&&!x.name.startsWith("."));
  if(!files.length)return;
  const host=$("heroSlider");if(!host)return;
- const urls=files.map(x=>MEDIA.getPublicUrl("slides/"+x.name).data.publicUrl); const introPhoto=$("aboIntroPhoto"); if(introPhoto&&urls[0]) introPhoto.style.backgroundImage="url("+urls[0]+")";
+ const urls=files.map(x=>MEDIA.getPublicUrl("slides/"+x.name).data.publicUrl); const introPhoto=$("aboIntroPhoto"); if(introPhoto) introPhoto.style.backgroundImage="url(\"./abo-intro.webp\")";
  host.innerHTML='<div class="hero-slider-track" id="heroSliderTrack">'+urls.map((u,n)=>'<img src="'+esc(u)+'" alt="صورة من منتجات أبو العنين" draggable="false" loading="'+(n===0?"eager":"lazy")+'">').join("")+'</div>'+(urls.length>1?'<div class="slider-dots">'+urls.map((_,n)=>'<button type="button" class="slider-dot '+(n===0?"active":"")+'" data-slide="'+n+'" aria-label="الصورة '+(n+1)+'"></button>').join("")+'</div>':"");
  if(urls.length>1){
   const track=host.querySelector("#heroSliderTrack");let current=0,startX=0,dragX=0,dragging=false,autoTimer=null;
