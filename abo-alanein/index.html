@@ -31,9 +31,43 @@ footer{background:#202b31;color:#f5f0e7;padding:42px clamp(16px,5vw,70px) 20px}.
 .backdrop{position:fixed;inset:0;background:#111a1dc4;z-index:50;opacity:0;pointer-events:none;transition:.25s}.backdrop.open{opacity:1;pointer-events:auto}.drawer{position:fixed;z-index:51;top:0;left:0;height:100dvh;width:min(440px,100%);background:var(--paper);transform:translateX(-105%);transition:.3s;padding:22px;display:flex;flex-direction:column}.drawer.open{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.drawer-head h2{font:800 23px Changa;margin:0}.close{border:0;background:transparent;font-size:25px;color:var(--ink)}.cartitems{overflow:auto;flex:1}.cartline{display:grid;grid-template-columns:64px 1fr auto;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}.cartthumb{width:64px;height:64px;background:#ece4d8;border-radius:9px;overflow:hidden}.cartthumb img{width:100%;height:100%;object-fit:cover}.cartline b{font-size:12px}.cartline small{display:block;font-size:10px;color:var(--muted)}.qty{display:flex;align-items:center;gap:8px;margin-top:7px}.qty button{width:24px;height:24px;border:1px solid var(--line);background:white;border-radius:6px}.remove{border:0;background:none;color:#a55;font-size:10px}.cartbottom{border-top:1px solid var(--line);padding-top:14px}.total{display:flex;justify-content:space-between;font-weight:900;margin-bottom:13px}.cartbottom .btn{width:100%}.modalback{position:fixed;inset:0;background:#111a1dc4;z-index:60;opacity:0;pointer-events:none;transition:.2s}.modalback.open{opacity:1;pointer-events:auto}.modal{position:fixed;z-index:61;top:50%;left:50%;transform:translate(-50%,-46%) scale(.98);width:min(550px,calc(100% - 24px));max-height:92dvh;overflow:auto;background:var(--paper);border-radius:16px;padding:24px;opacity:0;pointer-events:none;transition:.2s}.modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}.modal h2{font:800 25px Changa;margin:0}.modal>p{font-size:11px;color:var(--muted);line-height:1.8}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:10px;margin-bottom:5px;color:#596463}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:white;padding:11px;outline:none;font-size:12px}.field input:focus,.field textarea:focus{border-color:var(--wood)}.field.full{grid-column:1/-1}.field textarea{min-height:65px;resize:vertical}.modal .btn{width:100%;margin-top:14px}.hint{font-size:10px;background:#efe8dc;padding:10px;border-radius:8px;color:#68706c;line-height:1.8;margin-top:12px}.toast{position:fixed;z-index:100;bottom:20px;right:50%;transform:translate(50%,15px);background:var(--ink);color:white;border-radius:9px;padding:12px 18px;font-size:11px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(50%,0)}
 @media(max-width:900px){.navlinks{display:none}.menu{display:grid}.hero{grid-template-columns:1fr .55fr}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.product-media{height:180px}}
 @media(max-width:620px){.nav{height:68px}.brand strong{font-size:21px}.brand small{font-size:8px}.mark{width:42px;height:42px}.hero{grid-template-columns:1fr;padding-top:44px;padding-bottom:35px;min-height:0}.hero-art{display:block;min-height:0;margin-top:12px}.hero-slider{height:210px;width:100%;max-width:420px;margin:auto}.hero h1{font-size:39px}.hero-stats{gap:15px}.trust{padding:16px 10px;gap:4px}.trust-item{gap:6px;justify-content:flex-start}.trust-icon{width:32px;height:32px}.trust-item b{font-size:10px}.trust-item small{font-size:8px}.section{padding-top:42px;padding-bottom:42px}.section-head{display:block}.searchbar{margin-top:15px;max-width:none}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-media{height:155px}.product-info{padding:11px}.product-info h3{font-size:12px}.product-info p{font-size:9px;min-height:33px}.price{font-size:12px}.cta{padding:22px;display:block}.cta .btn{margin-top:14px}.footrow{display:block}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+/* Abu El-Enein branded entry screen */
+#abuIntro{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 38%,#526068 0%,#202b31 58%,#11191d 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
+#abuIntro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+#abuIntro:before,#abuIntro:after{content:"";position:absolute;width:min(80vw,620px);aspect-ratio:1;border:1px solid #d5a77b35;border-radius:50%;animation:abuOrbit 16s linear infinite}
+#abuIntro:after{width:min(62vw,470px);animation-direction:reverse;border-color:#fff2}
+.abu-intro-card{position:relative;z-index:2;width:min(100%,470px);text-align:center;padding:42px 28px 34px;border:1px solid #ffffff26;border-radius:28px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:0 28px 90px #0005;backdrop-filter:blur(14px);animation:abuRise .9s both}
+.abu-intro-mark{width:76px;height:76px;margin:0 auto 18px;border:1px solid #d6a477;border-radius:22px;display:grid;place-items:center;color:#e8bd91;font:800 42px Changa,serif;box-shadow:inset 0 0 24px #d6a47718,0 10px 35px #0003}
+.abu-intro-card h1{margin:0;color:#fff;font:800 clamp(32px,8vw,48px) Changa,Cairo,sans-serif;letter-spacing:.2px}
+.abu-intro-card .en{display:block;margin-top:4px;color:#d7b18d;font:600 11px Georgia,serif;letter-spacing:4px;direction:ltr}
+.abu-intro-line{width:54px;height:2px;margin:22px auto;background:linear-gradient(90deg,transparent,#d6a477,transparent)}
+.abu-intro-card p{margin:0 auto 26px;max-width:330px;color:#e5e7e5;line-height:2;font-size:14px}
+#abuEnter{min-width:190px;border:1px solid #e2b78f;border-radius:999px;padding:13px 24px;background:linear-gradient(120deg,#bd895e,#98613d);color:#fff;font-weight:800;box-shadow:0 10px 28px #0003;transition:transform .2s,filter .2s}
+#abuEnter:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#abuSkip{display:block;margin:15px auto 0;padding:7px 14px;border:0;background:transparent;color:#d8dcd9;font-size:12px}
+.abu-intro-foot{position:absolute;bottom:22px;left:12px;right:12px;text-align:center;color:#ffffff75;font-size:10px;letter-spacing:1px}
+@keyframes abuRise{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes abuOrbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#abuIntro,#abuIntro:before,#abuIntro:after,.abu-intro-card{animation:none;transition:none}}
+
 </style>
 </head>
 <body>
+
+<div id="abuIntro" role="dialog" aria-modal="true" aria-label="مرحبًا بك في متجر أبو العنين">
+  <div class="abu-intro-card">
+    <div class="abu-intro-mark" aria-hidden="true">ع</div>
+    <h1>أبو العنين</h1>
+    <span class="en">ABO ALANEIN</span>
+    <div class="abu-intro-line"></div>
+    <p>كل ما تحتاجه من إكسسوارات الموبيليا ولوازم النجارة… في مكان واحد.</p>
+    <button id="abuEnter" type="button">دخول المتجر <span aria-hidden="true">←</span></button>
+    <button id="abuSkip" type="button">تخطي المقدمة</button>
+  </div>
+  <div class="abu-intro-foot">اختيارك الصح يبدأ من هنا</div>
+</div>
+
 <div class="topline">أهلاً بيك في <b>أبو العنين</b> — إكسسوارات موبيليا ولوازم نجارة</div>
 <header><nav class="nav">
 <a class="brand" href="#"><span class="mark" id="storeLogoMark">ع</span><span><strong>أبو العنين</strong><small>إكسسوارات الموبيليا ولوازم النجارة</small></span></a>
@@ -112,4 +146,9 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){
 
 loadCatalog().catch(err=>{$("products").innerHTML='<div class="empty">تعذر تحميل الكتالوج حاليًا. تقدر تطلب المساعدة مباشرة على <a href="https://wa.me/'+WA+'" style="color:var(--wood);font-weight:800">واتساب</a>.</div>';console.error(err)});
 </script>
+
+<script>
+(()=>{const intro=document.getElementById("abuIntro");if(!intro)return;let closed=false;const leave=()=>{if(closed)return;closed=true;intro.classList.add("is-leaving");window.setTimeout(()=>intro.remove(),850)};document.getElementById("abuEnter")?.addEventListener("click",leave);document.getElementById("abuSkip")?.addEventListener("click",leave);window.setTimeout(leave,6500);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!closed)leave()});})();
+</script>
+
 </body></html>
