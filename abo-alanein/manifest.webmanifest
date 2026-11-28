@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "أبو العنين | إكسسوارات الموبيليا ولوازم النجارة",
+  "short_name": "أبو العنين",
+  "description": "متجر أبو العنين لإكسسوارات الموبيليا ولوازم النجارة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f6f1",
+  "theme_color": "#202b31",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
