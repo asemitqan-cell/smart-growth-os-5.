@@ -4,7 +4,23 @@
 <section id="login" class="panel login"><div class="brand">أبو العنين <small>لوحة إدارة المتجر · Smart Growth</small></div><h1>تسجيل الدخول</h1><p class="muted">استخدم حساب الإدارة المعتمد على Supabase.</p><form id="loginForm"><div class="field"><label>البريد الإلكتروني</label><input name="email" type="email" required autocomplete="username"></div><div class="field"><label>كلمة المرور</label><input name="password" type="password" required autocomplete="current-password"></div><button class="btn gold" style="width:100%">دخول لوحة التحكم</button></form><p id="loginError" class="muted"></p></section>
 <section id="app" class="hidden"><div class="top"><div class="brand">أبو العنين <small>مركز إدارة الطلبات والمنتجات والمخزون</small></div><div class="row"><a class="btn light" href="./" style="text-decoration:none">عرض المتجر ↗</a><button class="btn" id="logout">خروج</button></div></div>
 <div class="grid"><div class="stat"><small>إجمالي الطلبات</small><b id="sOrders">0</b></div><div class="stat"><small>طلبات جديدة</small><b id="sNew">0</b></div><div class="stat"><small>منتجات نشطة</small><b id="sProducts">0</b></div><div class="stat"><small>قيمة الطلبات المسجلة</small><b id="sSales">0</b></div></div>
-<div class="tabs"><button class="tab active" data-tab="orders">الطلبات</button><button class="tab" data-tab="products">المنتجات والمخزون</button><button class="tab" data-tab="categories">الأقسام</button></div>
+<div class="tabs"><button class="tab active" data-tab="orders">الطلبات</button><button class="tab" data-tab="products">المنتجات والمخزون</button><button class="tab" data-tab="categories">الأقسام</button><button class="tab" data-tab="media">اللوجو وصور السلايدر</button></div>
+<section id="media" class="panel hidden">
+<h2 style="font:800 21px Changa;margin:0">هوية المتجر وصور السلايدر</h2>
+<p class="muted">ارفع اللوجو وصور واجهة المتجر بنفسك. الصور المرفوعة تظهر للزوار بعد تحديث الصفحة.</p>
+<div class="panel" style="background:#faf9f6;margin-top:16px">
+<h3 style="font:700 16px Changa;margin:0 0 8px">لوجو المتجر</h3>
+<p class="muted">يفضل PNG بخلفية شفافة أو WEBP. الحد الأقصى 10 ميجابايت.</p>
+<div class="row"><div class="field"><label>اختيار صورة اللوجو</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp"></div><button class="btn gold" id="uploadLogo" type="button">رفع اللوجو وحفظه</button></div>
+<div id="logoPreview" class="muted">لا يوجد لوجو مرفوع حتى الآن.</div>
+</div>
+<div class="panel" style="background:#faf9f6">
+<h3 style="font:700 16px Changa;margin:0 0 8px">صور السلايدر الرئيسي</h3>
+<p class="muted">اختار صورة واحدة أو عدة صور. الصور ستظهر بالتتابع في واجهة المتجر.</p>
+<div class="row"><div class="field"><label>اختيار صور السلايدر</label><input id="slideFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple></div><button class="btn gold" id="uploadSlides" type="button">رفع الصور</button></div>
+<div id="slideList" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:12px"></div>
+</div>
+</section>
 <section id="orders" class="panel"><div class="row" style="justify-content:space-between"><div><h2 style="font:800 21px Changa;margin:0">الطلبات الواردة</h2><p class="muted">تابع كل طلب وحدّث حالته خطوة بخطوة.</p></div><button class="btn light" id="refresh">تحديث</button></div><div id="orderList"><p class="muted">جاري تحميل الطلبات...</p></div></section>
 <section id="products" class="panel hidden"><h2 style="font:800 21px Changa;margin:0">إضافة منتج جديد</h2><p class="muted">أضف المنتج ثم أضف له سعرًا ومخزونًا. المنتجات غير المكتملة لن تظهر للعميل.</p><form id="productForm"><input type="hidden" name="edit_id"><input type="hidden" name="edit_variant_id"><div class="row"><div class="field"><label>اسم المنتج *</label><input name="name" required maxlength="150"></div><div class="field"><label>القسم</label><select name="category_id" id="productCategory"></select></div><div class="field"><label>كود المنتج / SKU</label><input name="sku"></div></div><div class="field"><label>وصف مختصر</label><textarea name="description"></textarea></div><div class="row"><div class="field"><label>رابط صورة المنتج</label><input name="image_url" type="url" placeholder="https://..."></div><div class="field"><label>سعر البيع *</label><input name="price" type="number" min="0" step=".01" required></div><div class="field"><label>الكمية المتاحة *</label><input name="stock" type="number" min="0" step="1" required></div><div class="field"><label>وصف العبوة / المقاس</label><input name="option_label" placeholder="قطعة / طقم / مقاس..."></div></div><button class="btn gold" id="productSubmit">حفظ المنتج والمخزون</button> <button type="button" class="btn light hidden" id="cancelProductEdit">إلغاء التعديل</button></form><h3 style="font:700 16px Changa;margin:24px 0 8px">إضافة مقاس / عبوة / خيار لمنتج موجود</h3><form id="variantForm" class="row"><div class="field"><label>المنتج</label><select name="product_id" id="variantProduct" required></select></div><div class="field"><label>اسم الخيار</label><input name="option_label" required placeholder="مقاس / طقم / عبوة"></div><div class="field"><label>السعر</label><input name="price" type="number" min="0" step=".01" required></div><div class="field"><label>المخزون</label><input name="stock" type="number" min="0" step="1" required></div><button class="btn light">إضافة الخيار</button></form><h3 style="font:700 16px Changa;margin:24px 0 8px">المنتجات الحالية</h3><div id="productList" class="tablewrap"></div></section>
 <section id="categories" class="panel hidden"><h2 style="font:800 21px Changa;margin:0">إدارة الأقسام</h2><form id="categoryForm" class="row"><div class="field"><label>اسم القسم</label><input name="name" required maxlength="80"></div><button class="btn gold">إضافة قسم</button></form><div id="categoryList" class="tablewrap"></div></section>
@@ -18,7 +34,7 @@ function slug(s){return s.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").r
 async function verify(){const {data:{session}}=await db.auth.getSession();if(!session)return;const {data,error}=await db.from("abo_alanein_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();if(error||!data){await db.auth.signOut();return} $("login").classList.add("hidden");$("app").classList.remove("hidden");await refreshAll()}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.target);const {error}=await db.auth.signInWithPassword({email:f.get("email"),password:f.get("password")});if(error){$("loginError").textContent=error.message;return}await verify()});
 $("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
-document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["orders","products","categories"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab))});
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["orders","products","categories","media"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab))});
 async function refreshAll(){const [c,p,v,o,i]=await Promise.all([db.from("abo_alanein_categories").select("*").order("sort_order"),db.from("abo_alanein_products").select("*").order("created_at",{ascending:false}),db.from("abo_alanein_variants").select("*").order("created_at"),db.from("abo_alanein_orders").select("*").order("created_at",{ascending:false}).limit(100),db.from("abo_alanein_order_items").select("*")]);if(c.error||p.error||v.error||o.error||i.error){alert((c.error||p.error||v.error||o.error||i.error).message);return}cats=c.data||[];prods=p.data||[];variants=v.data||[];orders=o.data||[];orderItems=i.data||[];render()}
 function render(){ $("sOrders").textContent=orders.length;$("sNew").textContent=orders.filter(x=>x.status==="new").length;$("sProducts").textContent=prods.filter(x=>x.is_active).length;$("sSales").textContent=money(orders.filter(x=>x.status!=="cancelled").reduce((a,x)=>a+Number(x.total),0));$("productCategory").innerHTML='<option value="">بدون قسم</option>'+cats.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join("");$("variantProduct").innerHTML=prods.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join("");renderOrders();renderProducts();renderCats()}
 function renderOrders(){$("orderList").innerHTML=orders.length?orders.map(o=>'<article class="orderline"><div class="orderhead"><div><b>طلب #'+o.order_number+'</b> <span class="status '+o.status+'">'+labels[o.status]+'</span><div class="muted">'+new Date(o.created_at).toLocaleString("ar-EG")+'</div></div><div><b>'+money(o.total)+'</b><div class="muted">'+esc(o.customer_name)+' · '+esc(o.customer_phone)+'</div></div></div><div class="orderitems">'+orderItems.filter(x=>x.order_id===o.id).map(x=>esc(x.product_name)+(x.variant_label?' ('+esc(x.variant_label)+')':'')+' × '+x.quantity+' — '+money(x.line_total)).join('<br>')+'<br>'+esc(o.governorate||"")+' · '+esc(o.address)+'<br>'+esc(o.notes||"بدون ملاحظات")+'</div><div class="row"><div class="field"><label>تحديث الحالة</label><select data-status="'+o.id+'">'+Object.keys(labels).map(k=>'<option value="'+k+'" '+(o.status===k?'selected':'')+'>'+labels[k]+'</option>').join("")+'</select></div><button class="btn light" data-wa="'+o.customer_phone+'" data-name="'+esc(o.customer_name)+'">واتساب العميل</button></div></article>').join(""):'<p class="muted">لسه مفيش طلبات. أول طلب هيظهر هنا.</p>'}
@@ -32,6 +48,44 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-togg
 function resetProductForm(){const form=$("productForm");form.reset();form.elements.edit_id.value="";form.elements.edit_variant_id.value="";$("productSubmit").textContent="حفظ المنتج والمخزون";$("cancelProductEdit").classList.add("hidden");}
 $("cancelProductEdit").onclick=resetProductForm;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-edit-product]");if(!b)return;const p=prods.find(x=>x.id===b.dataset.editProduct),v=variants.find(x=>x.id===b.dataset.editVariant);if(!p)return;const form=$("productForm");form.elements.edit_id.value=p.id;form.elements.edit_variant_id.value=v?.id||"";form.elements.name.value=p.name;form.elements.category_id.value=p.category_id||"";form.elements.sku.value=p.sku||"";form.elements.description.value=p.description||"";form.elements.image_url.value=p.image_url||"";form.elements.price.value=v?.price??"";form.elements.stock.value=v?.stock_quantity??0;form.elements.option_label.value=v?.option_label||"";$("productSubmit").textContent="حفظ التعديلات";$("cancelProductEdit").classList.remove("hidden");form.scrollIntoView({behavior:"smooth",block:"center"});});
+const MEDIA=db.storage.from("abo-alanein-media");
+const mediaUrl=path=>MEDIA.getPublicUrl(path).data.publicUrl;
+async function refreshMedia(){
+ const {data,error}=await MEDIA.list("slides",{limit:100,sortBy:{column:"created_at",order:"desc"}});
+ if(error){$("slideList").textContent=error.message;return}
+ const slides=(data||[]).filter(x=>x.name&&!x.name.startsWith("."));
+ $("slideList").innerHTML=slides.length?slides.map(x=>{const path="slides/"+x.name;return '<div class="stat"><img src="'+mediaUrl(path)+'" alt="" style="width:100%;height:100px;object-fit:cover;border-radius:8px"><small style="overflow-wrap:anywhere;margin:7px 0">'+esc(x.name)+'</small><button class="btn red" type="button" data-delete-slide="'+esc(x.name)+'">حذف الصورة</button></div>'}).join(""):'<p class="muted">لم ترفع صورًا للسلايدر بعد.</p>';
+ const {data:logo}=await MEDIA.list("brand",{limit:20});
+ const hasLogo=(logo||[]).some(x=>x.name==="logo");
+ $("logoPreview").innerHTML=hasLogo?'<img src="'+mediaUrl("brand/logo")+'?v='+Date.now()+'" alt="لوجو المتجر" style="max-width:180px;max-height:100px;object-fit:contain;background:#fff;padding:8px;border:1px solid #ddd;border-radius:8px">':'لا يوجد لوجو مرفوع حتى الآن.';
+}
+async function uploadImage(file,path,upsert=false){
+ if(!file)throw new Error("اختار صورة الأول");
+ if(!["image/png","image/jpeg","image/webp"].includes(file.type))throw new Error("الصيغ المسموحة PNG أو JPG أو WEBP");
+ if(file.size>10*1024*1024)throw new Error("حجم الصورة أكبر من 10 ميجابايت");
+ const {error}=await MEDIA.upload(path,file,{upsert,contentType:file.type,cacheControl:"3600"});
+ if(error)throw error;
+}
+$("uploadLogo").onclick=async()=>{
+ try{const f=$("logoFile").files[0];await uploadImage(f,"brand/logo",true);$("logoFile").value="";await refreshMedia();alert("تم حفظ اللوجو");}
+ catch(e){alert("تعذر رفع اللوجو: "+e.message)}
+};
+$("uploadSlides").onclick=async()=>{
+ const files=Array.from($("slideFiles").files||[]);if(!files.length)return alert("اختار صورة واحدة على الأقل");
+ const b=$("uploadSlides");b.disabled=true;b.textContent="جاري الرفع...";
+ try{for(const f of files){const safe=f.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"-").slice(-70)||"slide";await uploadImage(f,"slides/"+Date.now()+"-"+Math.random().toString(36).slice(2,7)+"-"+safe)}
+ $("slideFiles").value="";await refreshMedia();alert("تم رفع صور السلايدر بنجاح");
+ }catch(e){alert("تعذر رفع الصور: "+e.message)}
+ finally{b.disabled=false;b.textContent="رفع الصور"}
+};
+$("slideList").addEventListener("click",async e=>{
+ const b=e.target.closest("[data-delete-slide]");if(!b)return;
+ if(!confirm("متأكد إنك عايز تحذف الصورة دي؟"))return;
+ const {error}=await MEDIA.remove(["slides/"+b.dataset.deleteSlide]);if(error)return alert(error.message);
+ await refreshMedia();
+});
+const originalVerify=verify;
+verify=async function(){await originalVerify();if(!$("app").classList.contains("hidden"))await refreshMedia()};
 $("refresh").onclick=refreshAll;
 verify();
 </script></body></html>
