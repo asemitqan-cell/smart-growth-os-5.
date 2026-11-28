@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2b1d14"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content="أبو العنين — إكسسوارات الموبيليا ولوازم النجارة. اختار احتياجك واطلب بسهولة.">
+<meta name="theme-color" content="#2b1d14"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content="أبو العنين — إكسسوارات الموبيليا ولوازم النجارة. اختار احتياجك واطلب بسهولة.">
 <title>أبو العنين | إكسسوارات الموبيليا ولوازم النجارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Changa:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -73,7 +73,7 @@ footer{background:#2b1d14;color:#f5f0e7;padding:42px clamp(16px,5vw,70px) 20px}.
 <body>
 
 <div id="abuIntro" role="dialog" aria-modal="true" aria-label="أبو العنين">
-<video id="abuVid" class="hidden" muted playsinline preload="auto" src="assets/intro.mp4"></video><button id="abuSkip" type="button">تخطي</button>
+<video id="abuVid" class="hidden" muted playsinline preload="auto" src="intro.mp4"></video><button id="abuSkip" type="button">تخطي</button>
 <svg class="abu-stage" viewBox="0 0 400 290" aria-hidden="true"><defs>
 <filter id="wd" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .3" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .3 0 0 0 0 .16 0 0 0 0 .07 0 0 0 1.5 -.45" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gg"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gg"/></feMerge></filter>
 <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a672"/><stop offset="1" stop-color="#a56e43"/></linearGradient>
@@ -151,7 +151,7 @@ const IC={slide:'<path d="M3 8h18M3 16h18M7 8v8M17 8v8"/>',bulb:'<path d="M9 18h
 const icoKey=n=>/درج|مجر|سلايد/.test(n)?"slide":/إنار|ليد|شاحن|كهرب/.test(n)?"bulb":/قفل|كالون/.test(n)?"lock":/مفصل/.test(n)?"hinge":/يد|مقبض|ايدي|أيدي/.test(n)?"handle":/خشب|MDF|ام دي/.test(n)?"wood":/دهان|بوية|ورنيش/.test(n)?"brush":"box";
 const ico=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[icoKey(n||"")]+'</svg>';
 const catName=id=>(categories.find(c=>c.id===id)||{}).name||"";
-function useLocal(){categories=[{id:"l-slides",name:"مجاري الدرج"},{id:"l-led",name:"إنارة وشواحن"}];products=[{id:"l-pl",category_id:"l-slides",name:"قائمة أسعار مجاري الدرج D-MAX",description:"أسعار القطعة والكرتونة بتاريخ 22/10/2026 — السعر يتحدد يوم التحميل.",image_url:"assets/dmax-pricelist.jpg",pl:1,is_featured:1}];variants=[];
+function useLocal(){categories=[{id:"l-slides",name:"مجاري الدرج"},{id:"l-led",name:"إنارة وشواحن"}];products=[{id:"l-pl",category_id:"l-slides",name:"قائمة أسعار مجاري الدرج D-MAX",description:"أسعار القطعة والكرتونة بتاريخ 22/10/2026 — السعر يتحدد يوم التحميل.",image_url:"dmax-pricelist.jpg",pl:1,is_featured:1}];variants=[];
 [[25,35,39],[30,35,46],[35,35,53],[40,35,60],[25,38,41],[30,38,49],[35,38,57],[40,38,65],[45,38,73]].forEach(([l,w,p])=>{const id="l-s"+l+"-"+w;products.push({id,category_id:"l-slides",name:"مجرى درج "+l+" سم مرحلتين عادة عرض "+w+" مم",description:"ماركة D-MAX · عبوة 20 قطعة · السعر يتحدد يوم التحميل"});variants.push({id:"l-v"+id,product_id:id,option_label:"قطعة",price:p,stock_quantity:999,is_active:true},{id:"l-w"+id,product_id:id,option_label:"كرتونة (20 قطعة)",price:p*20,stock_quantity:999,is_active:true})});
 ["شاحن برد علبة جاك أحمر","بكرة ليد أبيض هوم 60","شاحن 1 أمبير سوبر","شاحن 1 أمبير كيس"].forEach((n,i)=>products.push({id:"l-led"+i,category_id:"l-led",name:n,description:"اسأل عن السعر والمتاح"}))}
 function renderCategories(){$("categories").innerHTML='<button class="chip '+(active==="all"?"active":"")+'" data-id="all">'+ico("")+'كل المنتجات</button>'+categories.map(c=>'<button class="chip '+(active===c.id?"active":"")+'" data-id="'+c.id+'">'+ico(c.name)+esc(c.name)+'</button>').join("")}
