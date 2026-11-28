@@ -133,6 +133,19 @@ facebookBackdrop.addEventListener("click",()=>toggleFacebookDrawer(false));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleFacebookDrawer(false)});
 
 
+
+(function(){
+ const intro=document.getElementById("aboIntro");if(!intro)return;
+ const force=new URLSearchParams(location.search).get("intro")==="1";
+ let seen=false;try{seen=localStorage.getItem("abo-alanein-intro-seen-v2")==="1"}catch{}
+ if(seen&&!force){intro.remove();return}
+ document.body.style.overflow="hidden";let closed=false;
+ const close=()=>{if(closed)return;closed=true;if(!force){try{localStorage.setItem("abo-alanein-intro-seen-v2","1")}catch{}}
+ intro.classList.add("is-leaving");setTimeout(()=>{intro.remove();document.body.style.overflow=""},600)};
+ document.getElementById("aboIntroSkip").addEventListener("click",close);
+ setTimeout(close,2600);
+})();
+
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
 function saveCart(){localStorage.setItem("abo-alanein-cart",JSON.stringify(cart));renderCart()}
 function openCart(v){$("drawer").classList.toggle("open",v);$("backdrop").classList.toggle("open",v)}
