@@ -5,34 +5,39 @@
 <title>Smart Growth OS | إدارة الشركة</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#0b1220;--panel:#151f31;--panel2:#1c2940;--line:#2b3a53;--txt:#eef4fb;--muted:#9fb0c7;--green:#19b68e;--gold:#f4c76b;--red:#ef7474}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Arial,Tahoma,sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;background:var(--green);color:#061b17;font-weight:700}
-button:disabled{opacity:.55;cursor:wait}.secondary{background:#35445d;color:white}.danger{background:#713b48;color:white}
-input,textarea,select{width:100%;background:#0d1728;color:white;border:1px solid var(--line);border-radius:9px;padding:12px;margin:6px 0}
-textarea{min-height:90px;resize:vertical}label{display:block;color:var(--muted);font-size:13px;margin-top:8px}
-#auth{max-width:440px;margin:9vh auto;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
-#app{display:none}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;border-bottom:1px solid var(--line);background:#101a2a;position:sticky;top:0;z-index:3}
-.brand{font-size:22px;font-weight:bold;color:#63e0bd}.sub{color:var(--muted);font-size:13px;margin-top:5px}
-.shell{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 75px)}
-aside{padding:18px;border-left:1px solid var(--line);background:#101a2a}
-nav{display:grid;gap:7px;margin-top:18px}nav button{background:transparent;color:#c8d5e6;text-align:right;font-weight:500}nav button.active,nav button:hover{background:#20334a;color:#7ce7c8}
-main{padding:26px;max-width:1400px;width:100%;margin:auto}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.toolbar select{max-width:320px;margin:0}
-h1{font-size:25px;margin:0 0 8px}h2{font-size:19px;margin:0 0 15px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.metric{font-size:30px;font-weight:bold;color:#72e4c5;margin-top:9px}
-.layout{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:16px;align-items:start}
-.list{overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px}
-table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:13px 14px;text-align:right;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}th{color:#8ee7ce;background:#1b2a40}
-.empty{padding:28px;text-align:center;color:var(--muted)}.formcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.msg{min-height:28px;color:var(--gold);line-height:1.7;overflow-wrap:anywhere}
-.hidden{display:none!important}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#253b50;color:#a8efdb;font-size:12px}
-@media(max-width:850px){.shell{grid-template-columns:1fr}aside{border-left:0;border-bottom:1px solid var(--line)}nav{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:16px}.layout{grid-template-columns:1fr}.top{padding:14px}.row2{grid-template-columns:1fr}}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f4f7fb;--panel:#fff;--line:#e5ebf2;--txt:#172438;--muted:#718096;--green:#0e9f82;--green2:#dff7f0;--navy:#10243a;--gold:#c48a25;--shadow:0 10px 30px rgba(20,42,66,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font-family:'Cairo',Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 17px;background:var(--green);color:#fff;font-weight:700;transition:.2s}button:hover{filter:brightness(.96);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:wait;transform:none}.secondary{background:#edf3f7;color:#294158}.danger{background:#fff0f1;color:#bd334b}
+input,textarea,select{width:100%;background:#fff;color:var(--txt);border:1px solid #dce5ee;border-radius:10px;padding:12px 13px;margin:6px 0;outline:none;transition:.2s}input:focus,textarea:focus,select:focus{border-color:#48bda4;box-shadow:0 0 0 3px rgba(14,159,130,.1)}textarea{min-height:100px;resize:vertical}label{display:block;color:#66788c;font-size:13px;font-weight:700;margin-top:10px}
+#auth{max-width:440px;margin:8vh auto;padding:34px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 70px rgba(16,36,58,.12)}#auth .brand{color:var(--navy);font-size:25px}#auth .sub{font-size:14px}#auth h2{margin-top:26px;color:var(--navy)}#auth button{width:100%;margin-top:12px}#auth .row2 button{width:100%;margin:0}
+#app{display:none}.top,header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 28px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+.brand{font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.4px}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.brand:before{content:'SG';display:inline-grid;place-items:center;width:34px;height:34px;margin-left:10px;border-radius:11px;background:linear-gradient(145deg,#0e9f82,#39c6a6);color:white;font-size:13px;vertical-align:middle;box-shadow:0 5px 12px #0e9f8230}
+.top a,.back{display:inline-block;margin-left:10px;padding:9px 14px;border-radius:10px;background:var(--green2);color:#087e68;text-decoration:none;font-size:13px;font-weight:800}
+.shell{display:grid;grid-template-columns:258px minmax(0,1fr);min-height:calc(100vh - 70px)}
+aside{padding:23px 16px;background:var(--navy);border:0;color:#fff;position:sticky;top:70px;height:calc(100vh - 70px);overflow:auto}
+aside>label{color:#9db0c3;font-size:11px;letter-spacing:.4px;padding:0 10px}aside select{background:#1a344d;color:#fff;border:1px solid #29455e;margin-top:8px}
+nav{display:grid;gap:6px;margin-top:18px}nav button,nav a{display:flex;align-items:center;gap:10px;background:transparent;color:#c5d2df;text-align:right;font-weight:600;text-decoration:none;padding:12px 13px;border-radius:10px;font-size:13px;transition:.18s}nav button:before{content:'•';font-size:18px;color:#6c8ba5;line-height:0}nav button.active,nav button:hover,nav a:hover{background:#1d4058;color:#fff}nav button.active:before{color:#4ed1b1}nav a.nav-link{margin-top:12px;background:#0e9f8230;color:#8ee8d2;border:1px solid #2a806e}
+main{padding:30px clamp(16px,3vw,42px);width:100%;max-width:1650px;margin:0 auto}
+.toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:22px}.toolbar>div:first-child{margin-left:auto}
+h1{font-size:27px;line-height:1.4;margin:0 0 5px;font-weight:800;color:#152a40}h2{font-size:17px;margin:0 0 15px;font-weight:800;color:#1d3349}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:15px;margin:18px 0}
+.card,.formcard{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow);overflow:hidden}
+.grid>.card:after{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:linear-gradient(180deg,#19b894,#a1ead9)}
+.metric{font-size:30px;font-weight:800;color:#0a8e75;margin-top:9px;letter-spacing:-.5px}
+.layout{display:grid;grid-template-columns:minmax(280px,350px) minmax(0,1fr);gap:18px;align-items:start}
+.list{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:13px 15px;text-align:right;border-bottom:1px solid #edf1f5;font-size:13px;vertical-align:middle}th{color:#62758a;background:#f7f9fb;font-weight:800;white-space:nowrap}td{color:#31465b}tbody tr:hover{background:#f9fcfb}tbody tr:last-child td{border-bottom:0}
+.empty{padding:30px;text-align:center;color:var(--muted)}.formcard button{width:100%;margin-top:14px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.msg{min-height:26px;color:var(--gold);line-height:1.7;overflow-wrap:anywhere}.hidden{display:none!important}.pill{display:inline-block;border-radius:30px;padding:5px 10px;background:var(--green2);color:#087e68;font-size:12px;font-weight:700}#message{margin:0 0 10px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{position:relative;top:auto;height:auto;padding:12px 14px}nav{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}main{padding:20px 15px}.layout{grid-template-columns:1fr}.top,header{padding:12px 16px}}
+@media(max-width:560px){.top,header{align-items:flex-start;flex-wrap:wrap}.top>div:last-child,header>div:last-child{width:100%;display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.top a{margin:0}.brand{font-size:18px}h1{font-size:23px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card,.formcard{padding:14px}.metric{font-size:24px}.row2{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button,nav a{font-size:12px;padding:10px 9px}}
 </style></head><body>
 <section id="auth"><div class="brand">Smart Growth OS</div><p class="sub">منظومة إدارة التسويق والمبيعات الذكية</p><h2 style="margin-top:25px">تسجيل الدخول</h2>
 <label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username">
 <label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password">
 <div class="row2"><button id="loginBtn" onclick="signIn()">دخول</button><button class="secondary" onclick="signUp()">إنشاء حساب</button></div><p id="authMsg" class="msg"></p></section>
-<div id="app"><header class="top"><div><div class="brand">Smart Growth OS</div><div class="sub">إدارة الشركة والتسويق والمبيعات</div></div><div><a href="operations.html" style="display:inline-block;margin-left:10px;padding:9px 12px;border-radius:9px;background:#203b49;color:#8ee7ce;text-decoration:none;font-size:13px">مركز إدارة المشاريع</a> <span id="userEmail" class="muted"></span> <button class="secondary" onclick="signOut()">خروج</button></div></header>
+<div id="app"><header class="top"><div><div class="brand">Smart Growth OS</div><div class="sub">مركز إدارة الشركة والعملاء والتسويق والمبيعات</div></div><div><a href="operations.html" style="display:inline-block;margin-left:10px;padding:9px 12px;border-radius:9px;background:#203b49;color:#8ee7ce;text-decoration:none;font-size:13px">مركز إدارة المشاريع</a> <span id="userEmail" class="muted"></span> <button class="secondary" onclick="signOut()">خروج</button></div></header>
 <div class="shell"><aside><label>الشركة الحالية</label><select id="companySelect" onchange="changeCompany()"></select><nav id="nav">
 <button class="active" data-page="overview" onclick="go('overview')">لوحة المؤشرات</button>
 <button data-page="leads" onclick="go('leads')">العملاء المحتملون</button>
@@ -41,7 +46,7 @@ table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:13px 14p
 <button data-page="followups" onclick="go('followups')">المتابعات والمهام</button>
 <button data-page="inbox" onclick="go('inbox')">المحادثات</button>
 <button data-page="automations" onclick="go('automations')">سجل الأتمتة</button>
-<button data-page="company" onclick="go('company')">إعدادات الشركة</button></nav></aside>
+<button data-page="company" onclick="go('company')">إعدادات الشركة</button><a class="nav-link" href="operations.html">إدارة المشاريع والتطبيقات ←</a></nav></aside>
 <main><div class="toolbar"><div><h1 id="pageTitle">لوحة المؤشرات</h1><div class="muted" id="pageDesc">ملخص أداء الشركة في مكان واحد</div></div><div style="margin-right:auto"><button class="secondary" onclick="refreshPage()">تحديث البيانات</button></div></div>
 <div id="message" class="msg"></div><section id="view"></section></main></div></div>
 <script>
