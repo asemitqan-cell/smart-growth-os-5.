@@ -1,1 +1,1 @@
-{"name":"نور | معرض الإضاءة والديكور","short_name":"نور","start_url":"./index.html","display":"standalone","background_color":"#101218","theme_color":"#101218","lang":"ar","dir":"rtl","icons":[]}
+{"name":"نور | معرض الإضاءة والديكور","short_name":"نور","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#101218","theme_color":"#101218","lang":"ar","dir":"rtl","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
