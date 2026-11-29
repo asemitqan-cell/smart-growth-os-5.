@@ -57,22 +57,43 @@ footer{background:#2b1d14;color:#f5f0e7;padding:42px clamp(16px,5vw,70px) 20px}.
 .bnav a{flex:1;display:grid;justify-items:center;gap:2px;font-size:10px;font-weight:700;color:#6b5a4c;padding:4px 0}.bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}.bnav a:active{color:var(--wood)}}
 
 
+/*PRO*/
+.variant-select{width:100%;max-width:100%;font-size:12px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);margin:6px 0;text-overflow:ellipsis}.product-info h3{font-size:14px;line-height:1.5}.product-foot{gap:8px}
+.topline{font-size:12px;padding:9px 12px}.topline a{color:#e1b17f;font-weight:800}
+.mark.has-logo{height:36px;max-width:120px;min-width:0}.mark.has-logo img{max-width:120px;object-fit:contain}
+.nav{height:70px}.brand strong{font-size:22px}
+.hero{background:#1c120b;min-height:540px;grid-template-columns:1fr;padding:clamp(56px,9vw,120px) clamp(16px,5vw,70px)}
+.hero:before{content:"";position:absolute;inset:0;width:auto;height:auto;left:0;top:0;border:0;border-radius:0;box-shadow:none;background:linear-gradient(270deg,#1c120b 0%,#1c120bdb 42%,#1c120b66 100%),url(hero-bg.jpg) center/cover}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(0deg,#f7f1e8 0%,#f7f1e800 100%);opacity:.0}
+.hero h1{font-size:clamp(40px,6.2vw,72px);line-height:1.12;margin:12px 0 14px}.hero p{max-width:520px;font-size:15px;line-height:1.9;color:#eadfd0}
+.hero-art{display:none}.hero-art:has(.hero-slider-track){display:block}.hero:has(.hero-slider-track){grid-template-columns:1.1fr .9fr}.tool-illustration{display:none}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.btn.ghost{background:#ffffff14;border:1px solid #ffffff40;color:#fff;border-radius:11px;padding:13px 20px;font-weight:800;backdrop-filter:blur(8px)}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}.hero-stats span{background:#ffffff12;border:1px solid #ffffff24;border-radius:12px;padding:10px 15px;backdrop-filter:blur(8px);font-size:11px;color:#e6d9c8}.hero-stats b{display:block;font-size:13px;color:#fff}
+.trust{background:#fff;box-shadow:0 10px 30px #2b1d140d;position:relative;z-index:2}.trust-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.section-head h2{font-size:34px}
+.chip{border-radius:999px;padding:10px 18px;font-weight:700;display:inline-flex;align-items:center}
+.product{border-radius:18px;border-color:#eadfce}.product-media{height:220px;background:linear-gradient(160deg,#f7f0e5,#e8dac6)}.product:hover{transform:translateY(-5px)}
+.how{padding:64px clamp(16px,5vw,70px);background:#fff}.how h2{font:800 34px Changa;margin:0 0 6px;text-align:center}.how>p{text-align:center;color:var(--muted);font-size:13px;margin:0 0 30px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:980px;margin:auto}.step{background:var(--paper);border:1px solid #eadfce;border-radius:18px;padding:24px;position:relative}.step i{font:800 34px Changa;color:var(--wood2);font-style:normal;display:block;line-height:1}.step b{display:block;margin:10px 0 4px;font-size:16px}.step span{color:#6d6358;font-size:12px;line-height:1.9}
+@media(max-width:760px){.hero{min-height:440px}.mark.has-logo{height:32px;max-width:100px}.mark.has-logo img{max-width:100px}.steps{grid-template-columns:1fr}.how{padding:44px 16px}.section-head h2{font-size:28px}.hero p{font-size:13px}}
 </style>
 </head>
 <body>
 
 <div id="abuIntro" role="dialog" aria-label="أبو العنين"><video id="abuVid" muted playsinline preload="auto"></video><div id="abuEnd"></div><div class="abu-title"><h1>أبو العنين</h1><p>إكسسوارات الموبيليا ولوازم النجارة</p></div></div>
+<div class="topline">اطلب مباشرة على واتساب: <a href="https://wa.me/201024509357" target="_blank" rel="noopener">01024509357</a></div>
 <header><nav class="nav">
 <a class="brand" href="#"><span class="mark" id="storeLogoMark">ع</span><span><strong>أبو العنين</strong><small>إكسسوارات الموبيليا ولوازم النجارة</small></span></a>
 <div class="navlinks"><a href="#home">الرئيسية</a><a href="#catalog">المنتجات</a><a href="#about">عن أبو العنين</a><a href="#contact">تواصل معنا</a></div>
 <div class="actions"><button class="iconbtn inst hidden" id="installBtn" aria-label="تنزيل التطبيق" title="تنزيل التطبيق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg></button><button class="iconbtn" id="cartOpen" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="count" id="cartCount">0</span></button></div>
 </nav></header>
 <main>
-<section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">كل اللي صنايعي الموبيليا محتاجه</div><h1>شغل متقن يبدأ<br>من <span style="color:#d8a77a">تفصيلة صح</span></h1><p>إكسسوارات موبيليا ولوازم نجارة تختارها بسهولة. تصفّح المنتجات، اعرف التفاصيل، وابعت طلبك في دقائق.</p><a class="btn primary" href="#catalog">تصفّح المنتجات <span>←</span></a><div class="hero-stats"><span><b>اختيار أسهل</b>تصفح وابحث بسرعة</span><span><b>طلب مباشر</b>تأكيد الطلب بالتواصل</span><span><b>تواصل سريع</b>واتساب ومتابعة</span></div></div>
+<section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">كل اللي صنايعي الموبيليا محتاجه</div><h1>شغل متقن يبدأ<br>من <span style="color:#d8a77a">تفصيلة صح</span></h1><p>إكسسوارات موبيليا ولوازم نجارة تختارها بسهولة. تصفّح المنتجات، اعرف التفاصيل، وابعت طلبك في دقائق.</p><div class="hero-btns"><a class="btn primary" href="#catalog">تصفّح المنتجات <span>←</span></a><button class="btn ghost" id="heroInstall" type="button">حمّل التطبيق</button></div><div class="hero-stats"><span><b>اختيار أسهل</b>تصفح وابحث بسرعة</span><span><b>طلب مباشر</b>تأكيد الطلب بالتواصل</span><span><b>تواصل سريع</b>واتساب ومتابعة</span></div></div>
 <div class="hero-art"><div class="hero-slider" id="heroSlider"><div class="tool-illustration"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 34 34 21l18 18-13 13zM46 47l40 40M76 77l18-18 13 13-18 18z"/><path d="m19 85 18-18 16 16-18 18zM39 67l15-15M76 43h24M88 31v24"/></svg></div></div></div>
 </section>
-<section class="trust"><div class="trust-item"><span class="trust-icon">⌕</span><span><b>بحث سريع</b><small>وصل للقطعة اللي محتاجها</small></span></div><div class="trust-item"><span class="trust-icon">▦</span><span><b>أقسام واضحة</b><small>رتّب احتياجاتك بسهولة</small></span></div><div class="trust-item"><span class="trust-icon">✓</span><span><b>تأكيد قبل التنفيذ</b><small>نتواصل معاك لتأكيد التفاصيل</small></span></div></section>
+<section class="trust"><div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.5-4.5"/></svg></span><span><b>بحث سريع</b><small>وصل للقطعة اللي محتاجها</small></span></div><div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg></span><span><b>أقسام واضحة</b><small>رتّب احتياجاتك بسهولة</small></span></div><div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>تأكيد قبل التنفيذ</b><small>نتواصل معاك لتأكيد التفاصيل</small></span></div></section>
 <section class="section" id="catalog"><div class="section-head"><div><div class="eyebrow">كتالوج أبو العنين</div><h2>اختار اللي محتاجه</h2><p>المنتجات والأسعار المتاحة حاليًا</p></div><div class="searchbar"><input id="search" type="search" placeholder="دور باسم المنتج أو الكود..."></div></div><div class="chips" id="categories"><button class="chip active" data-id="all">كل المنتجات</button></div><div class="products" id="products"><div class="empty">بنجهّزلك المنتجات...</div></div></section>
+<section class="how" id="how"><h2>إزاي تطلب؟</h2><p>تلات خطوات بسيطة وطلبك يوصلنا</p><div class="steps"><div class="step"><i>1</i><b>اختار منتجاتك</b><span>تصفّح الأقسام أو دور بالاسم، وضيف اللي محتاجه للسلة.</span></div><div class="step"><i>2</i><b>ابعت طلبك</b><span>املأ بياناتك والطلب يتسجّل عندنا ويتبعت على واتساب.</span></div><div class="step"><i>3</i><b>نأكد ونوصّل</b><span>نتواصل معاك لتأكيد السعر والتوصيل وتجهيز الطلب.</span></div></div></section>
 <section class="cta" id="about"><div><h2>مش لاقي القطعة اللي بتدور عليها؟</h2><p>كلمنا على واتساب وابعت صورة أو اسم القطعة، وهنساعدك توصل للمطلوب.</p></div><a class="btn dark" href="https://wa.me/201024509357" target="_blank" rel="noopener">تواصل على واتساب ↗</a></section>
 </main>
 
@@ -152,6 +173,7 @@ const done=()=>{if(i.classList.contains("vdone"))return;i.classList.add("vdone")
 e.style.backgroundImage="url(end-"+k+".jpg)";
 const fb=setTimeout(done,6000);v.addEventListener("playing",()=>{clearTimeout(fb);i.classList.add("play")},{once:true});
 v.addEventListener("ended",done);v.addEventListener("error",done);v.src="intro-"+k+".mp4";v.play().catch(done)})();
+document.getElementById("heroInstall")?.addEventListener("click",()=>$("installBtn").click());
 document.getElementById("bnCart")?.addEventListener("click",e=>{e.preventDefault();openCart(true)});
 async function diag(){let m="",t="";try{const r=await fetch("manifest.webmanifest",{cache:"no-store"});if(!r.ok)m="ملف manifest مش موجود ("+r.status+")"}catch{m="ملف manifest مش بيتحمل"}try{const g=await navigator.serviceWorker.getRegistration();if(!g)t="ملف sw.js مش متسجل"}catch{t="المتصفح ده مش بيدعم التثبيت"}
 alert(m||t?"المشكلة: "+[m,t].filter(Boolean).join(" + "):ios?"من زر المشاركة (⬆) اختار: إضافة إلى الشاشة الرئيسية":"من قائمة المتصفح (⋮) اختار: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية. لو مش ظاهرة افتح الموقع من كروم مباشرة مش من داخل تطبيق تاني.")}
