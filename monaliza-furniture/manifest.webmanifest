@@ -1,0 +1,12 @@
+{
+  "name": "موناليزا للأثاث",
+  "short_name": "موناليزا للأثاث",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#211820",
+  "theme_color": "#211820",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": []
+}
