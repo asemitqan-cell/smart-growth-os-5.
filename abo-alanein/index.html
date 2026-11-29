@@ -165,11 +165,40 @@ header{background:linear-gradient(180deg,#0a1a3a,#0e2450)!important;border-botto
 .abu-ar{width:min(300px,76vw);height:auto;animation:abuReveal .8s 1.7s both;filter:drop-shadow(0 3px 5px #000a)}
 @keyframes abuReveal{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
 @media(max-width:760px){.logoAE{height:40px}.logoAr{height:24px}.brand{gap:9px}.hero-art{display:block!important;min-height:0;margin:0}.tool-illustration{display:none}.hero-slider{aspect-ratio:1/1;height:auto!important;max-height:68vh;width:100%}.hero:has(.hero-slider-track){grid-template-columns:minmax(0,1fr)}}
+
+/*INTRO v2*/
+#abuIntro:before{display:none}
+.ab-ring{position:absolute;left:50%;top:44%;width:120px;height:120px;margin:-60px 0 0 -60px;border:2px solid #d4a84b;border-radius:50%;opacity:0;animation:abRing 1.7s .15s ease-out}
+@keyframes abRing{0%{transform:scale(.3);opacity:.8}100%{transform:scale(5.5);opacity:0}}
+.ab-wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:-6vh}
+.ab-wrap:before{content:"";position:absolute;left:50%;top:-30px;width:300px;height:220px;margin-left:-150px;background:radial-gradient(closest-side,#d4a84b33,transparent);pointer-events:none}
+.ab-emblem{position:relative;width:min(230px,58vw);animation:abEmb .9s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 8px 14px #000a)}
+.ab-emblem img{width:100%;display:block}
+@keyframes abEmb{from{opacity:0;transform:scale(.82);filter:blur(8px)}}
+.abu-ar{width:min(210px,54vw);animation:abuReveal .7s 1.1s both}
+.gline{animation:abuLine .6s 1s forwards}
+@keyframes abuLine{to{width:min(220px,58vw)}}
+.ab-tag{margin:0;color:#f1d58a;font-size:13px;opacity:0;animation:abuFade .5s 1.5s forwards}
+.abu-sheen{animation:abuSweep .9s .95s ease-in-out forwards}
+/*HOME v2*/
+@media(max-width:760px){
+body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+.nav{height:52px}.logoAE{height:36px}.logoAr{height:22px}
+.iconbtn{width:36px;height:36px}.iconbtn svg{width:17px;height:17px}.count{min-width:16px;height:16px;font-size:9px;top:-4px;left:-4px}
+.hero{padding:8px 12px 10px;gap:8px}
+.hero-slider{aspect-ratio:16/10!important;max-height:240px;border-radius:16px}
+.hero h1{font-size:15px;line-height:1.5;margin:0 0 8px;font-weight:700}.hero h1 br{display:none}
+.hero-btns{gap:8px;margin:0}.hero-btns .btn{padding:9px 8px;font-size:12px;border-radius:10px}
+.section{padding:10px 12px 22px}.section-head h2{font-size:19px}
+.chips{top:calc(52px + env(safe-area-inset-top));padding:6px 12px;gap:6px}.chip{padding:7px 13px;font-size:12px}.chip svg{width:14px;height:14px}
+.product-media{height:140px}
+.bnav a{font-size:9.5px;padding:3px 0}.bnav svg{width:20px;height:20px}
+}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfdff"/><stop offset=".35" stop-color="#aab6c8"/><stop offset=".5" stop-color="#eef3fa"/><stop offset=".82" stop-color="#6f7c92"/><stop offset="1" stop-color="#c9d3e2"/></linearGradient><linearGradient id="gld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".4" stop-color="#d9a73e"/><stop offset=".6" stop-color="#f6dc8e"/><stop offset="1" stop-color="#9a6f1e"/></linearGradient></defs></svg>
 
-<div id="abuIntro" role="dialog" aria-label="أبو العنين"><button id="abuSkip" type="button">تخطي</button><div class="abu-logo" aria-hidden="true"><div class="slats"><span style="--i:0;--d:130%;animation-delay:0.10s"></span><span style="--i:1;--d:-130%;animation-delay:0.19s"></span><span style="--i:2;--d:130%;animation-delay:0.28s"></span><span style="--i:3;--d:-130%;animation-delay:0.37s"></span><span style="--i:4;--d:130%;animation-delay:0.46s"></span><span style="--i:5;--d:-130%;animation-delay:0.55s"></span><span style="--i:6;--d:130%;animation-delay:0.64s"></span><span style="--i:7;--d:-130%;animation-delay:0.73s"></span></div><i class="abu-sheen"></i></div><div class="abu-title"><img class="abu-ar" src="logo-ar.png" alt="أبو العنين"><i class="gline"></i><p>للحديد واكسسوارات النجارة</p></div></div>
+<div id="abuIntro" role="dialog" aria-label="أبو العنين"><i class="ab-ring"></i><div class="ab-wrap"><div class="ab-emblem"><img src="logo-ae.png" alt=""><i class="abu-sheen"></i></div><img class="abu-ar" src="logo-ar.png" alt="أبو العنين"><i class="gline"></i><p class="ab-tag">للحديد واكسسوارات النجارة</p></div></div>
 <div class="topline">اطلب مباشرة على واتساب: <a href="https://wa.me/201024509357" target="_blank" rel="noopener">01024509357</a></div>
 <header><nav class="nav">
 <a class="brand" href="#"><img class="logoAE" src="logo-ae.png" alt="ABO ELENEN ALUMINIUM"><img class="logoAr" src="logo-ar.png" alt="أبو العنين"></a>
@@ -216,7 +245,7 @@ async function loadStoreBranding(){
  const {data,error}=await MEDIA.list("slides",{limit:100,sortBy:{column:"created_at",order:"asc"}}).catch(()=>({data:null,error:1}));
  const files=(error||!data?[]:data).filter(x=>x.name&&!x.name.startsWith("."));
  const host=$("heroSlider");if(!host)return;
- const urls=files.length?files.map(x=>MEDIA.getPublicUrl("slides/"+x.name).data.publicUrl):["ad-1.jpg"]; 
+ const urls=files.length?files.map(x=>MEDIA.getPublicUrl("slides/"+x.name).data.publicUrl):["ad-1.jpg"];urls.push("fb-slide.jpg"); 
  host.innerHTML='<div class="hero-slider-track" id="heroSliderTrack">'+urls.map((u,n)=>'<img src="'+esc(u)+'" alt="صورة من منتجات أبو العنين" draggable="false" loading="'+(n===0?"eager":"lazy")+'">').join("")+'</div>'+(urls.length>1?'<div class="slider-dots">'+urls.map((_,n)=>'<button type="button" class="slider-dot '+(n===0?"active":"")+'" data-slide="'+n+'" aria-label="الصورة '+(n+1)+'"></button>').join("")+'</div>':"");
  if(urls.length>1){
   const track=host.querySelector("#heroSliderTrack");let current=0,startX=0,dragX=0,dragging=false,autoTimer=null;
@@ -225,9 +254,9 @@ async function loadStoreBranding(){
   const show=n=>{current=(n+urls.length)%urls.length;paint();};
   const stopAuto=()=>clearInterval(autoTimer);
   const startAuto=()=>{stopAuto();autoTimer=setInterval(()=>show(current+1),5000)};
-  host.addEventListener("click",e=>{const b=e.target.closest("[data-slide]");if(b){show(Number(b.dataset.slide));startAuto()}});
-  host.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;dragging=true;startX=e.clientX;dragX=0;stopAuto();host.classList.add("is-dragging");host.setPointerCapture?.(e.pointerId);paint(0,false)});
-  host.addEventListener("pointermove",e=>{if(!dragging)return;dragX=e.clientX-startX;paint(dragX,false)});
+  host.addEventListener("click",e=>{const b=e.target.closest("[data-slide]");if(b){show(Number(b.dataset.slide));startAuto()}else if(current===urls.length-1&&!host.dataset.drag)window.open("https://www.facebook.com/61579748824164/","_blank","noopener")});
+  host.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;dragging=true;host.dataset.drag="";startX=e.clientX;dragX=0;stopAuto();host.classList.add("is-dragging");host.setPointerCapture?.(e.pointerId);paint(0,false)});
+  host.addEventListener("pointermove",e=>{if(!dragging)return;dragX=e.clientX-startX;if(Math.abs(dragX)>6)host.dataset.drag="1";paint(dragX,false)});
   const finishDrag=()=>{if(!dragging)return;dragging=false;host.classList.remove("is-dragging");if(Math.abs(dragX)>Math.min(55,width()*.14))show(current+(dragX<0?1:-1));else paint();dragX=0;startAuto()};
   host.addEventListener("pointerup",finishDrag);host.addEventListener("pointercancel",finishDrag);host.addEventListener("lostpointercapture",finishDrag);
   window.addEventListener("resize",()=>paint(0,false));startAuto();
@@ -264,8 +293,7 @@ const abuB=loadStoreBranding().catch(console.error);
 const abuC=loadCatalog().catch(err=>{useLocal();renderCategories();renderProducts();console.error(err);return;$("products").innerHTML='<div class="empty">تعذر تحميل الكتالوج حاليًا. تقدر تطلب المساعدة مباشرة على <a href="https://wa.me/'+WA+'" style="color:var(--wood);font-weight:800">واتساب</a>.</div>';console.error(err)});window.abuReady=Promise.all([abuB,abuC]);
 </script>
 <nav class="bnav"><a href="#home"><svg viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9H3z"/></svg>الرئيسية</a><a href="#catalog"><svg viewBox="0 0 24 24"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg>المنتجات</a><a href="#" id="bnCart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 9H6"/></svg>السلة</a><a href="#social"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>تواصل</a></nav><script>(()=>{const i=document.getElementById("abuIntro");if(!i)return;let c=0;const go=()=>{if(c)return;c=1;i.classList.add("is-leaving");setTimeout(()=>i.remove(),450)};
-document.getElementById("abuSkip").addEventListener("click",go);
-Promise.all([new Promise(r=>setTimeout(r,3100)),Promise.race([window.abuReady||Promise.resolve(),new Promise(r=>setTimeout(r,3500))])]).then(go)})();
+Promise.all([new Promise(r=>setTimeout(r,2500)),Promise.race([window.abuReady||Promise.resolve(),new Promise(r=>setTimeout(r,3500))])]).then(go)})();
 document.getElementById("heroInstall")?.addEventListener("click",()=>$("installBtn").click());
 document.getElementById("bnCart")?.addEventListener("click",e=>{e.preventDefault();openCart(true)});
 async function diag(){let m="",t="";try{const r=await fetch("manifest.webmanifest",{cache:"no-store"});if(!r.ok)m="ملف manifest مش موجود ("+r.status+")"}catch{m="ملف manifest مش بيتحمل"}try{const g=await navigator.serviceWorker.getRegistration();if(!g)t="ملف sw.js مش متسجل"}catch{t="المتصفح ده مش بيدعم التثبيت"}
