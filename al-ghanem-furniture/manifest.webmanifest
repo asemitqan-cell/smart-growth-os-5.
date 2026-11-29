@@ -1,0 +1,12 @@
+{
+  "name": "الغانم للأثاث",
+  "short_name": "الغانم للأثاث",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171512",
+  "theme_color": "#171512",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": []
+}
