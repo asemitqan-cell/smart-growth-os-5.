@@ -1,0 +1,12 @@
+{
+  "name": "الشروق للأدوات المكتبية",
+  "short_name": "الشروق للأدوات المكتبية",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101d2b",
+  "theme_color": "#101d2b",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": []
+}
