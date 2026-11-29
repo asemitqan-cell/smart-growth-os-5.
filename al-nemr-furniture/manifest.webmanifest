@@ -1,0 +1,12 @@
+{
+  "name": "النمر للأثاث",
+  "short_name": "النمر للأثاث",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111713",
+  "theme_color": "#111713",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": []
+}
