@@ -34,6 +34,62 @@ table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:13px 15p
 @media(max-width:560px){.top,header{align-items:flex-start;flex-wrap:wrap}.top>div:last-child,header>div:last-child{width:100%;display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.top a{margin:0}.brand{font-size:18px}h1{font-size:23px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card,.formcard{padding:14px}.metric{font-size:24px}.row2{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button,nav a{font-size:12px;padding:10px 9px}}
 
 /* SMART GROWTH OS — central command dashboard */:root{--bg:#f3f6fa;--panel:#fff;--line:#e4eaf1;--txt:#17283d;--muted:#6f8093;--green:#087f70;--green2:#e0f5ef;--navy:#10243a;--shadow:0 14px 36px rgba(16,36,58,.08)}body{background:radial-gradient(ellipse at 90% 0,#dcefe9 0,transparent 38%),var(--bg)}.top{box-shadow:0 6px 28px #10243a0a;border-bottom:1px solid var(--line)}.brand:before{border-radius:12px 12px 12px 3px;background:linear-gradient(145deg,#17ad91,#087f70);box-shadow:0 7px 18px #087f7030}aside{background:linear-gradient(180deg,#10243a,#0c1b2c);border-left:1px solid #ffffff12}nav button,nav a{border:1px solid transparent}nav button.active,nav button:hover,nav a:hover{background:linear-gradient(100deg,#1b4053,#183449);border-color:#4dd3b02b}main{max-width:1700px}.card,.formcard{border-radius:18px;box-shadow:var(--shadow);border-color:#e5ebf2}.grid>.card:after{width:4px;background:linear-gradient(180deg,#16b596,#b3eadd)}.metric{color:#087f70}.list{border-radius:16px;box-shadow:var(--shadow)}th{background:#f2f6f9}button{box-shadow:0 5px 14px #087f7018}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #18a88d;outline-offset:3px}@media(max-width:900px){aside{border-radius:0 0 18px 18px}}
+
+/* Unified store switcher + responsive dashboard polish */
+.store-menu{position:relative;display:inline-block;z-index:30;direction:rtl}
+.store-menu summary{list-style:none;display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #dce9e7;border-radius:13px;background:#f1faf7;color:#126c5d;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px #10243a0a}
+.store-menu summary::-webkit-details-marker{display:none}
+.store-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#d9f2e9;color:#087f70;font-size:17px}
+.store-chevron{font-size:17px;transition:transform .2s}
+.store-menu[open] .store-chevron{transform:rotate(180deg)}
+.store-popover{position:absolute;top:calc(100% + 10px);right:0;width:min(340px,calc(100vw - 28px));max-height:min(70vh,560px);overflow:auto;padding:13px;background:#fff;border:1px solid #e2eaf0;border-radius:17px;box-shadow:0 20px 55px #10243a24}
+.current-company{padding:4px 3px 12px;margin-bottom:10px;border-bottom:1px solid #edf1f5}
+.current-company label{display:block;margin:0 0 5px;color:#718096;font-size:12px;font-weight:800}
+.current-company select{margin:0;background:#f8fbfc}
+.store-list-title{font-size:11px;color:#8795a5;font-weight:800;padding:2px 7px 8px}
+.store-item{padding:9px 8px;border-radius:11px;border-bottom:1px solid #f0f3f6}
+.store-item:last-child{border-bottom:0}
+.store-item strong{display:block;font-size:13px;color:#24394d;margin-bottom:6px}
+.store-item>div{display:flex;gap:8px;flex-wrap:wrap}
+.store-item a{display:inline-flex;align-items:center;padding:6px 9px;border-radius:8px;background:#eef7f4;color:#087f70;text-decoration:none;font-size:11px;font-weight:800}
+.store-item a:hover{background:#dff4ec}
+header.top,.top{gap:12px}
+header.top>div:last-child,.top>div:last-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header.top>div:last-child>a{margin:0!important}
+aside>label:has(+ #companySelect),#companySelect{display:none}
+nav a.nav-link{margin-top:8px}
+.list{max-width:100%;overflow:auto}
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr}
+ aside{position:relative;top:auto;height:auto;max-height:none;padding:12px 14px}
+ nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}
+ nav button,nav a{justify-content:center;text-align:center;padding:10px 7px;font-size:12px}
+ main{padding:20px 15px}
+ .layout{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ header.top,.top{position:sticky;top:0;padding:10px 12px;align-items:center;flex-wrap:wrap;gap:8px}
+ header.top>div:first-child,.top>div:first-child{flex:1;min-width:150px}
+ header.top>div:last-child,.top>div:last-child{width:100%;display:flex;align-items:center;justify-content:space-between;gap:7px}
+ .brand{font-size:16px}.brand:before{width:31px;height:31px;margin-left:7px}
+ .sub{font-size:10px}
+ .store-menu{flex:1;min-width:0}
+ .store-menu summary{justify-content:center;width:100%;padding:8px 10px;font-size:12px}
+ .store-popover{position:fixed;top:118px;right:12px;left:12px;width:auto;max-height:calc(100dvh - 140px)}
+ nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav button,nav a{justify-content:flex-start;text-align:right;padding:10px;font-size:12px}
+ main{padding:16px 12px}
+ .toolbar{gap:8px;margin-bottom:16px}
+ h1{font-size:22px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card,.formcard{padding:13px}
+ .metric{font-size:23px}
+ .row2{grid-template-columns:1fr}
+ .list{border-radius:12px}
+ table{min-width:540px}
+}
+@media(max-width:370px){.store-label{font-size:11px}.store-menu summary{gap:5px}.brand{font-size:15px}}
+
 </style></head><body>
 <section id="auth"><div class="brand">Smart Growth OS</div><p class="sub">منظومة إدارة التسويق والمبيعات الذكية</p>
 <div id="loginPanel"><h2 style="margin-top:25px">تسجيل الدخول</h2>
@@ -42,8 +98,8 @@ table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:13px 15p
 <div class="row2"><button id="loginBtn" onclick="signIn()">دخول</button><button class="secondary" onclick="signUp()">إنشاء حساب</button></div>
 <button class="secondary" onclick="sendPasswordReset()">نسيت كلمة المرور؟</button><p id="authMsg" class="msg"></p></div>
 <div id="resetPanel" class="hidden"><h2 style="margin-top:25px">تعيين كلمة مرور جديدة</h2><p class="sub">اكتب كلمة مرور جديدة لحسابك.</p><label>كلمة المرور الجديدة</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="8 أحرف على الأقل"><label>تأكيد كلمة المرور</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="أعد كتابة كلمة المرور"><button onclick="saveNewPassword()">حفظ كلمة المرور الجديدة</button><p id="resetMsg" class="msg"></p></div></section>
-<div id="app"><header class="top"><div><div class="brand">Smart Growth OS</div><div class="sub">مركز إدارة الشركة والعملاء والتسويق والمبيعات</div></div><div><a href="operations.html" style="display:inline-block;margin-left:10px;padding:9px 12px;border-radius:9px;background:#203b49;color:#8ee7ce;text-decoration:none;font-size:13px">مركز إدارة المشاريع</a> <span id="userEmail" class="muted"></span> <button class="secondary" onclick="signOut()">خروج</button></div></header>
-<div class="shell"><aside><label>المتجر الحالي</label><select id="companySelect" onchange="changeCompany()"></select><nav id="nav">
+<div id="app"><header class="top"><div><div class="brand">Smart Growth OS</div><div class="sub">مركز إدارة الشركة والعملاء والتسويق والمبيعات</div></div><div><details class="store-menu"><summary><span class="store-icon">▣</span><span class="store-label">المتجر الحالي</span><span class="store-chevron">⌄</span></summary><div class="store-popover"><div class="current-company"><label for="companySelect">اختيار مساحة التسويق</label><select id="companySelect" onchange="changeCompany()"></select></div><div class="store-list-title">كل المتاجر</div><div class="store-item"><strong>الأميرة</strong><div><a href="al-amira/index.html">معاينة المتجر</a><a href="al-amira/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>أبو العنين</strong><div><a href="abo-alanein/index.html">معاينة المتجر</a><a href="abo-alanein/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>ماك ليد للإضاءة</strong><div><a href="noor-lighting/index.html">معاينة المتجر</a><a href="noor-lighting/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>الغانم للأثاث</strong><div><a href="al-ghanem-furniture/index.html">معاينة المتجر</a><a href="al-ghanem-furniture/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>الوليد للأثاث</strong><div><a href="al-waleed-furniture/index.html">معاينة المتجر</a><a href="al-waleed-furniture/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>موناليزا للأثاث</strong><div><a href="monaliza-furniture/index.html">معاينة المتجر</a><a href="monaliza-furniture/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>النمر للأثاث</strong><div><a href="al-nemr-furniture/index.html">معاينة المتجر</a><a href="al-nemr-furniture/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>الشروق للأدوات المكتبية</strong><div><a href="al-shorouk-stationery/index.html">معاينة المتجر</a><a href="al-shorouk-stationery/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>الرحاب بلاست</strong><div><a href="al-rehab-plast/index.html">معاينة المتجر</a><a href="al-rehab-plast/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>ليلى</strong><div><a href="layla-store/index.html">معاينة المتجر</a><a href="layla-store/admin.html">إدارة المتجر</a></div></div></div></details><a href="operations.html" style="display:inline-block;margin-left:10px;padding:9px 12px;border-radius:9px;background:#203b49;color:#8ee7ce;text-decoration:none;font-size:13px">مركز إدارة المشاريع</a> <span id="userEmail" class="muted"></span> <button class="secondary" onclick="signOut()">خروج</button></div></header>
+<div class="shell"><aside><nav id="nav">
 <button class="active" data-page="overview" onclick="go('overview')">لوحة المؤشرات</button>
 <button data-page="leads" onclick="go('leads')">العملاء المحتملون</button>
 <button data-page="campaigns" onclick="go('campaigns')">الحملات التسويقية</button>
@@ -52,22 +108,22 @@ table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:13px 15p
 <button data-page="inbox" onclick="go('inbox')">المحادثات</button>
 <button data-page="automations" onclick="go('automations')">سجل الأتمتة</button>
 <button data-page="company" onclick="go('company')">إعدادات المتجر</button><a class="nav-link" href="operations.html">إدارة المشاريع والتطبيقات ←</a>
-<a class="nav-link" href="noor-lighting/index.html">معاينة متجر ماك ليد للإضاءة ←</a>
-<a class="nav-link" href="noor-lighting/admin.html">إدارة متجر ماك ليد للإضاءة ←</a>
-<a class="nav-link" href="al-ghanem-furniture/admin.html">إدارة متجر الغانم للأثاث ←</a>
-<a class="nav-link" href="al-ghanem-furniture/index.html">معاينة متجر الغانم للأثاث ←</a>
-<a class="nav-link" href="al-waleed-furniture/admin.html">إدارة متجر الوليد للأثاث ←</a>
-<a class="nav-link" href="al-waleed-furniture/index.html">معاينة متجر الوليد للأثاث ←</a>
-<a class="nav-link" href="monaliza-furniture/admin.html">إدارة متجر موناليزا للأثاث ←</a>
-<a class="nav-link" href="monaliza-furniture/index.html">معاينة متجر موناليزا للأثاث ←</a>
-<a class="nav-link" href="al-nemr-furniture/admin.html">إدارة متجر النمر للأثاث ←</a>
-<a class="nav-link" href="al-nemr-furniture/index.html">معاينة متجر النمر للأثاث ←</a>
-<a class="nav-link" href="al-shorouk-stationery/admin.html">إدارة متجر الشروق للأدوات المكتبية ←</a>
-<a class="nav-link" href="al-shorouk-stationery/index.html">معاينة متجر الشروق للأدوات المكتبية ←</a>
-<a class="nav-link" href="al-rehab-plast/admin.html">إدارة متجر الرحاب بلاست ←</a>
-<a class="nav-link" href="al-rehab-plast/index.html">معاينة متجر الرحاب بلاست ←</a>
-<a class="nav-link" href="layla-store/admin.html">إدارة متجر ليلى ←</a>
-<a class="nav-link" href="layla-store/index.html">معاينة متجر ليلى ←</a></nav></aside>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav></aside>
 <main><div class="toolbar"><div><h1 id="pageTitle">لوحة المؤشرات</h1><div class="muted" id="pageDesc">ملخص أداء الشركة في مكان واحد</div></div><div style="margin-right:auto"><button class="secondary" onclick="refreshPage()">تحديث البيانات</button></div></div>
 <div id="message" class="msg"></div><section id="view"></section></main></div></div>
 <script>
