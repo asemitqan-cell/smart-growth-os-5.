@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Smart Growth OS",
+  "short_name": "Smart Growth",
+  "description": "منظومة إدارة التسويق والمبيعات الذكية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6fa",
+  "theme_color": "#10243a",
+  "icons": [
+    { "src": "./logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
