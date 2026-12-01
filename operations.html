@@ -75,13 +75,35 @@ tbody tr:hover{background:#f4fbf8}
 
 
 /* SMART GROWTH OS — operations control center */:root{--bg:#f1f5f9;--panel:#fff;--line:#e2e9f0;--txt:#162a40;--muted:#6d8094;--green:#087f70;--green2:#e0f5ef;--navy:#10243a;--gold:#c18b35;--shadow:0 14px 38px rgba(16,36,58,.08)}body{background:radial-gradient(ellipse at 95% 0,#dcefe9,transparent 38%),var(--bg)}header,.top{box-shadow:0 6px 24px #10243a0a}h1,h2{letter-spacing:-.3px}.card,.formcard{border-radius:18px;border-color:var(--line);box-shadow:var(--shadow)}.card:before{border-radius:18px}button{box-shadow:0 5px 14px #087f7018}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #18a88d;outline-offset:3px}th{background:#f2f6f9}tr:hover td{background:#f8fbfc}.layout{gap:20px}@media(max-width:760px){.card,.formcard{border-radius:14px}}
+
+/* Unified store switcher + responsive dashboard polish */
+.store-menu{position:relative;display:inline-block;z-index:30;direction:rtl}
+.store-menu summary{list-style:none;display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #dce9e7;border-radius:13px;background:#f1faf7;color:#126c5d;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px #10243a0a}
+.store-menu summary::-webkit-details-marker{display:none}
+.store-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#d9f2e9;color:#087f70;font-size:17px}
+.store-chevron{font-size:17px;transition:transform .2s}
+.store-menu[open] .store-chevron{transform:rotate(180deg)}
+.store-popover{position:absolute;top:calc(100% + 10px);right:0;width:min(340px,calc(100vw - 28px));max-height:min(70vh,560px);overflow:auto;padding:13px;background:#fff;border:1px solid #e2eaf0;border-radius:17px;box-shadow:0 20px 55px #10243a24}
+.store-list-title{font-size:11px;color:#8795a5;font-weight:800;padding:2px 7px 8px}
+.store-item{padding:9px 8px;border-radius:11px;border-bottom:1px solid #f0f3f6}
+.store-item:last-child{border-bottom:0}
+.store-item strong{display:block;font-size:13px;color:#24394d;margin-bottom:6px}
+.store-item>div{display:flex;gap:8px;flex-wrap:wrap}
+.store-item a{display:inline-flex;align-items:center;padding:6px 9px;border-radius:8px;background:#eef7f4;color:#087f70;text-decoration:none;font-size:11px;font-weight:800}
+.store-item a:hover{background:#dff4ec}
+header.top>div:last-child,.top>div:last-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header.top>div:last-child>a{margin:0!important}
+nav a.nav-link{margin-top:8px}
+.list{max-width:100%;overflow:auto}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{position:relative;top:auto;height:auto;max-height:none;padding:12px 14px}nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}nav button,nav a{justify-content:center;text-align:center;padding:10px 7px;font-size:12px}main{padding:20px 15px}.layout{grid-template-columns:1fr}}
+@media(max-width:620px){header.top,.top{position:sticky;top:0;padding:10px 12px;align-items:center;flex-wrap:wrap;gap:8px}header.top>div:first-child,.top>div:first-child{flex:1;min-width:150px}header.top>div:last-child,.top>div:last-child{width:100%;display:flex;align-items:center;justify-content:space-between;gap:7px}.brand{font-size:16px}.brand:before{width:31px;height:31px;margin-left:7px}.store-menu{flex:1;min-width:0}.store-menu summary{justify-content:center;width:100%;padding:8px 10px;font-size:12px}.store-popover{position:fixed;top:118px;right:12px;left:12px;width:auto;max-height:calc(100dvh - 140px)}nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button,nav a{justify-content:flex-start;text-align:right;padding:10px;font-size:12px}main{padding:16px 12px}.toolbar{gap:8px;margin-bottom:16px}h1{font-size:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card,.formcard{padding:13px}.metric{font-size:23px}.row2{grid-template-columns:1fr}.list{border-radius:12px}table{min-width:540px}}
 </style></head>
 <body>
 <section id="auth"><div class="brand">Smart Growth OS</div><p class="muted">مركز إدارة المشاريع والعملاء والاشتراكات</p><h2 style="margin-top:24px">تسجيل الدخول</h2>
 <label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username">
 <label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password">
 <button id="login" style="width:100%;margin-top:12px" onclick="signIn()">دخول</button><p id="authMsg" class="msg"></p></section>
-<div id="app"><header><div><div class="brand">مركز إدارة المشاريع</div><div class="muted" style="font-size:12px">Smart Growth OS · لوحة داخلية</div></div><div><span id="userEmail" class="muted"></span> <a class="back" href="./index.html">العودة إلى نظام التسويق</a> <button style="margin-right:6px" onclick="signOut()">خروج</button></div></header>
+<div id="app"><header class="top"><div><div class="brand">مركز إدارة المشاريع</div><div class="muted" style="font-size:12px">Smart Growth OS · لوحة داخلية</div></div><div><details class="store-menu"><summary><span class="store-icon">▣</span><span class="store-label">المتجر الحالي</span><span class="store-chevron">⌄</span></summary><div class="store-popover"><div class="store-list-title">كل المتاجر</div><div class="store-item"><strong>الأميرة</strong><div><a href="al-amira/index.html">معاينة المتجر</a><a href="al-amira/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>أبو العنين</strong><div><a href="abo-alanein/index.html">معاينة المتجر</a><a href="abo-alanein/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>ماك ليد للإضاءة</strong><div><a href="noor-lighting/index.html">معاينة المتجر</a><a href="noor-lighting/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>الغانم للأثاث</strong><div><a href="al-ghanem-furniture/index.html">معاينة المتجر</a><a href="al-ghanem-furniture/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>الوليد للأثاث</strong><div><a href="al-waleed-furniture/index.html">معاينة المتجر</a><a href="al-waleed-furniture/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>موناليزا للأثاث</strong><div><a href="monaliza-furniture/index.html">معاينة المتجر</a><a href="monaliza-furniture/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>النمر للأثاث</strong><div><a href="al-nemr-furniture/index.html">معاينة المتجر</a><a href="al-nemr-furniture/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>الشروق للأدوات المكتبية</strong><div><a href="al-shorouk-stationery/index.html">معاينة المتجر</a><a href="al-shorouk-stationery/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>الرحاب بلاست</strong><div><a href="al-rehab-plast/index.html">معاينة المتجر</a><a href="al-rehab-plast/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>ليلى</strong><div><a href="layla-store/index.html">معاينة المتجر</a><a href="layla-store/admin.html">إدارة المتجر</a></div></div></div></details><span id="userEmail" class="muted"></span><a class="back" href="./index.html">نظام التسويق</a><button style="margin-right:6px" onclick="signOut()">خروج</button></div></header>
 <div class="shell"><aside><div class="muted">إدارة وتشغيل التطبيقات</div><nav id="nav">
 <button class="active" data-page="overview" onclick="go('overview')">نظرة عامة</button>
 <button data-page="projects" onclick="go('projects')">المشاريع والعملاء</button>
@@ -90,25 +112,25 @@ tbody tr:hover{background:#f4fbf8}
 <button data-page="expenses" onclick="go('expenses')">المصروفات</button>
 <button data-page="domains" onclick="go('domains')">الدومينات</button>
 <button data-page="tasks" onclick="go('tasks')">المهام والصيانة</button>
-<a class="nav-link" href="sidra-admin.html">إدارة متجر سيدرا ←</a>
-<a class="nav-link" href="al-amira/admin.html">إدارة متجر الأميرة ←</a>
-<a class="nav-link" href="abo-alanein/admin.html">إدارة متجر أبو العنين ←</a>
-<a class="nav-link" href="noor-lighting/admin.html">إدارة متجر ماك ليد للإضاءة ←</a>
-<a class="nav-link" href="noor-lighting/index.html">معاينة متجر ماك ليد ←</a>
-<a class="nav-link" href="al-ghanem-furniture/admin.html">إدارة متجر الغانم للأثاث ←</a>
-<a class="nav-link" href="al-ghanem-furniture/index.html">معاينة متجر الغانم للأثاث ←</a>
-<a class="nav-link" href="al-waleed-furniture/admin.html">إدارة متجر الوليد للأثاث ←</a>
-<a class="nav-link" href="al-waleed-furniture/index.html">معاينة متجر الوليد للأثاث ←</a>
-<a class="nav-link" href="monaliza-furniture/admin.html">إدارة متجر موناليزا للأثاث ←</a>
-<a class="nav-link" href="monaliza-furniture/index.html">معاينة متجر موناليزا للأثاث ←</a>
-<a class="nav-link" href="al-nemr-furniture/admin.html">إدارة متجر النمر للأثاث ←</a>
-<a class="nav-link" href="al-nemr-furniture/index.html">معاينة متجر النمر للأثاث ←</a>
-<a class="nav-link" href="al-shorouk-stationery/admin.html">إدارة متجر الشروق للأدوات المكتبية ←</a>
-<a class="nav-link" href="al-shorouk-stationery/index.html">معاينة متجر الشروق للأدوات المكتبية ←</a>
-<a class="nav-link" href="al-rehab-plast/admin.html">إدارة متجر الرحاب بلاست ←</a>
-<a class="nav-link" href="al-rehab-plast/index.html">معاينة متجر الرحاب بلاست ←</a>
-<a class="nav-link" href="layla-store/admin.html">إدارة متجر ليلى ←</a>
-<a class="nav-link" href="layla-store/index.html">معاينة متجر ليلى ←</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </nav></aside>
 <main><div class="toolbar"><div><h1 id="title">نظرة عامة</h1><div class="muted" id="desc">ملخص أعمالنا والتزامات العملاء</div></div><button onclick="refresh()">تحديث البيانات</button></div><div id="message" class="msg"></div><section id="view"></section></main>
 </div></div>
