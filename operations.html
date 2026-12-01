@@ -97,6 +97,79 @@ nav a.nav-link{margin-top:8px}
 .list{max-width:100%;overflow:auto}
 @media(max-width:900px){.shell{grid-template-columns:1fr}aside{position:relative;top:auto;height:auto;max-height:none;padding:12px 14px}nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}nav button,nav a{justify-content:center;text-align:center;padding:10px 7px;font-size:12px}main{padding:20px 15px}.layout{grid-template-columns:1fr}}
 @media(max-width:620px){header.top,.top{position:sticky;top:0;padding:10px 12px;align-items:center;flex-wrap:wrap;gap:8px}header.top>div:first-child,.top>div:first-child{flex:1;min-width:150px}header.top>div:last-child,.top>div:last-child{width:100%;display:flex;align-items:center;justify-content:space-between;gap:7px}.brand{font-size:16px}.brand:before{width:31px;height:31px;margin-left:7px}.store-menu{flex:1;min-width:0}.store-menu summary{justify-content:center;width:100%;padding:8px 10px;font-size:12px}.store-popover{position:fixed;top:118px;right:12px;left:12px;width:auto;max-height:calc(100dvh - 140px)}nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button,nav a{justify-content:flex-start;text-align:right;padding:10px;font-size:12px}main{padding:16px 12px}.toolbar{gap:8px;margin-bottom:16px}h1{font-size:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card,.formcard{padding:13px}.metric{font-size:23px}.row2{grid-template-columns:1fr}.list{border-radius:12px}table{min-width:540px}}
+
+/* Mobile layout repair: prevent overlapping text and squeezed controls */
+@media (max-width: 620px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  body { font-size:14px; line-height:1.65; }
+  #app { width:100%; overflow-x:clip; }
+  header.top, header, .top {
+    position:relative; display:flex; flex-direction:column; align-items:stretch;
+    justify-content:flex-start; width:100%; padding:12px 14px; gap:10px;
+  }
+  header.top > div:first-child, header > div:first-child, .top > div:first-child {
+    width:100%; min-width:0; flex:0 0 auto;
+  }
+  header.top > div:last-child, header > div:last-child, .top > div:last-child {
+    width:100%; min-width:0; display:flex; flex-direction:row; align-items:center;
+    justify-content:flex-start; flex-wrap:wrap; gap:8px;
+  }
+  .brand { font-size:17px; line-height:1.45; overflow-wrap:anywhere; }
+  .sub { font-size:11px; line-height:1.6; overflow-wrap:anywhere; }
+  .store-menu { display:block; flex:1 1 100%; width:100%; min-width:0; }
+  .store-menu summary { width:100%; min-height:44px; justify-content:center; white-space:normal; }
+  .store-popover { position:fixed; top:12px; right:12px; left:12px; width:auto;
+    max-height:calc(100dvh - 24px); z-index:1000; }
+  header.top a, header a, .top a, .back {
+    margin:0 !important; min-height:40px; display:inline-flex; align-items:center;
+    justify-content:center; flex:1 1 auto; text-align:center; white-space:normal;
+    line-height:1.4; padding:9px 10px;
+  }
+  header button, .top button { min-height:40px; padding:9px 13px; }
+  #userEmail { flex:1 1 100%; overflow-wrap:anywhere; font-size:11px; }
+  .shell { display:flex; flex-direction:column; width:100%; min-width:0; }
+  aside { width:100%; min-width:0; height:auto; max-height:none; padding:12px;
+    position:relative; overflow:visible; border-radius:0 0 14px 14px; }
+  nav { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px; margin:0; }
+  nav button, nav a { width:100%; min-width:0; min-height:44px; padding:9px 8px;
+    justify-content:flex-start; align-items:center; text-align:right; white-space:normal;
+    overflow-wrap:anywhere; word-break:normal; line-height:1.45; font-size:12px; }
+  nav button:before { flex:0 0 7px; }
+  main { width:100%; min-width:0; max-width:100%; padding:16px 12px; overflow:hidden; }
+  .toolbar { width:100%; min-width:0; display:flex; flex-wrap:wrap; align-items:flex-start; gap:10px; }
+  .toolbar > div { min-width:0; max-width:100%; }
+  .toolbar > div:first-child { width:100%; margin:0; }
+  h1 { font-size:21px; line-height:1.5; overflow-wrap:anywhere; }
+  h2 { font-size:16px; line-height:1.5; }
+  p, label, .muted, .msg, .empty, td, th, .pill, .card, .formcard {
+    overflow-wrap:anywhere; word-break:normal;
+  }
+  .grid { width:100%; grid-template-columns:minmax(0,1fr); gap:10px; margin:12px 0; }
+  .card, .formcard { width:100%; min-width:0; padding:14px; border-radius:14px; }
+  .metric { font-size:25px; line-height:1.3; }
+  .layout { display:flex; flex-direction:column; width:100%; min-width:0; gap:12px; }
+  .layout > *, .row2 > *, .formcard > *, .card > * { min-width:0; max-width:100%; }
+  .row2 { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+  input, textarea, select { width:100%; min-width:0; max-width:100%; font-size:14px; }
+  button { max-width:100%; white-space:normal; line-height:1.45; }
+  .list { display:block; width:100%; max-width:100%; overflow-x:auto;
+    -webkit-overflow-scrolling:touch; }
+  table { width:max-content; min-width:600px; }
+  th, td { padding:10px; font-size:12px; line-height:1.5; white-space:normal; }
+  img, canvas, video { max-width:100%; height:auto; }
+  .formcard button { margin-top:10px; }
+}
+@media (max-width:380px) {
+  nav { grid-template-columns:minmax(0,1fr); }
+  header.top, header, .top { padding:10px; }
+  main { padding:13px 10px; }
+  .brand { font-size:16px; }
+  .card, .formcard { padding:12px; }
+  .store-item > div { display:grid; grid-template-columns:1fr 1fr; }
+  .store-item a { justify-content:center; text-align:center; }
+}
+
 </style></head>
 <body>
 <section id="auth"><div class="brand">Smart Growth OS</div><p class="muted">مركز إدارة المشاريع والعملاء والاشتراكات</p><h2 style="margin-top:24px">تسجيل الدخول</h2>
