@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10243a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./logo.svg">
 <title>Smart Growth OS | إدارة الشركة</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -119,4 +119,4 @@ function saveCampaign(e){return formInsert(e,"campaigns",f=>({name:f.get("name")
 function saveContent(e){return formInsert(e,"content_items",f=>({title:f.get("title"),body:f.get("body"),content_type:f.get("content_type"),platform:f.get("platform"),status:f.get("status")}));}
 function saveFollowup(e){return formInsert(e,"followups",f=>({title:f.get("title"),description:f.get("description"),due_at:f.get("due_at")?new Date(f.get("due_at")).toISOString():null,status:f.get("status")}));}
 (async()=>{const {data}=await db.auth.getSession();if(data.session)await boot(data.session.user);})();
-</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("PWA service worker:",err)));}</script></body></html>
