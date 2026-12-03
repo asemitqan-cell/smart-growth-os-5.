@@ -1,6 +1,6 @@
 {
-  "name": "الشروق للأدوات المكتبية",
-  "short_name": "الشروق للأدوات المكتبية",
+  "name": "مكتبة الشروق بدمياط",
+  "short_name": "الشروق",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
