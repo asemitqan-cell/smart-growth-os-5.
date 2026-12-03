@@ -52,7 +52,7 @@
       "description": "كراسة سلك 60 ورقة غلاف مقوى، متوفرة بكل الأشكال.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-001.svg",
+      "image": "./assets/products/prd-001.svg",
       "is_wholesale": false
     },
     {
@@ -66,7 +66,7 @@
       "description": "علبة 10 أقلام جاف أزرق، كتابة ناعمة وطويلة.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-002.svg",
+      "image": "./assets/products/prd-002.svg",
       "is_wholesale": false
     },
     {
@@ -80,7 +80,7 @@
       "description": "أستيكة ومبراة في طقم واحد للمقلمة.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-003.svg",
+      "image": "./assets/products/prd-003.svg",
       "is_wholesale": false
     },
     {
@@ -94,7 +94,7 @@
       "description": "شنطة مدرسية بظهر مبطن وحمالات مريحة، أكثر من لون.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-004.svg",
+      "image": "./assets/products/prd-004.svg",
       "is_wholesale": false,
       "old_price": 290
     },
@@ -109,7 +109,7 @@
       "description": "مقلمة قماش بسحاب، واسعة تكفي الأقلام والأدوات.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-005.svg",
+      "image": "./assets/products/prd-005.svg",
       "is_wholesale": false
     },
     {
@@ -123,7 +123,7 @@
       "description": "24 لون خشبي في علبة معدنية، ألوان ثابتة وواضحة.",
       "in_stock": true,
       "brand": "أخرى",
-      "image": "/al-shorouk-stationery/assets/products/prd-006.svg",
+      "image": "./assets/products/prd-006.svg",
       "is_wholesale": false
     },
     {
@@ -137,7 +137,7 @@
       "description": "ماركر سبورة قابل للمسح، سن عريض، أسود وأزرق وأحمر.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-007.svg",
+      "image": "./assets/products/prd-007.svg",
       "is_wholesale": false
     },
     {
@@ -151,7 +151,7 @@
       "description": "4 هايلايتر ألوان فسفورية للمذاكرة والمراجعة.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-008.svg",
+      "image": "./assets/products/prd-008.svg",
       "is_wholesale": false
     },
     {
@@ -165,7 +165,7 @@
       "description": "ملف بلاستيك لحفظ الأوراق والمستندات، A4.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-009.svg",
+      "image": "./assets/products/prd-009.svg",
       "is_wholesale": false
     },
     {
@@ -179,7 +179,7 @@
       "description": "دباسة مكتبية مع علبة دبابيس احتياطية.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-010.svg",
+      "image": "./assets/products/prd-010.svg",
       "is_wholesale": false
     },
     {
@@ -193,7 +193,7 @@
       "description": "رزمة ورق طباعة A4 أبيض 80 جرام، 500 ورقة.",
       "in_stock": true,
       "brand": "أخرى",
-      "image": "/al-shorouk-stationery/assets/products/prd-011.svg",
+      "image": "./assets/products/prd-011.svg",
       "is_wholesale": false
     },
     {
@@ -207,7 +207,7 @@
       "description": "مقص مكتبي ولاصق شفاف في طقم واحد.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-012.svg",
+      "image": "./assets/products/prd-012.svg",
       "is_wholesale": false
     },
     {
@@ -221,7 +221,7 @@
       "description": "لعبة تعليم الحروف العربية للأطفال من 3 سنين.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-013.svg",
+      "image": "./assets/products/prd-013.svg",
       "is_wholesale": false
     },
     {
@@ -235,7 +235,7 @@
       "description": "بازل 100 قطعة بصورة ملونة، يقوي التركيز.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-014.svg",
+      "image": "./assets/products/prd-014.svg",
       "is_wholesale": false
     },
     {
@@ -249,7 +249,7 @@
       "description": "عروسة بملابس وإكسسوارات، مقاسات مختلفة.",
       "in_stock": true,
       "brand": "أخرى",
-      "image": "/al-shorouk-stationery/assets/products/prd-015.svg",
+      "image": "./assets/products/prd-015.svg",
       "is_wholesale": false
     },
     {
@@ -263,7 +263,7 @@
       "description": "عربية معدنية صغيرة بحجم اليد، أشكال متعددة.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-016.svg",
+      "image": "./assets/products/prd-016.svg",
       "is_wholesale": false
     },
     {
@@ -277,7 +277,7 @@
       "description": "علبة صلصال ملون آمن للأطفال.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-017.svg",
+      "image": "./assets/products/prd-017.svg",
       "is_wholesale": false
     },
     {
@@ -291,7 +291,7 @@
       "description": "قصص أطفال مصورة بالعربية، ورق مقوى.",
       "in_stock": true,
       "brand": "أخرى",
-      "image": "/al-shorouk-stationery/assets/products/prd-018.svg",
+      "image": "./assets/products/prd-018.svg",
       "is_wholesale": false
     },
     {
@@ -305,7 +305,7 @@
       "description": "كتاب تلوين وأنشطة للأطفال، 32 صفحة.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-019.svg",
+      "image": "./assets/products/prd-019.svg",
       "is_wholesale": false
     },
     {
@@ -319,7 +319,7 @@
       "description": "كتب خارجية للمرحلة الإعدادية، المواد الأساسية.",
       "in_stock": true,
       "brand": "أخرى",
-      "image": "/al-shorouk-stationery/assets/products/prd-020.svg",
+      "image": "./assets/products/prd-020.svg",
       "is_wholesale": false
     },
     {
@@ -333,7 +333,7 @@
       "description": "مصحف بخط واضح وورق أبيض، أحجام مختلفة.",
       "in_stock": true,
       "brand": "أخرى",
-      "image": "/al-shorouk-stationery/assets/products/prd-021.svg",
+      "image": "./assets/products/prd-021.svg",
       "is_wholesale": false
     },
     {
@@ -347,7 +347,7 @@
       "description": "فانوس رمضان وزينة للإضاءة، للمنزل أو المحل.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-022.svg",
+      "image": "./assets/products/prd-022.svg",
       "is_wholesale": false
     },
     {
@@ -361,7 +361,7 @@
       "description": "زينة أعياد الميلاد ورأس السنة، ألوان متعددة.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-023.svg",
+      "image": "./assets/products/prd-023.svg",
       "is_wholesale": false
     },
     {
@@ -375,7 +375,7 @@
       "description": "شنطة + كراسات + أقلام + مقلمة بسعر أرخص من شراء كل حاجة لوحدها.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-024.svg",
+      "image": "./assets/products/prd-024.svg",
       "is_wholesale": false,
       "old_price": 230
     },
@@ -390,7 +390,7 @@
       "description": "ساعة يد بسوار جلد، مناسبة كهدية.",
       "in_stock": true,
       "brand": "أخرى",
-      "image": "/al-shorouk-stationery/assets/products/prd-025.svg",
+      "image": "./assets/products/prd-025.svg",
       "is_wholesale": false
     },
     {
@@ -404,7 +404,7 @@
       "description": "جراب وإكسسوارات موبايل لموديلات مختلفة.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-026.svg",
+      "image": "./assets/products/prd-026.svg",
       "is_wholesale": false
     },
     {
@@ -418,7 +418,7 @@
       "description": "رول ورق تغليف هدايا بأشكال مختلفة.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-027.svg",
+      "image": "./assets/products/prd-027.svg",
       "is_wholesale": false
     },
     {
@@ -432,7 +432,7 @@
       "description": "12 دستة أقلام جاف بسعر الجملة، خصم حتى 15%.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-028.svg",
+      "image": "./assets/products/prd-028.svg",
       "is_wholesale": true,
       "old_price": 420
     },
@@ -447,7 +447,7 @@
       "description": "50 كراسة 60 ورقة بسعر الجملة للمدارس والمكتبات.",
       "in_stock": true,
       "brand": "PRIMA",
-      "image": "/al-shorouk-stationery/assets/products/prd-029.svg",
+      "image": "./assets/products/prd-029.svg",
       "is_wholesale": true,
       "old_price": 750
     }
