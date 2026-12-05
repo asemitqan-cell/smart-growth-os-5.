@@ -4,8 +4,8 @@
     "name_en": "PRIMA",
     "city": "دمياط",
     "address": "دمياط - أمام وخلف مسجد الشرباصي",
-    "phone": "PUT_SHOP_PHONE_HERE",
-    "whatsapp": "PUT_SHOP_WHATSAPP_HERE",
+    "phone": "+201006922132",
+    "whatsapp": "201019879929",
     "hours": "يومياً من 9 صباحاً حتى 10 مساءً - مغلق يوم الجمعة",
     "currency": "EGP",
     "payment": "الدفع عند الاستلام"
@@ -38,6 +38,10 @@
     {
       "id": "wholesale",
       "name": "عروض الجملة"
+    },
+    {
+      "id": "offers",
+      "name": "عروض"
     }
   ],
   "products": [
@@ -53,7 +57,12 @@
       "in_stock": true,
       "brand": "PRIMA",
       "image": "./assets/products/prd-001.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "ابتدائي",
+        "إعدادي",
+        "ثانوي"
+      ]
     },
     {
       "id": "prd-002",
@@ -67,7 +76,12 @@
       "in_stock": true,
       "brand": "PRIMA",
       "image": "./assets/products/prd-002.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "ابتدائي",
+        "إعدادي",
+        "ثانوي"
+      ]
     },
     {
       "id": "prd-003",
@@ -81,7 +95,11 @@
       "in_stock": true,
       "brand": "PRIMA",
       "image": "./assets/products/prd-003.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "حضانة",
+        "ابتدائي"
+      ]
     },
     {
       "id": "prd-004",
@@ -96,7 +114,13 @@
       "brand": "PRIMA",
       "image": "./assets/products/prd-004.svg",
       "is_wholesale": false,
-      "old_price": 290
+      "old_price": 290,
+      "stages": [
+        "حضانة",
+        "ابتدائي",
+        "إعدادي",
+        "ثانوي"
+      ]
     },
     {
       "id": "prd-005",
@@ -110,7 +134,13 @@
       "in_stock": true,
       "brand": "PRIMA",
       "image": "./assets/products/prd-005.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "حضانة",
+        "ابتدائي",
+        "إعدادي",
+        "ثانوي"
+      ]
     },
     {
       "id": "prd-006",
@@ -124,7 +154,12 @@
       "in_stock": true,
       "brand": "أخرى",
       "image": "./assets/products/prd-006.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "حضانة",
+        "ابتدائي",
+        "إعدادي"
+      ]
     },
     {
       "id": "prd-007",
@@ -138,7 +173,12 @@
       "in_stock": true,
       "brand": "PRIMA",
       "image": "./assets/products/prd-007.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "ابتدائي",
+        "إعدادي",
+        "ثانوي"
+      ]
     },
     {
       "id": "prd-008",
@@ -152,7 +192,11 @@
       "in_stock": true,
       "brand": "PRIMA",
       "image": "./assets/products/prd-008.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "إعدادي",
+        "ثانوي"
+      ]
     },
     {
       "id": "prd-009",
@@ -166,7 +210,12 @@
       "in_stock": true,
       "brand": "PRIMA",
       "image": "./assets/products/prd-009.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "ابتدائي",
+        "إعدادي",
+        "ثانوي"
+      ]
     },
     {
       "id": "prd-010",
@@ -180,7 +229,11 @@
       "in_stock": true,
       "brand": "PRIMA",
       "image": "./assets/products/prd-010.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "إعدادي",
+        "ثانوي"
+      ]
     },
     {
       "id": "prd-011",
@@ -194,7 +247,11 @@
       "in_stock": true,
       "brand": "أخرى",
       "image": "./assets/products/prd-011.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "إعدادي",
+        "ثانوي"
+      ]
     },
     {
       "id": "prd-012",
@@ -208,7 +265,11 @@
       "in_stock": true,
       "brand": "PRIMA",
       "image": "./assets/products/prd-012.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "حضانة",
+        "ابتدائي"
+      ]
     },
     {
       "id": "prd-013",
@@ -222,7 +283,10 @@
       "in_stock": true,
       "brand": "PRIMA",
       "image": "./assets/products/prd-013.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "حضانة"
+      ]
     },
     {
       "id": "prd-014",
@@ -236,7 +300,11 @@
       "in_stock": true,
       "brand": "PRIMA",
       "image": "./assets/products/prd-014.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "حضانة",
+        "ابتدائي"
+      ]
     },
     {
       "id": "prd-015",
@@ -250,7 +318,10 @@
       "in_stock": true,
       "brand": "أخرى",
       "image": "./assets/products/prd-015.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "حضانة"
+      ]
     },
     {
       "id": "prd-016",
@@ -264,7 +335,11 @@
       "in_stock": true,
       "brand": "PRIMA",
       "image": "./assets/products/prd-016.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "حضانة",
+        "ابتدائي"
+      ]
     },
     {
       "id": "prd-017",
@@ -278,7 +353,10 @@
       "in_stock": true,
       "brand": "PRIMA",
       "image": "./assets/products/prd-017.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "حضانة"
+      ]
     },
     {
       "id": "prd-018",
@@ -292,7 +370,11 @@
       "in_stock": true,
       "brand": "أخرى",
       "image": "./assets/products/prd-018.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "حضانة",
+        "ابتدائي"
+      ]
     },
     {
       "id": "prd-019",
@@ -306,7 +388,11 @@
       "in_stock": true,
       "brand": "PRIMA",
       "image": "./assets/products/prd-019.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "حضانة",
+        "ابتدائي"
+      ]
     },
     {
       "id": "prd-020",
@@ -320,7 +406,10 @@
       "in_stock": true,
       "brand": "أخرى",
       "image": "./assets/products/prd-020.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "إعدادي"
+      ]
     },
     {
       "id": "prd-021",
@@ -334,7 +423,13 @@
       "in_stock": true,
       "brand": "أخرى",
       "image": "./assets/products/prd-021.svg",
-      "is_wholesale": false
+      "is_wholesale": false,
+      "stages": [
+        "حضانة",
+        "ابتدائي",
+        "إعدادي",
+        "ثانوي"
+      ]
     },
     {
       "id": "prd-022",
@@ -450,6 +545,163 @@
       "image": "./assets/products/prd-029.svg",
       "is_wholesale": true,
       "old_price": 750
+    },
+    {
+      "id": "prd-030",
+      "name": "اسكوتر معدن",
+      "category": "offers",
+      "category_name": "عروض",
+      "price": 450,
+      "currency": "EGP",
+      "unit": "قطعة",
+      "description": "عرض المكتبة: اسكوتر معدن، وكل الألوان متوفرة. اطلبه على واتساب.",
+      "in_stock": true,
+      "brand": "أخرى",
+      "image": "./assets/offers/offer-scooter.jpg",
+      "is_wholesale": false,
+      "is_offer": true,
+      "images": [
+        "./assets/offers/offer-scooter.jpg"
+      ],
+      "source": "facebook-post 2026-12-04T17:11+02:00",
+      "hero": true
+    },
+    {
+      "id": "prd-031",
+      "name": "مخدة رقبة طبية",
+      "category": "offers",
+      "category_name": "عروض",
+      "price": 175,
+      "currency": "EGP",
+      "unit": "قطعة",
+      "description": "خامة داخلية وخارجية طبية، ومتوفرة بعدة ألوان.",
+      "in_stock": true,
+      "brand": "أخرى",
+      "image": "./assets/offers/offer-neckpillow.jpg",
+      "is_wholesale": false,
+      "is_offer": true,
+      "images": [
+        "./assets/offers/offer-neckpillow.jpg"
+      ],
+      "source": "facebook-post 2026-12-04T13:57+02:00",
+      "hero": true
+    },
+    {
+      "id": "prd-032",
+      "name": "شمسية",
+      "category": "offers",
+      "category_name": "عروض",
+      "price": 55,
+      "price_from": true,
+      "currency": "EGP",
+      "unit": "قطعة",
+      "description": "مقاسات وأشكال مختلفة، للكبار والأطفال. الأسعار تبدأ من ٥٥ ج.م.",
+      "in_stock": true,
+      "brand": "أخرى",
+      "image": "./assets/offers/offer-umbrella-1.jpg",
+      "is_wholesale": false,
+      "is_offer": true,
+      "images": [
+        "./assets/offers/offer-umbrella-1.jpg",
+        "./assets/offers/offer-umbrella-2.jpg",
+        "./assets/offers/offer-umbrella-3.jpg",
+        "./assets/offers/offer-umbrella-4.jpg"
+      ],
+      "source": "facebook-post 2026-12-03T22:09+02:00",
+      "hero": true
+    },
+    {
+      "id": "prd-033",
+      "name": "عرض الطباعة - أختام مدرسية",
+      "category": "offers",
+      "category_name": "عروض",
+      "price": null,
+      "currency": "EGP",
+      "unit": "قطعة",
+      "description": "أختام مدرسية بكل العبارات (أحسنت، ممتاز، جيد جدًا...). العرض على الطباعة، والسعر بالاستفسار.",
+      "in_stock": true,
+      "brand": "أخرى",
+      "image": "./assets/offers/offer-printing.jpg",
+      "is_wholesale": false,
+      "is_offer": true,
+      "images": [
+        "./assets/offers/offer-printing.jpg"
+      ],
+      "source": "facebook-post 2026-12-02T22:12+02:00"
+    },
+    {
+      "id": "prd-034",
+      "name": "فوانيس رمضان والزينة",
+      "category": "offers",
+      "category_name": "عروض",
+      "price": null,
+      "currency": "EGP",
+      "unit": "قطعة",
+      "description": "فوانيس أركان والمحروسة وكيان، وجوامع توزيعات (٢٥٠ قطعة في الكرتونة)، ومفارش وزواق وكوشنز وميداليات. السعر بالاستفسار.",
+      "in_stock": true,
+      "brand": "أخرى",
+      "image": "./assets/offers/offer-lanterns-1.jpg",
+      "is_wholesale": false,
+      "is_offer": true,
+      "images": [
+        "./assets/offers/offer-lanterns-1.jpg",
+        "./assets/offers/offer-lanterns-2.jpg",
+        "./assets/offers/offer-lanterns-3.jpg",
+        "./assets/offers/offer-lanterns-4.jpg",
+        "./assets/offers/offer-lanterns-5.jpg"
+      ],
+      "source": "facebook-post 2026-12-02T16:47+02:00",
+      "hero": true
+    }
+  ],
+  "packs": [
+    {
+      "id": "pack-kg",
+      "name": "باقة حضانة",
+      "stage": "حضانة",
+      "items": [
+        "prd-001",
+        "prd-006",
+        "prd-003",
+        "prd-012",
+        "prd-019"
+      ]
+    },
+    {
+      "id": "pack-primary",
+      "name": "باقة ابتدائي",
+      "stage": "ابتدائي",
+      "items": [
+        "prd-001",
+        "prd-002",
+        "prd-003",
+        "prd-005",
+        "prd-009"
+      ]
+    },
+    {
+      "id": "pack-prep",
+      "name": "باقة إعدادي",
+      "stage": "إعدادي",
+      "items": [
+        "prd-001",
+        "prd-002",
+        "prd-008",
+        "prd-009",
+        "prd-010"
+      ]
+    },
+    {
+      "id": "pack-secondary",
+      "name": "باقة ثانوي",
+      "stage": "ثانوي",
+      "items": [
+        "prd-001",
+        "prd-002",
+        "prd-008",
+        "prd-011",
+        "prd-010"
+      ]
     }
   ]
 }
