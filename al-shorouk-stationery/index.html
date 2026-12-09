@@ -675,7 +675,6 @@ select:hover{border-color:rgba(255,255,255,.3)}
     <p class="pnote">السعر ده مجموع أسعار القطع في المتجر.</p>
   </div>
 </div>
-<script src="./assets/ai-images.js"></script>
 <script>
 const DATA_URL="../data/al-shorouk-catalogue.json",$=id=>document.getElementById(id);
 const RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -704,25 +703,31 @@ document.addEventListener("error",function(e){
   if(!t||t.tagName!=="IMG"||t.dataset.chain||t.dataset.fb||t.closest(".brand"))return;
   showPanel(t);
 },true);
-/* منتجات لها صورة فوتوغرافية حقيقية: assets/products/<id>.jpg
-   لإضافة صورة جديدة ضع الملف هنا وأضف المعرّف إلى هذه القائمة */
+/* ملف الصور assets/ai-images.js يتحمّل بعد ظهور الكروت (غير معطّل للعرض) ويعرّف window.SHOROUK_IMAGES[id] = data URI.
+   لو الملف مش موجود الصفحة تشتغل زي الأول: jpg (للمنتجات PHOTOS) ثم صورة الكتالوج ثم svg ثم لوحة "الصورة قريبًا" */
 const PHOTOS=["prd-022","prd-030","prd-031","prd-032","prd-033","prd-034"];
+let AI="pending";
+function aiUri(id){const m=window.SHOROUK_IMAGES;const u=m&&m[id];return(typeof u==="string"&&u.slice(0,5)==="data:")?u:""}
 function chainFor(p){
   const list=[],base="./assets/products/"+p.id,img=String(p.image||"");
   const add=function(u){if(u&&list.indexOf(u)<0)list.push(u)};
-  /* الترتيب: صورة حقيقية (jpg) ثم صورة الذكاء الاصطناعي ثم صورة الكتالوج ثم svg */
+  if(AI==="ok"&&aiUri(p.id)){add("ai:"+p.id);add(img);add(base+".svg");return list.join("|")}
+  /* الملف لسه بيتحمّل: منتجات الصور الحقيقية تستنى (شيمر) بدل ما تطلب ملفات ممكن مش موجودة */
+  if(AI==="pending"&&PHOTOS.indexOf(p.id)>=0)return "";
   if(PHOTOS.indexOf(p.id)>=0)add(base+".jpg");
-  if(window.SHOROUK_IMAGES&&window.SHOROUK_IMAGES[p.id])add("ai:"+p.id);
   add(img);add(base+".svg");
   return list.join("|");
 }
 function loadChain(img){
-  const chain=(img.getAttribute("data-chain")||"").split("|").filter(Boolean);
+  const p=(products||[]).find(function(x){return x.id===img.dataset.id});
+  const chain=p?chainFor(p).split("|").filter(Boolean):[];
+  if(!chain.length){img.dataset.wait="1";return}
+  delete img.dataset.wait;
   let i=0;
   function step(){
     if(i>=chain.length){showPanel(img);return}
     let url=chain[i++];
-    if(url.slice(0,3)==="ai:")url=(window.SHOROUK_IMAGES||{})[url.slice(3)]||"";
+    if(url.slice(0,3)==="ai:")url=aiUri(url.slice(3));
     if(!url){step();return}
     img.onload=function(){img.onload=null;img.onerror=null;img.classList.add("in")};
     img.onerror=step;
@@ -732,6 +737,28 @@ function loadChain(img){
 }
 function loadChains(root){
   (root||document).querySelectorAll("img[data-chain]:not([src])").forEach(loadChain);
+}
+/* لما الملف يوصل: أي صورة ظاهرة (svg أو لوحة أو شيمر) تتبدل بصورة الملف من غير وميض */
+function swapAI(){
+  document.querySelectorAll("img[data-chain][data-id]").forEach(function(img){
+    const u=aiUri(img.dataset.id);
+    if(!u||(img.getAttribute("src")||"")===u)return;
+    const pre=new Image();
+    pre.onload=function(){
+      img.onload=null;img.onerror=null;
+      img.dataset.chain="1";delete img.dataset.wait;delete img.dataset.fb;
+      const fb=img.parentElement&&img.parentElement.querySelector(".imgfb");if(fb)fb.remove();
+      img.style.visibility="";img.src=u;img.classList.add("in");
+    };
+    pre.src=u;
+  });
+}
+function loadAI(){
+  const s=document.createElement("script");
+  s.async=true;s.src="./assets/ai-images.js";
+  s.onload=function(){AI=(window.SHOROUK_IMAGES&&typeof window.SHOROUK_IMAGES==="object")?"ok":"fail";if(AI==="ok")swapAI();else loadChains(document)};
+  s.onerror=function(){AI="fail";loadChains(document)};
+  document.head.appendChild(s);
 }
 function fadeIn(root){
   (root||document).querySelectorAll(".thumb img,.himg img").forEach(function(img){
@@ -799,7 +826,7 @@ function cardHTML(p,i,rail){
     ? '<button class="add askbtn" type="button" data-ask="'+p.id+'">اسأل على واتساب</button>'
     : '<button class="add" type="button" data-add="'+p.id+'" '+(!p.in_stock?"disabled":"")+'>'+(p.in_stock?"أضف للسلة":"غير متوفر")+'</button>';
   return '<article class="card'+(rail?'':' reveal')+'" style="--i:'+Math.min(i,4)+'">'
-    +'<div class="thumb"><span class="shim" aria-hidden="true"></span><img data-chain="'+esc(chainFor(p))+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">'+tag+'</div>'
+    +'<div class="thumb"><span class="shim" aria-hidden="true"></span><img data-chain="1" data-id="'+esc(p.id)+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">'+tag+'</div>'
     +'<div class="body">'
       +'<div class="meta"><span class="cat">'+esc(p.category_name)+'</span><span class="stock '+(p.in_stock?"":"out")+'">'+(p.in_stock?"متوفر":"غير متوفر")+'</span></div>'
       +'<h3>'+esc(p.name)+'</h3>'
@@ -902,6 +929,7 @@ function setup(){
   $("max").value=$("max").max;
   $("maxv").textContent=money(+$("max").value);
   chips();renderStages();renderPacks();renderPackCards();render();renderCart();watch(document);
+  loadAI();
 }
 
 /* ---------- events ---------- */
@@ -1078,7 +1106,7 @@ function heroPrice(p){return p.price==null?"اسأل عن السعر":(p.price_f
 function buildHero(){
   const offers=products.filter(p=>p.is_offer),marked=offers.filter(p=>p.hero);
   const pick=(marked.length?marked:offers).slice(0,4);
-  const slides=pick.map(p=>'<a class="hslide" href="#catalog" aria-label="'+esc(p.name)+'"><div class="himg"><span class="shim" aria-hidden="true"></span><img data-chain="'+esc(chainFor(p))+'" alt="'+esc(p.name)+'"><span class="hbadge">عرض</span></div><div class="hcap"><b>'+esc(p.name)+'</b><span>'+heroPrice(p)+'</span></div></a>');
+  const slides=pick.map(p=>'<a class="hslide" href="#catalog" aria-label="'+esc(p.name)+'"><div class="himg"><span class="shim" aria-hidden="true"></span><img data-chain="1" data-id="'+esc(p.id)+'" alt="'+esc(p.name)+'"><span class="hbadge">عرض</span></div><div class="hcap"><b>'+esc(p.name)+'</b><span>'+heroPrice(p)+'</span></div></a>');
   slides.push('<a class="hslide" href="https://www.facebook.com/ElshrokStationery" target="_blank" rel="noopener"><div class="hfollow">'+FB_SVG+'<b>تابعنا على الصفحة</b><small>كل العروض والمنتجات الجديدة بتنزل الأول على صفحة مكتبة الشروق</small><span class="go">افتح الصفحة</span></div></a>');
   $("heroart").innerHTML='<div class="hslider" id="hs" aria-roledescription="carousel" aria-label="عروض مكتبة الشروق"><div class="hstrack" id="hstrack">'+slides.join("")+'</div>'
     +'<button class="harrow prev" id="hprev" type="button" aria-label="الشريحة السابقة">›</button><button class="harrow next" id="hnext" type="button" aria-label="الشريحة التالية">‹</button>'
