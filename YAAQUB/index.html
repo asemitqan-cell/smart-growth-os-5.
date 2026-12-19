@@ -299,13 +299,12 @@ let sv=0,tReady=0,flag=null;
 const lgsrc=$("#lgsrc");
 function mkFlag(){if(lgsrc.naturalWidth)flag=makeFlag(lgsrc)}
 lgsrc.complete?mkFlag():lgsrc.addEventListener("load",mkFlag);
-function sunScene(){
- const e=P*P*(3-2*P),sx=W*.5,sy=H*(.88-.62*e),R=H*.72,al=.58+.42*e;
+function sunScene(gx,s){
+ const e=P*P*(3-2*P),sx=W*.5,sy=H*(.76-.40*e),R=H*.8,al=.62+.38*e;
  const gr=x.createRadialGradient(sx,sy,0,sx,sy,R);
- gr.addColorStop(0,`rgba(255,190,110,${.78*al})`);gr.addColorStop(.25,`rgba(255,120,60,${.28*al})`);gr.addColorStop(1,"rgba(255,100,40,0)");
+ gr.addColorStop(0,`rgba(255,190,110,${.8*al})`);gr.addColorStop(.25,`rgba(255,120,60,${.30*al})`);gr.addColorStop(1,"rgba(255,100,40,0)");
  x.fillStyle=gr;x.fillRect(0,0,W,H);
- x.fillStyle=`rgba(255,${Math.round(176+60*e)},${Math.round(120+60*e)},.96)`;
- x.beginPath();x.arc(sx,sy,H*(.085-.025*e),0,T);x.fill()}
+ x.fillStyle=`rgba(${Math.round(255)},${Math.round(176+60*e)},${Math.round(120+60*e)},.95)`;x.beginPath();x.arc(sx,sy,H*(.1-.035*e),0,T);x.fill()}
 function layer(l){
  const col=mix(skyB,[8,5,6],l.sh),hc=mix(col,[0,0,0],l.hs);
  const off=-P*W*l.par*1.4;
@@ -324,20 +323,18 @@ function layer(l){
    l.D.push({x:h.x+55*k,y:gy-2*k,vx:(Math.random()-.2)*.6,vy:-.2-Math.random()*.4,r:12*k,l:0,m:70+Math.random()*50});
   x.save();x.translate(h.x,gy-52*k+bob);x.scale(-k,k);x.rotate(.045*Math.sin(T*(h.ph*2+.25)));
   horse(x,h.ph,rgb(hc));x.restore()})}
-const realHorsePhoto=new Image();
-realHorsePhoto.src="https://images.unsplash.com/photo-1758573951518-6a096db4f818?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=85&w=2400";
 function scene(now){
- x.clearRect(0,0,W,H);
- if(realHorsePhoto.complete&&realHorsePhoto.naturalWidth){
-  const iw=realHorsePhoto.naturalWidth,ih=realHorsePhoto.naturalHeight;
-  const scale=Math.max(W/iw,H/ih),dw=iw*scale,dh=ih*scale;
-  x.drawImage(realHorsePhoto,(W-dw)/2,(H-dh)/2,dw,dh);
- }else{x.fillStyle="#17100d";x.fillRect(0,0,W,H)}
- const shade=x.createLinearGradient(0,0,0,H);
- shade.addColorStop(0,"rgba(10,7,7,.18)");shade.addColorStop(.55,"rgba(10,7,7,.28)");shade.addColorStop(1,"rgba(10,7,7,.76)");
- x.fillStyle=shade;x.fillRect(0,0,W,H);
- sunScene();
-}
+ const wide=W>=900,s=Math.min(H*.00216,W*.0032);
+ const gx=(wide?W*.28:W*.5)+50*s-P*W*3.4,gy=H*(wide?.87:.9);
+ sunScene(gx,s);
+ LAY.slice(0,2).forEach(layer);
+ if(P<.45&&tReady){
+  const t=(now-tReady)/1000,rear=reduce?1:sm((t-.5)/2),al=reduce?1:sm(t/1.1);
+  const hill=rgb(mix(skyB,[8,5,6],.9));
+  x.globalAlpha=al;x.fillStyle=hill;x.beginPath();x.moveTo(gx-380*s,H);x.quadraticCurveTo(gx-120*s,gy+4*s,gx+10*s,gy);x.quadraticCurveTo(gx+160*s,gy-2,gx+420*s,H);x.closePath();x.fill();
+  rider(x,{gx,gy,s,t:reduce?0:now/1000,rear,flag,col:rgb(mix(skyB,[0,0,0],.93))});
+  x.globalAlpha=1}
+ x.globalAlpha=sm((P-.06)/.1);layer(LAY[2]);x.globalAlpha=1}
 function frame(now){
  if(live){x.clearRect(0,0,W,H);scene(now||0);sv+=(Math.min(2.2,vel/28)-sv)*.08}
  if(!reduce)requestAnimationFrame(frame)}
