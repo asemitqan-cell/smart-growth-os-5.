@@ -96,6 +96,75 @@ dialog::backdrop{background:rgba(5,3,3,.78)}
 .x{position:absolute;top:8px;inset-inline-start:10px;z-index:2;background:rgba(14,10,11,.7);border:0;color:var(--sand);font-size:28px;width:40px;height:40px;border-radius:50%;cursor:pointer;line-height:1}
 @media(max-width:700px){.dg{grid-template-columns:1fr}.dg .im{min-height:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.tt,.sub,.sub2,.first .btn,.hint{opacity:1;filter:none;transform:none}}
+
+/* ===== تحسينات العرض على الموبايل ===== */
+@media (max-width: 600px) {
+  html, body { width:100%; max-width:100%; overflow-x:clip; }
+  body { font-size:16px; line-height:1.75; }
+  header {
+    padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+    gap:8px;
+    background:linear-gradient(180deg,rgba(14,10,11,.72),transparent);
+  }
+  .brand { gap:6px; font-size:1.12rem; white-space:nowrap; }
+  .brand svg { height:21px; flex:0 0 21px; }
+  nav { gap:0; font-size:13px; }
+  nav .btn { padding:7px 13px; min-height:38px; font-size:13px; white-space:nowrap; }
+  #hero { width:100vw; height:100svh; object-fit:cover; object-position:center 58%; }
+  #story { height:440svh; }
+  #stage { height:100svh; height:100dvh; }
+  .blk { padding-inline:18px; }
+  .blk.first {
+    padding: max(112px, 15svh) 20px 0;
+    place-content:start center;
+    justify-items:center;
+    text-align:center;
+  }
+  .tt { font-size:clamp(2.65rem, 12vw, 3.8rem); line-height:1.18; }
+  .sub { font-size:1.25rem; margin-top:5px; }
+  .sub2 { font-size:11px; margin-top:4px; }
+  .first .btn { margin-top:15px; padding:8px 20px; min-height:42px; }
+  .v { font-size:clamp(2.5rem, 11vw, 4rem); line-height:1.25; }
+  .blk p.c { max-width:19em; font-size:1rem; line-height:1.8; margin-top:12px; }
+  .s { padding:64px 18px; }
+  .sh { align-items:flex-start; gap:8px; margin-bottom:22px; }
+  .sh h2 { font-size:2.65rem; }
+  .sh p { font-size:.9rem; line-height:1.7; max-width:100%; }
+  #strip {
+    gap:14px;
+    padding:8px 18px 20px;
+    margin:0 -18px;
+    scroll-padding-inline:18px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .h { flex-basis:min(76vw,290px); }
+  .h h3 { font-size:1.8rem; margin-top:8px; }
+  .h p { font-size:13px; }
+  summary { padding:18px 0; font-size:1.65rem; gap:12px; }
+  summary::after { flex:0 0 auto; font-size:1.8rem; }
+  details p { font-size:.95rem; line-height:1.8; }
+  #book h2 { font-size:clamp(2.5rem, 11vw, 3.8rem); line-height:1.3; margin-bottom:24px; }
+  form { width:100%; gap:12px; }
+  input, textarea, select { font-size:16px; padding:11px 0; }
+  form .btn { min-height:46px; padding:9px 20px; }
+  footer { padding:22px 18px; font-size:13px; gap:8px 16px; }
+  dialog { width:calc(100vw - 20px); max-width:none; max-height:90dvh; }
+  .dg { grid-template-columns:minmax(0,1fr); }
+  .dg .im { min-height:0; height:32dvh; max-height:260px; }
+  .dg .im img { width:100%; height:100%; max-height:none; object-fit:cover; }
+  .dg .tx { padding:18px; }
+  .dg h3 { font-size:2rem; }
+  .dg dl { grid-template-columns:auto minmax(0,1fr); gap:5px 12px; font-size:14px; }
+  .dg .tx > p { overflow-wrap:anywhere; }
+  .dg .gl img { width:56px; height:56px; }
+  .x { position:sticky; float:inline-start; top:8px; margin:8px; }
+}
+@media (max-width: 380px) {
+  .brand { font-size:1rem; }
+  nav .btn { padding-inline:10px; font-size:12px; }
+  .tt { font-size:2.45rem; }
+  .h { flex-basis:82vw; }
+}
 </style>
 </head>
 <body>
