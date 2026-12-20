@@ -18,11 +18,11 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .r{font-family:"Aref Ruqaa",Cairo,serif;font-weight:700;line-height:1.5}
 #sky{position:fixed;inset:0;z-index:0;background:var(--night)}
-#vbg{position:fixed;inset:0;z-index:0;background:url(desert-idle.jpg) center/cover;filter:blur(36px) brightness(.5) saturate(1.1);transform:scale(1.15);pointer-events:none}
-#hero{position:fixed;top:0;height:100%;object-fit:cover;z-index:1;pointer-events:none;left:calc(28vw - 32.35vh);width:64.7vh;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+#vbg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:blur(36px) brightness(.45) saturate(1.1);transform:scale(1.15);pointer-events:none}
+#hero{position:fixed;top:0;height:100%;object-fit:cover;z-index:1;pointer-events:none;left:calc(28vw - 28.125vh);width:56.25vh;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 #shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,10,11,.5),rgba(14,10,11,0) 34%,rgba(14,10,11,0) 64%,rgba(14,10,11,.65))}
 #dim{position:fixed;inset:0;z-index:1;pointer-events:none;background:#0e0a0b;opacity:0}
-@media(max-width:900px){#vbg{display:none}#hero{inset:0;left:0;width:100%;object-position:78% 50%;-webkit-mask-image:none;mask-image:none}}
+@media(max-width:900px){#vbg{display:none}#hero{inset:0;left:0;width:100%;object-position:center 62%;-webkit-mask-image:none;mask-image:none}}
 header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:8px clamp(12px,2.2vw,30px) 22px;background:linear-gradient(180deg,rgba(14,10,11,.72),rgba(14,10,11,0))}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:1.6rem;color:var(--gold2)}
 .brand img{display:block;height:clamp(58px,7.2vw,88px);width:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.6))}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -52,11 +52,6 @@ body.ready .hint{opacity:.85}
  .blk.first{place-content:start center;justify-items:center;text-align:center;padding:13vh 6vw 0}
  .tt{font-size:clamp(2.6rem,11vw,4.2rem);line-height:1.15}.tt br{display:none}.sub{font-size:1.4rem}.first .btn{margin-top:12px;padding:8px 22px}.hint{display:none}}
 
-/* راية الدخلة */
-.flagwrap{margin:0;line-height:0;font-size:0;opacity:0;transform:translateY(20px);transition:opacity 1.6s,transform 1.8s cubic-bezier(.2,.7,.1,1) .2s}
-body.ready .flagwrap{opacity:1;transform:none}
-#flag{position:fixed;z-index:1;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
-#hero{transition:opacity .5s}
 /* شاشات القصة: جملة + صورة بالتبادل */
 .blk.split{place-content:unset;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,6vw,100px);align-items:center;justify-items:stretch;text-align:start;padding:0 clamp(24px,8vw,130px);--dx:46px}
 .blk.split.flip{--dx:-46px}
@@ -123,14 +118,13 @@ dialog::backdrop{background:rgba(5,3,3,.78)}
 .dg .gl img:hover{opacity:1}
 .x{position:absolute;top:8px;inset-inline-start:10px;z-index:2;background:rgba(14,10,11,.7);border:0;color:var(--sand);font-size:28px;width:40px;height:40px;border-radius:50%;cursor:pointer;line-height:1}
 @media(max-width:700px){.dg{grid-template-columns:1fr}.dg .im{min-height:0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.tt,.sub,.sub2,.first .btn,.hint,.flagwrap{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.tt,.sub,.sub2,.first .btn,.hint{opacity:1;filter:none;transform:none}}
 </style>
 </head>
 <body>
 <div id="sky"></div>
-<div id="vbg" aria-hidden="true"></div>
-<video id="hero" aria-hidden="true" muted playsinline preload="auto" poster="desert-idle.jpg"><source src="desert-rear.mp4" type="video/mp4"></video>
-<canvas id="flag" aria-hidden="true"></canvas>
+<video id="vbg" aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="intro-poster.jpg"><source src="yaqoub-intro.mp4" type="video/mp4"></video>
+<video id="hero" aria-hidden="true" autoplay muted loop playsinline preload="auto" poster="intro-poster.jpg"><source src="yaqoub-intro.mp4" type="video/mp4"></video>
 <div id="shade"></div><div id="dim"></div>
 
 <header>
@@ -218,59 +212,16 @@ $("#f").onsubmit=e=>{e.preventDefault();
 /* ===== فيديو الدخلة + السكرول ===== */
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const blks=[...document.querySelectorAll(".blk")],story=$("#story"),dim=$("#dim");
+const blks=[...document.querySelectorAll(".blk")],story=$("#story"),dim=$("#dim"),vids=[...document.querySelectorAll("#hero,#vbg")];
 let on=null;const hv=$("#hero"),chk=()=>{if(hv.videoWidth>hv.videoHeight)document.body.classList.add("wide")};hv.addEventListener("loadedmetadata",chk);chk();
+function playing(v){on=v;vids.forEach(e=>v&&!reduce?e.play().catch(()=>{}):e.pause())}
 function onScroll(){
  const r=story.getBoundingClientRect(),P=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),live=r.bottom>0;
- 
- if(P>.006&&armed&&!reduce){armed=false;rear()}if(P<.002)armed=true;dim.style.opacity=sm((P-.1)/.06)*.85;
+ if(live!==on)playing(live);
+ dim.style.opacity=sm((P-.1)/.06)*.85;
  blks.forEach(b=>{const[a,z]=b.dataset.r.split(",").map(Number);const o=Math.max(0,Math.min(1,Math.min((P-a)/.035,(z-P)/.035)));
   b.style.opacity=o;b.style.setProperty("--o",o);b.style.transform=`translateY(${(1-o)*24}px) scale(${.96+o*.04})`;b.style.pointerEvents=o>.5?"auto":"none"})}
 addEventListener("scroll",()=>requestAnimationFrame(onScroll),{passive:true});
-
-/* ===== الصحراء: راية + حصان بيشب ===== */
-const hero=$("#hero"),cv=$("#flag"),fx=cv.getContext("2d"),first=$(".blk.first"),neigh=new Audio("neigh.mp3");
-neigh.preload="none";
-let rearing=false,armed=true,cloth,layer,s,FW=380,FH,CL,CHt,N=64,still=reduce;
-const VW=352,VH=544;
-function vrect(){const r=hero.getBoundingClientRect(),k=Math.max(r.width/VW,r.height/VH),dw=VW*k,dh=VH*k,px=innerWidth<=900?.78:.5;return{ox:r.left+(r.width-dw)*px,oy:r.top+(r.height-dh)*.5,dw,dh}}
-function rear(){if(rearing)return;rearing=true;hero.style.opacity=1;hero.currentTime=0;hero.play().catch(()=>{rearing=false});try{neigh.currentTime=0;neigh.play().catch(()=>{})}catch(e){}}
-hero.addEventListener("ended",()=>{hero.style.opacity=0;setTimeout(()=>{hero.currentTime=0;hero.style.opacity=1;rearing=false},600)});
-const onHorse=(x,y)=>{if(scrollY>innerHeight*.45)return false;const v=vrect(),u=(x-v.ox)/v.dw,w=(y-v.oy)/v.dh;return u>.36&&u<.97&&w>.4&&w<.95};
-addEventListener("click",e=>{if(!e.target.closest("a,button,input,select,textarea,summary,dialog")&&onHorse(e.clientX,e.clientY))rear()});
-addEventListener("pointermove",e=>{if(e.pointerType==="mouse")document.body.style.cursor=!rearing&&onHorse(e.clientX,e.clientY)?"pointer":""},{passive:true});
-function place(){const v=vrect(),m=innerWidth<=900,cw=.5*v.dw,ch=.78*v.dh,dpr=Math.min(devicePixelRatio||1,2);
- cv.style.width=cw+"px";cv.style.height=ch+"px";cv.style.left=(v.ox+(m?.27:.15)*v.dw-.063*cw)+"px";cv.style.top=(v.oy+.18*v.dh)+"px";
- cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);s=cv.width/FW;FH=FW*ch/cw;
- layer=document.createElement("canvas");layer.width=cv.width;layer.height=cv.height;
- CL=Math.round(262*s);CHt=Math.round(100*s);cloth=document.createElement("canvas");cloth.width=CL;cloth.height=CHt;
- const c=cloth.getContext("2d"),nt=38*s;
- c.beginPath();c.moveTo(0,0);c.lineTo(CL,0);c.lineTo(CL-nt,CHt/2);c.lineTo(CL,CHt);c.lineTo(0,CHt);c.closePath();c.save();c.clip();
- let g=c.createLinearGradient(0,0,0,CHt);g.addColorStop(0,"#5e0f1e");g.addColorStop(1,"#240a10");c.fillStyle=g;c.fillRect(0,0,CL,CHt);
- for(let y=0;y<CHt;y+=3*s){c.fillStyle="rgba(255,255,255,.03)";c.fillRect(0,y,CL,1)}
- c.restore();
- const gold=c.createLinearGradient(0,0,CL,0);gold.addColorStop(0,"#f0cf7a");gold.addColorStop(.5,"#c9962b");gold.addColorStop(1,"#f0cf7a");
- c.strokeStyle=gold;c.lineWidth=3.5*s;c.beginPath();c.moveTo(3*s,3*s);c.lineTo(CL-3*s,3*s);c.lineTo(CL-nt-2*s,CHt/2);c.lineTo(CL-3*s,CHt-3*s);c.lineTo(3*s,CHt-3*s);c.closePath();c.stroke();
- c.lineWidth=1*s;c.beginPath();c.moveTo(10*s,10*s);c.lineTo(CL-8*s,10*s);c.lineTo(CL-nt-8*s,CHt/2);c.lineTo(CL-8*s,CHt-10*s);c.lineTo(10*s,CHt-10*s);c.closePath();c.stroke();
- const cx=(CL-nt*.7)/2;c.direction="rtl";c.textAlign="center";c.textBaseline="middle";c.fillStyle=gold;c.shadowColor="rgba(0,0,0,.55)";c.shadowBlur=5*s;
- c.font=`700 ${30*s}px "Aref Ruqaa",serif`;c.fillText("مربط آل يعقوب",cx,CHt*.42);
- c.shadowBlur=0;c.direction="ltr";c.font=`600 ${8.2*s}px Cairo,sans-serif`;try{c.letterSpacing=1.6*s+"px"}catch(e){}c.fillText("AL YAQOUB · ARABIAN HORSE STUD",cx,CHt*.76)}
-function frame(t){const l=layer.getContext("2d");l.clearRect(0,0,layer.width,layer.height);fx.clearRect(0,0,cv.width,cv.height);
- const px=24*s,top=44*s,base=(FH-26)*s;
- let g=fx.createLinearGradient(px-4*s,0,px+4*s,0);g.addColorStop(0,"#8c6a1c");g.addColorStop(.4,"#f0cf7a");g.addColorStop(1,"#6e5014");
- fx.fillStyle="rgba(0,0,0,.28)";fx.beginPath();fx.ellipse(px+30*s,base+2*s,38*s,6*s,0,0,7);fx.fill();
- fx.fillStyle=g;fx.fillRect(px-3.5*s,16*s,7*s,base-16*s);fx.beginPath();fx.arc(px,13*s,8*s,0,7);fx.fill();
- fx.fillStyle="#b88a2a";fx.fillRect(px-7*s,base-8*s,14*s,8*s);
- const sw=CL/N,amp=13*s;
- for(let i=0;i<N;i++){const sx=i*sw,u=sx/CL,ph=u*6.5-t*2.8,w=Math.sin(ph)+.4*Math.sin(ph*2.2-t*1.6),dy=still?0:amp*Math.pow(u,1.15)*w,dx=px+3.5*s+sx*(1-.05*u*Math.abs(w));
-  l.drawImage(cloth,sx,0,sw+1,CHt,dx,top+dy,sw+1,CHt);
-  if(!still){const d=Math.cos(ph)*u;l.globalCompositeOperation="source-atop";l.fillStyle=d>0?`rgba(255,235,200,${d*.2})`:`rgba(0,0,0,${-d*.32})`;l.fillRect(dx,top+dy-2,sw+1,CHt+4);l.globalCompositeOperation="source-over"}}
- fx.drawImage(layer,0,0)}
-let t0=performance.now();
-function loop(n){if(parseFloat(first.style.opacity||1)>.02)frame((n-t0)/1000);if(!still)requestAnimationFrame(loop)}
-place();Promise.race([document.fonts.load('700 80px "Aref Ruqaa"'),new Promise(r=>setTimeout(r,1500))]).then(()=>{place();frame(0)});
-addEventListener("resize",()=>{place();frame(0)});
-if(still)frame(0);else requestAnimationFrame(loop);
 onScroll();
 Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>setTimeout(()=>document.body.classList.add("ready"),150));
 </script>
