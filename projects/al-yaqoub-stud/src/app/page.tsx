@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowLeft, Instagram, Play, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowLeft, Play, Sparkles } from "lucide-react";
 
 const horses = [
   { name: "سلالة من الأصالة", type: "الخيول العربية الأصيلة", note: "مساحة مخصصة لعرض بيانات الخيل المعتمدة وصورها الحقيقية." },
@@ -59,8 +59,8 @@ export default function Home() {
 
       <section className="gallery section" id="gallery"><div className="section-kicker"><span>04</span><i /> MOMENTS & DETAILS</div><h2>{t.gallery}</h2><div className="gallery-grid"><div className="gallery-tile tile-one"><span>THE BEAUTY OF MOVEMENT</span></div><div className="gallery-tile tile-two"><span>ROOTED IN TRADITION</span></div><div className="gallery-tile tile-three"><span>THE SPIRIT WITHIN</span><Play size={27}/></div></div></section>
 
-      <section className="contact" id="contact"><div className="contact-bg" /><div className="contact-content"><div className="section-kicker"><span>05</span><i /> GET IN TOUCH</div><h2>{t.contact}</h2><p>{t.contactText}</p><a className="outline-link" href="mailto:info@alyaqoubstud.com">{english ? "CONTACT THE STUD" : "تواصل مع المربط"}<ArrowLeft size={16}/></a></div></section>
-      <footer><a className="brand" href="#home"><span className="brand-mark">𓃗</span><span><b>AL YAQOUB</b><small>ARABIAN HORSE STUD</small></span></a><p>{t.footer}</p><div className="social"><Instagram size={17}/><span>© {new Date().getFullYear()} AL YAQOUB STUD</span></div></footer>
+      <section className="contact" id="contact"><div className="contact-bg" /><div className="contact-content"><div className="section-kicker"><span>05</span><i /> GET IN TOUCH</div><h2>{t.contact}</h2><p>{t.contactText}</p><span className="contact-pending">{english ? "Official contact details will be added after approval." : "ستُضاف بيانات التواصل الرسمية بعد اعتمادها."}</span></div></section>
+      <footer><a className="brand" href="#home"><span className="brand-mark">𓃗</span><span><b>AL YAQOUB</b><small>ARABIAN HORSE STUD</small></span></a><p>{t.footer}</p><div className="social"><span>© {new Date().getFullYear()} AL YAQOUB STUD</span></div></footer>
     </main>
   );
 }
