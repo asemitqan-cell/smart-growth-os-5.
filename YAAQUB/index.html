@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مربط آل يعقوب | Al Yaqoub Arabian Horse Stud</title>
-<link rel="icon" type="image/png" href="assets/logo.png">
+<meta name="theme-color" content="#0B1812"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/logo.png"><link rel="icon" type="image/png" href="./assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
@@ -336,5 +336,6 @@ if(window.claude&&claude.use)Promise.all([claude.use('db'),claude.use('user'),cl
  db.doc('settings/site').onSnapshot(function(s){S.settings=s.exists?s.data():null;draw()},function(){});
  if(u)u.isOwner().then(function(ok){if(ok)$('ao').hidden=false})}).catch(function(){});
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}</script>
 </body>
 </html>

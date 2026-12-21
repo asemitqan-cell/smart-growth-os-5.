@@ -1,0 +1,20 @@
+{
+  "name": "مربط آل يعقوب | Al Yaqoub Arabian Horse Stud",
+  "short_name": "YAAQUB",
+  "description": "مربط آل يعقوب للخيل العربية الأصيلة",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B1812",
+  "theme_color": "#0B1812",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./assets/logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
