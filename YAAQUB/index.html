@@ -323,7 +323,7 @@ var snd=null,SOUND=true,spDone=false;
 function neigh(cb){if(!SOUND){cb&&cb(false);return}try{var a=snd||(snd=new Audio(IMG.NEIGH));a.volume=.55;a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){cb&&cb(true)}).catch(function(){cb&&cb(false)});else cb&&cb(true)}catch(e){cb&&cb(false)}}
 document.addEventListener('visibilitychange',function(){if(document.hidden&&snd)snd.pause()});
 function closeSplash(){if(spDone)return;spDone=true;var sp=$('splash');sp.classList.add('out');setTimeout(function(){sp.remove()},1100)}
-setTimeout(function(){neigh(function(ok){setTimeout(closeSplash,ok?2100:2700)})},600);
+setTimeout(function(){neigh()},600);setTimeout(closeSplash,4200);
 applyLang();
 Promise.all([(document.fonts&&document.fonts.ready)||0,new Promise(function(r){li.onload=r;li.onerror=r;li.src=IMG.LOGO})]).then(start);
 if(window.claude&&claude.use)Promise.all([claude.use('db'),claude.use('user'),claude.use('assets')]).then(function(r){db=r[0];ASSETS=r[2];var u=r[1];if(!db)return;
