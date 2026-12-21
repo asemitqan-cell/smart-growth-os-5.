@@ -114,10 +114,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 .fm label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}.fm .w{grid-column:1/-1}
 input,select,textarea{font:inherit;background:var(--g);color:var(--sand);border:1px solid var(--line);border-radius:12px;padding:8px 12px;width:100%}textarea{min-height:90px;resize:vertical}
 .note{color:var(--mute);font-size:14px;margin:8px 0 14px}
-.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.lang button{padding:0 12px;font:500 13px "IBM Plex Sans Arabic",sans-serif;color:var(--mute);letter-spacing:.06em}.lang [aria-pressed=true]{background:var(--gold);color:var(--g);font-weight:700}
+
 .tagl{font:400 26px/1.9 "Aref Ruqaa",Amiri,serif;color:var(--gold);margin-bottom:34px;max-width:620px}
 .hero h1{margin-bottom:16px}
-.snd{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--mute);flex:none}.snd svg{width:18px;height:18px}.snd[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.lang-toggle{min-width:42px;height:34px;padding:0 12px;border:1px solid var(--gold);border-radius:99px;color:var(--gold);font:700 13px "IBM Plex Sans Arabic",sans-serif;letter-spacing:.06em;transition:background .2s,color .2s}.lang-toggle:hover{background:var(--gold);color:var(--g)}
 .enter{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:2px 34px;font:700 22px Amiri,serif;background:rgba(212,174,86,.08);opacity:0;letter-spacing:.04em}
 .enter.show{animation:enf .6s 1.4s forwards}.enter:hover{background:var(--gold);color:var(--g)}
 @keyframes enf{to{opacity:1}}
@@ -141,7 +141,7 @@ input,select,textarea{font:inherit;background:var(--g);color:var(--sand);border:
 <header><div class="wrap"><nav>
 <a class="brand" href="#top"><img id="nl" alt="شعار مربط آل يعقوب"><span data-t="br">آل يعقوب</span></a>
 <ul><li><a href="#boxes" data-t="n1">خيولنا</a></li><li><a href="#services" data-t="n2">خدماتنا</a></li><li><a href="#story" data-t="n3">قصتنا</a></li><li><a href="#moments" data-t="n4">لحظات</a></li></ul>
-<div class="nr"><button class="snd" id="snd" aria-pressed="true" aria-label="الصوت"></button><div class="lang" role="group" aria-label="Language"><button data-l="ar" aria-pressed="true">AR</button><button data-l="en" aria-pressed="false">EN</button></div><button class="ao" id="ao" data-act="ao" hidden>⚙ لوحة التحكم</button></div>
+<div class="nr"><button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">AR</button><button class="ao" id="ao" data-act="ao" hidden>⚙ لوحة التحكم</button></div>
 </nav></div></header>
 
 <main id="top">
@@ -195,7 +195,7 @@ function TR(o,k){if(LANG!='en')return o[k];var e=o[k+'_en']||(DM[o.id]&&DM[o.id]
 function CT(k){var c=cfg();if(LANG!='en')return c[k];var s=S.settings||{};return s[k+'_en']||DEF.settings[k+'_en']||c[k]}
 function applyLang(){var en=LANG=='en';document.documentElement.lang=LANG;document.documentElement.dir=en?'ltr':'rtl';
  [].forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=X(e.dataset.t)});
- [].forEach.call(document.querySelectorAll('[data-l]'),function(b){b.setAttribute('aria-pressed',b.dataset.l==LANG)});
+ var lb=$('langToggle');if(lb){lb.textContent=en?'EN':'AR';lb.setAttribute('aria-label',en?'Switch to Arabic':'Switch to English')}
  document.title=X('ti');$('nl').alt=X('al');$('snd').setAttribute('aria-label',X('snd'));draw();if(start.on)build()}
 var S={horses:null,services:null,gallery:[],settings:null},db=null,ASSETS=null,OP={},OL='',A={on:false,tab:'h',edit:null,ph:''};
 var HS=function(){return S.horses&&S.horses.length?S.horses:DEF.horses},SV=function(){return S.services&&S.services.length?S.services:DEF.services},cfg=function(){return Object.assign({},DEF.settings,S.settings||{})};
@@ -279,8 +279,7 @@ document.addEventListener('click',function(e){
  else if(b.dataset.c){delete OP[b.dataset.c];OL=Object.keys(OP).pop()||'';$('d'+b.dataset.c).classList.remove('open')}
  else if(b.dataset.sv)svc(b.dataset.sv);
  else if(b.dataset.sx)$('sm').classList.remove('on');
- else if(b.id=='snd'){SOUND=!SOUND;try{localStorage.setItem('snd',SOUND?'1':'0')}catch(e){}if(!SOUND&&snd)snd.pause();sndUI();if(SOUND)neigh()}
- else if(b.dataset.l){LANG=b.dataset.l;try{localStorage.setItem('lg',LANG)}catch(e){}applyLang()}
+ else if(b.id=='langToggle'){LANG=LANG=='ar'?'en':'ar';try{localStorage.setItem('lg',LANG)}catch(e){}applyLang()}
  else if(b.dataset.s)go(+b.dataset.s,true)});
 document.addEventListener('keydown',function(e){if(e.key=='Escape'){$('sm').classList.remove('on')}});
 /* hoofprints */
@@ -298,7 +297,7 @@ function build(){W=cv.width=cv.offsetWidth;Hh=cv.height=cv.offsetHeight;var cy=H
  if(T[0].length<80)T[0]=T[2];
  P=[];for(var i=0;i<N;i++)P.push({x:Math.random()*W,y:Hh+Math.random()*80,vx:0,vy:0,a:.45+Math.random()*.55,r:Math.random()*1.5+.9});assign()}
 function assign(){var t=T[cur_];P.forEach(function(p){var q=t[(Math.random()*t.length)|0];p.tx=q[0];p.ty=q[1];p.col=q[2]||'#FFF0C4'})}
-function go(i,m){cur_=i;assign();if(scrollY<innerHeight*.7)neigh();if(m){clearInterval(auto);auto=setInterval(function(){go((cur_+1)%3)},6000)}}
+function go(i,m){cur_=i;assign();if(m){clearInterval(auto);auto=setInterval(function(){go((cur_+1)%3)},6000)}}
 function burst(x,y){P.forEach(function(p){var dx=p.x-x,dy=p.y-y,d=Math.sqrt(dx*dx+dy*dy)+1,f=Math.max(0,1-d/260)*28;p.vx+=dx/d*f;p.vy+=dy/d*f})}
 cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*W/r.width;my=(e.clientY-r.top)*Hh/r.height});
 cv.addEventListener('pointerleave',function(){mx=my=-999});
@@ -320,15 +319,9 @@ function sunTick(){var vw=innerWidth,vh=innerHeight,p=0,tx=vw*.05,ty=vh*.07,ts=.
  var st=sunEl.style;st.transform='translate3d('+sx+'px,'+sy+'px,0)';st.setProperty('--sz',Math.min(vw*.8,380)*ss+'px');st.setProperty('--bl',sb+'px');st.setProperty('--op',so);
  st.setProperty('--c0','rgb(255,'+mix(244,214,p)+','+mix(207,150,p)+')');st.setProperty('--c1','rgb(255,'+mix(210,150,p)+','+mix(122,70,p)+')');st.setProperty('--c2','rgb('+mix(240,214,p)+','+mix(160,98,p)+','+mix(60,40,p)+')')}
 (function sl(){sunTick();requestAnimationFrame(sl)})();
-var ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>';
-var snd=null,SOUND=true,spDone=false;try{SOUND=localStorage.getItem('snd')!='0'}catch(e){}
-function sndUI(){var b=$('snd');b.setAttribute('aria-pressed',SOUND);b.innerHTML=SOUND?ON:OFF}
-function neigh(cb){if(!SOUND){cb&&cb(false);return}try{var a=snd||(snd=new Audio(IMG.NEIGH));a.volume=.55;a.currentTime=0;var p=a.play();if(p&&p.then)p.then(function(){cb&&cb(true)}).catch(function(){cb&&cb(false)});else cb&&cb(true)}catch(e){cb&&cb(false)}}
-document.addEventListener('visibilitychange',function(){if(document.hidden&&snd)snd.pause()});
+var spDone=false;
 function closeSplash(){if(spDone)return;spDone=true;var sp=$('splash');sp.classList.add('out');setTimeout(function(){sp.remove()},1100)}
-sndUI();
-if(!SOUND)setTimeout(closeSplash,2700);
-else setTimeout(function(){neigh(function(ok){if(ok)setTimeout(closeSplash,2100);else{setTimeout(closeSplash,2700)}})},600);
+setTimeout(closeSplash,2700);
 applyLang();
 Promise.all([(document.fonts&&document.fonts.ready)||0,new Promise(function(r){li.onload=r;li.onerror=r;li.src=IMG.LOGO})]).then(start);
 if(window.claude&&claude.use)Promise.all([claude.use('db'),claude.use('user'),claude.use('assets')]).then(function(r){db=r[0];ASSETS=r[2];var u=r[1];if(!db)return;
