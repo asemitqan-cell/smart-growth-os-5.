@@ -332,5 +332,6 @@ if(window.SB)Promise.all([SB.use('db'),SB.use('user'),SB.use('assets')]).then(fu
  db.doc('settings/site').onSnapshot(function(s){S.settings=s.exists?s.data():null;draw()},function(){});
  if(u)u.isOwner().then(function(ok){if(ok)$('ao').hidden=false})}).catch(function(){});
 </script>
+<script src="horses.js"></script>
 </body>
 </html>

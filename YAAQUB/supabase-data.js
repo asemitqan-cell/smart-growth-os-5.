@@ -39,15 +39,23 @@
     return settings().then(function (s) { if (subs.site) subs.site({ exists: !!s, data: function () { return s; } }); });
   }
   function removeFile(p) {
-    if (!p) return Promise.resolve();
-    return sb.storage.from(BUCKET).remove([p]).then(function (r) {
-      if (r.error || !r.data.length) console.warn('الملف لم يُحذف من التخزين:', p);
+    var all = [].concat(p || []);
+    if (!all.length) return Promise.resolve();
+    return sb.storage.from(BUCKET).remove(all).then(function (r) {
+      if (r.error || !r.data.length) console.warn('تعذّر حذف الملفات من التخزين:', all);
     });
   }
+  function files(d) {
+    var l = []; try { l = JSON.parse(d.media || '[]'); } catch (e) {}
+    return [d.p, d.full].concat(l.map(function (m) { return m.p; })).filter(function (p, i, a) { return p && a.indexOf(p) === i; });
+  }
   function pathOf(col, id) {
-    if (col === 'services' || !isId(id)) return Promise.resolve(null);
-    var c = col === 'gallery' ? 'storage_path' : 'image_path';
-    return sb.from(TABLE[col]).select(c).eq('id', id).maybeSingle().then(function (r) { var x = ok(r); return x && x[c]; });
+    if (col === 'services' || !isId(id)) return Promise.resolve([]);
+    var c = col === 'gallery' ? 'storage_path' : 'image_path, extra';
+    return sb.from(TABLE[col]).select(c).eq('id', id).maybeSingle().then(function (r) {
+      var x = ok(r); if (!x) return [];
+      return col === 'gallery' ? [x.storage_path] : files(x.extra || { p: x.image_path });
+    });
   }
 
   var db = {
@@ -74,7 +82,8 @@
             var row = toRow(col, d); if (isId(id)) row.id = id;
             return sb.from(TABLE[col]).upsert(row).then(function (r) {
               ok(r);
-              return (was && was !== d.p ? removeFile(was) : Promise.resolve()).then(function () { return load(col); });
+              var keep = files(d);
+              return removeFile(was.filter(function (p) { return keep.indexOf(p) < 0; })).then(function () { return load(col); });
             });
           });
         },
@@ -102,10 +111,19 @@
       if (!TYPES[f.type]) return 'الصيغة غير مدعومة (JPG أو PNG أو WEBP فقط)';
       if (f.size > 5 * 1024 * 1024) return 'الصورة أكبر من 5 ميجا';
     },
+    video: function (f, dir) {
+      if (!/^video\/(mp4|webm)$/.test(f.type)) return Promise.reject(new Error('صيغة الفيديو المدعومة: MP4 أو WEBM'));
+      if (f.size > 50 * 1024 * 1024) return Promise.reject(new Error('حجم الفيديو أكبر من 50 ميجابايت'));
+      var p = dir + '/' + crypto.randomUUID() + '.' + f.type.split('/')[1];
+      return sb.storage.from(BUCKET).upload(p, f, { contentType: f.type }).then(function (r) {
+        if (r.error) throw new Error('تعذّر رفع الفيديو');
+        return { id: p };
+      });
+    },
     upload: function (blob, dir) {
       var p = dir + '/' + crypto.randomUUID() + '.' + TYPES[blob.type];
       return sb.storage.from(BUCKET).upload(p, blob, { contentType: blob.type }).then(function (r) {
-        if (r.error) throw new Error(/security|unauthorized|policy/i.test(r.error.message) ? 'لازم تسجّل دخول كمدير' : 'فشل الرفع، راجع الإنترنت');
+        if (r.error) throw new Error(/security|unauthorized|policy/i.test(r.error.message) ? 'يجب تسجيل الدخول بحساب المدير' : 'تعذّر الرفع، تحقّق من الاتصال بالإنترنت');
         return { id: p };
       });
     }
@@ -121,7 +139,7 @@
       return r.data.session ? sb.rpc('yaqoub_is_admin').then(function (a) { return a.data === true; }) : false;
     });
   }
-  var MSG = { wrong_password: 'كلمة السر الحالية غلط', long_name: 'الاسم أكبر من 15 حرف', name_taken: 'الاسم مستخدم', short_password: 'كلمة السر الجديدة لازم 6 حروف أو أرقام على الأقل' };
+  var MSG = { wrong_password: 'كلمة المرور الحالية غلط', long_name: 'الاسم أطول من 15 حرفًا', name_taken: 'الاسم مستخدم', short_password: 'يجب ألا تقل كلمة المرور الجديدة عن 6 خانات' };
   function dialog(title, fields, submit) {
     var d = document.createElement('div');
     d.style.cssText = 'position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:20px;background:rgba(3,8,5,.8)';
@@ -131,23 +149,23 @@
     var form = d.firstChild, note = form.querySelector('[role=alert]'), go = form.querySelector('[type=submit]');
     form.querySelector('[type=button]').onclick = function () { d.remove(); };
     form.addEventListener('submit', function (e) {
-      e.preventDefault(); e.stopPropagation(); go.disabled = true; note.textContent = 'لحظة...';
+      e.preventDefault(); e.stopPropagation(); go.disabled = true; note.textContent = 'يُرجى الانتظار...';
       submit(Object.fromEntries(new FormData(form))).then(function () { d.remove(); })
         .catch(function (x) { note.textContent = x.message; go.disabled = false; });
     });
     document.body.appendChild(d);
   }
   function login(done) {
-    dialog('دخول لوحة التحكم', [['n', 'اسم المستخدم', 'text'], ['p', 'كلمة السر', 'password']], function (v) {
+    dialog('دخول لوحة التحكم', [['n', 'اسم المستخدم', 'text'], ['p', 'كلمة المرور', 'password']], function (v) {
       return sb.auth.signInWithPassword({ email: mail(v.n), password: v.p }).then(function (r) {
-        if (r.error) throw new Error(r.error.status === 400 ? 'الاسم أو كلمة السر غلط' : 'تعذّر الدخول، حاول تاني');
-        return isAdmin().then(function (ok) { if (!ok) throw new Error('الحساب ده مش مدير'); done(); });
+        if (r.error) throw new Error(r.error.status === 400 ? 'اسم المستخدم أو كلمة المرور غير صحيحة' : 'تعذّر الدخول، حاول مرة أخرى');
+        return isAdmin().then(function (ok) { if (!ok) throw new Error('هذا الحساب لا يملك صلاحية المدير'); done(); });
       });
     });
   }
   function account() {
-    dialog('تغيير الاسم وكلمة السر', [['old', 'كلمة السر الحالية', 'password'], ['n', 'اسم جديد (سيبه فاضي لو مش هتغيره)', 'text'], ['p', 'كلمة سر جديدة (6 على الأقل)', 'password'], ['p2', 'أعد كتابة كلمة السر الجديدة', 'password']], function (v) {
-      if (v.p !== v.p2) return Promise.reject(new Error('كلمتين السر مش زي بعض'));
+    dialog('تغيير الاسم وكلمة المرور', [['old', 'كلمة المرور الحالية', 'password'], ['n', 'اسم جديد (اتركه فارغًا إن لم ترد تغييره)', 'text'], ['p', 'كلمة سر جديدة (6 على الأقل)', 'password'], ['p2', 'أعد كتابة كلمة المرور الجديدة', 'password']], function (v) {
+      if (v.p !== v.p2) return Promise.reject(new Error('كلمتا المرور غير متطابقتين'));
       if (!v.n.trim() && !v.p) return Promise.reject(new Error('اكتب اسم أو كلمة سر جديدة'));
       return sb.rpc('yaqoub_change_login', { current_pass: v.old, new_name: v.n, new_pass: v.p }).then(function (r) {
         if (r.error) throw new Error(MSG[r.error.message] || 'تعذّر التغيير');
