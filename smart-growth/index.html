@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10243a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="../logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./logo.svg">
+<title>Smart Growth OS | إدارة الشركة</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f4f7fb;--panel:#fff;--line:#e5ebf2;--txt:#172438;--muted:#718096;--green:#0e9f82;--green2:#dff7f0;--navy:#10243a;--gold:#c48a25;--shadow:0 10px 30px rgba(20,42,66,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font-family:'Cairo',Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 17px;background:var(--green);color:#fff;font-weight:700;transition:.2s}button:hover{filter:brightness(.96);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:wait;transform:none}.secondary{background:#edf3f7;color:#294158}.danger{background:#fff0f1;color:#bd334b}
+input,textarea,select{width:100%;background:#fff;color:var(--txt);border:1px solid #dce5ee;border-radius:10px;padding:12px 13px;margin:6px 0;outline:none;transition:.2s}input:focus,textarea:focus,select:focus{border-color:#48bda4;box-shadow:0 0 0 3px rgba(14,159,130,.1)}textarea{min-height:100px;resize:vertical}label{display:block;color:#66788c;font-size:13px;font-weight:700;margin-top:10px}
+#auth{max-width:440px;margin:8vh auto;padding:34px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 70px rgba(16,36,58,.12)}#auth .brand{color:var(--navy);font-size:25px}#auth .sub{font-size:14px}#auth h2{margin-top:26px;color:var(--navy)}#auth button{width:100%;margin-top:12px}#auth .row2 button{width:100%;margin:0}
+#app{display:none}.top,header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 28px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+.brand{font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.4px}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.brand:before{content:'SG';display:inline-grid;place-items:center;width:34px;height:34px;margin-left:10px;border-radius:11px;background:linear-gradient(145deg,#0e9f82,#39c6a6);color:white;font-size:13px;vertical-align:middle;box-shadow:0 5px 12px #0e9f8230}
+.top a,.back{display:inline-block;margin-left:10px;padding:9px 14px;border-radius:10px;background:var(--green2);color:#087e68;text-decoration:none;font-size:13px;font-weight:800}
+.shell{display:grid;grid-template-columns:258px minmax(0,1fr);min-height:calc(100vh - 70px)}
+aside{padding:23px 16px;background:var(--navy);border:0;color:#fff;position:sticky;top:70px;height:calc(100vh - 70px);overflow:auto}
+aside>label{color:#9db0c3;font-size:11px;letter-spacing:.4px;padding:0 10px}aside select{background:#1a344d;color:#fff;border:1px solid #29455e;margin-top:8px}
+nav{display:grid;gap:6px;margin-top:18px}nav button,nav a{display:flex;align-items:center;gap:10px;background:transparent;color:#c5d2df;text-align:right;font-weight:600;text-decoration:none;padding:12px 13px;border-radius:10px;font-size:13px;transition:.18s}nav button:before{content:'•';font-size:18px;color:#6c8ba5;line-height:0}nav button.active,nav button:hover,nav a:hover{background:#1d4058;color:#fff}nav button.active:before{color:#4ed1b1}nav a.nav-link{margin-top:12px;background:#0e9f8230;color:#8ee8d2;border:1px solid #2a806e}
+main{padding:30px clamp(16px,3vw,42px);width:100%;max-width:1650px;margin:0 auto}
+.toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:22px}.toolbar>div:first-child{margin-left:auto}
+h1{font-size:27px;line-height:1.4;margin:0 0 5px;font-weight:800;color:#152a40}h2{font-size:17px;margin:0 0 15px;font-weight:800;color:#1d3349}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:15px;margin:18px 0}
+.card,.formcard{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow);overflow:hidden}
+.grid>.card:after{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:linear-gradient(180deg,#19b894,#a1ead9)}
+.metric{font-size:30px;font-weight:800;color:#0a8e75;margin-top:9px;letter-spacing:-.5px}
+.layout{display:grid;grid-template-columns:minmax(280px,350px) minmax(0,1fr);gap:18px;align-items:start}
+.list{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:13px 15px;text-align:right;border-bottom:1px solid #edf1f5;font-size:13px;vertical-align:middle}th{color:#62758a;background:#f7f9fb;font-weight:800;white-space:nowrap}td{color:#31465b}tbody tr:hover{background:#f9fcfb}tbody tr:last-child td{border-bottom:0}
+.empty{padding:30px;text-align:center;color:var(--muted)}.formcard button{width:100%;margin-top:14px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.msg{min-height:26px;color:var(--gold);line-height:1.7;overflow-wrap:anywhere}.hidden{display:none!important}.pill{display:inline-block;border-radius:30px;padding:5px 10px;background:var(--green2);color:#087e68;font-size:12px;font-weight:700}#message{margin:0 0 10px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{position:relative;top:auto;height:auto;padding:12px 14px}nav{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}main{padding:20px 15px}.layout{grid-template-columns:1fr}.top,header{padding:12px 16px}}
+@media(max-width:560px){.top,header{align-items:flex-start;flex-wrap:wrap}.top>div:last-child,header>div:last-child{width:100%;display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.top a{margin:0}.brand{font-size:18px}h1{font-size:23px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card,.formcard{padding:14px}.metric{font-size:24px}.row2{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button,nav a{font-size:12px;padding:10px 9px}}
+
+/* SMART GROWTH OS — central command dashboard */:root{--bg:#f3f6fa;--panel:#fff;--line:#e4eaf1;--txt:#17283d;--muted:#6f8093;--green:#087f70;--green2:#e0f5ef;--navy:#10243a;--shadow:0 14px 36px rgba(16,36,58,.08)}body{background:radial-gradient(ellipse at 90% 0,#dcefe9 0,transparent 38%),var(--bg)}.top{box-shadow:0 6px 28px #10243a0a;border-bottom:1px solid var(--line)}.brand:before{border-radius:12px 12px 12px 3px;background:linear-gradient(145deg,#17ad91,#087f70);box-shadow:0 7px 18px #087f7030}aside{background:linear-gradient(180deg,#10243a,#0c1b2c);border-left:1px solid #ffffff12}nav button,nav a{border:1px solid transparent}nav button.active,nav button:hover,nav a:hover{background:linear-gradient(100deg,#1b4053,#183449);border-color:#4dd3b02b}main{max-width:1700px}.card,.formcard{border-radius:18px;box-shadow:var(--shadow);border-color:#e5ebf2}.grid>.card:after{width:4px;background:linear-gradient(180deg,#16b596,#b3eadd)}.metric{color:#087f70}.list{border-radius:16px;box-shadow:var(--shadow)}th{background:#f2f6f9}button{box-shadow:0 5px 14px #087f7018}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #18a88d;outline-offset:3px}@media(max-width:900px){aside{border-radius:0 0 18px 18px}}
+
+/* Unified store switcher + responsive dashboard polish */
+.store-menu{position:relative;display:inline-block;z-index:30;direction:rtl}
+.store-menu summary{list-style:none;display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #dce9e7;border-radius:13px;background:#f1faf7;color:#126c5d;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px #10243a0a}
+.store-menu summary::-webkit-details-marker{display:none}
+.store-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#d9f2e9;color:#087f70;font-size:17px}
+.store-chevron{font-size:17px;transition:transform .2s}
+.store-menu[open] .store-chevron{transform:rotate(180deg)}
+.store-popover{position:absolute;top:calc(100% + 10px);right:0;width:min(340px,calc(100vw - 28px));max-height:min(70vh,560px);overflow:auto;padding:13px;background:#fff;border:1px solid #e2eaf0;border-radius:17px;box-shadow:0 20px 55px #10243a24}
+.current-company{padding:4px 3px 12px;margin-bottom:10px;border-bottom:1px solid #edf1f5}
+.current-company label{display:block;margin:0 0 5px;color:#718096;font-size:12px;font-weight:800}
+.current-company select{margin:0;background:#f8fbfc}
+.store-list-title{font-size:11px;color:#8795a5;font-weight:800;padding:2px 7px 8px}
+.store-item{padding:9px 8px;border-radius:11px;border-bottom:1px solid #f0f3f6}
+.store-item:last-child{border-bottom:0}
+.store-item strong{display:block;font-size:13px;color:#24394d;margin-bottom:6px}
+.store-item>div{display:flex;gap:8px;flex-wrap:wrap}
+.store-item a{display:inline-flex;align-items:center;padding:6px 9px;border-radius:8px;background:#eef7f4;color:#087f70;text-decoration:none;font-size:11px;font-weight:800}
+.store-item a:hover{background:#dff4ec}
+header.top,.top{gap:12px}
+header.top>div:last-child,.top>div:last-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header.top>div:last-child>a{margin:0!important}
+aside>label:has(+ #companySelect){display:none}
+nav a.nav-link{margin-top:8px}
+.list{max-width:100%;overflow:auto}
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr}
+ aside{position:relative;top:auto;height:auto;max-height:none;padding:12px 14px}
+ nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}
+ nav button,nav a{justify-content:center;text-align:center;padding:10px 7px;font-size:12px}
+ main{padding:20px 15px}
+ .layout{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ header.top,.top{position:sticky;top:0;padding:10px 12px;align-items:center;flex-wrap:wrap;gap:8px}
+ header.top>div:first-child,.top>div:first-child{flex:1;min-width:150px}
+ header.top>div:last-child,.top>div:last-child{width:100%;display:flex;align-items:center;justify-content:space-between;gap:7px}
+ .brand{font-size:16px}.brand:before{width:31px;height:31px;margin-left:7px}
+ .sub{font-size:10px}
+ .store-menu{flex:1;min-width:0}
+ .store-menu summary{justify-content:center;width:100%;padding:8px 10px;font-size:12px}
+ .store-popover{position:fixed;top:118px;right:12px;left:12px;width:auto;max-height:calc(100dvh - 140px)}
+ nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav button,nav a{justify-content:flex-start;text-align:right;padding:10px;font-size:12px}
+ main{padding:16px 12px}
+ .toolbar{gap:8px;margin-bottom:16px}
+ h1{font-size:22px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card,.formcard{padding:13px}
+ .metric{font-size:23px}
+ .row2{grid-template-columns:1fr}
+ .list{border-radius:12px}
+ table{min-width:540px}
+}
+@media(max-width:370px){.store-label{font-size:11px}.store-menu summary{gap:5px}.brand{font-size:15px}}
+
+
+/* Mobile layout repair: prevent overlapping text and squeezed controls */
+@media (max-width: 620px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  body { font-size:14px; line-height:1.65; }
+  #app { width:100%; overflow-x:clip; }
+  header.top, header, .top {
+    position:relative; display:flex; flex-direction:column; align-items:stretch;
+    justify-content:flex-start; width:100%; padding:12px 14px; gap:10px;
+  }
+  header.top > div:first-child, header > div:first-child, .top > div:first-child {
+    width:100%; min-width:0; flex:0 0 auto;
+  }
+  header.top > div:last-child, header > div:last-child, .top > div:last-child {
+    width:100%; min-width:0; display:flex; flex-direction:row; align-items:center;
+    justify-content:flex-start; flex-wrap:wrap; gap:8px;
+  }
+  .brand { font-size:17px; line-height:1.45; overflow-wrap:anywhere; }
+  .sub { font-size:11px; line-height:1.6; overflow-wrap:anywhere; }
+  .store-menu { display:block; flex:1 1 100%; width:100%; min-width:0; }
+  .store-menu summary { width:100%; min-height:44px; justify-content:center; white-space:normal; }
+  .store-popover { position:fixed; top:12px; right:12px; left:12px; width:auto;
+    max-height:calc(100dvh - 24px); z-index:1000; }
+  header.top a, header a, .top a, .back {
+    margin:0 !important; min-height:40px; display:inline-flex; align-items:center;
+    justify-content:center; flex:1 1 auto; text-align:center; white-space:normal;
+    line-height:1.4; padding:9px 10px;
+  }
+  header button, .top button { min-height:40px; padding:9px 13px; }
+  #userEmail { flex:1 1 100%; overflow-wrap:anywhere; font-size:11px; }
+  .shell { display:flex; flex-direction:column; width:100%; min-width:0; }
+  aside { width:100%; min-width:0; height:auto; max-height:none; padding:12px;
+    position:relative; overflow:visible; border-radius:0 0 14px 14px; }
+  nav { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px; margin:0; }
+  nav button, nav a { width:100%; min-width:0; min-height:44px; padding:9px 8px;
+    justify-content:flex-start; align-items:center; text-align:right; white-space:normal;
+    overflow-wrap:anywhere; word-break:normal; line-height:1.45; font-size:12px; }
+  nav button:before { flex:0 0 7px; }
+  main { width:100%; min-width:0; max-width:100%; padding:16px 12px; overflow:hidden; }
+  .toolbar { width:100%; min-width:0; display:flex; flex-wrap:wrap; align-items:flex-start; gap:10px; }
+  .toolbar > div { min-width:0; max-width:100%; }
+  .toolbar > div:first-child { width:100%; margin:0; }
+  h1 { font-size:21px; line-height:1.5; overflow-wrap:anywhere; }
+  h2 { font-size:16px; line-height:1.5; }
+  p, label, .muted, .msg, .empty, td, th, .pill, .card, .formcard {
+    overflow-wrap:anywhere; word-break:normal;
+  }
+  .grid { width:100%; grid-template-columns:minmax(0,1fr); gap:10px; margin:12px 0; }
+  .card, .formcard { width:100%; min-width:0; padding:14px; border-radius:14px; }
+  .metric { font-size:25px; line-height:1.3; }
+  .layout { display:flex; flex-direction:column; width:100%; min-width:0; gap:12px; }
+  .layout > *, .row2 > *, .formcard > *, .card > * { min-width:0; max-width:100%; }
+  .row2 { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+  input, textarea, select { width:100%; min-width:0; max-width:100%; font-size:14px; }
+  button { max-width:100%; white-space:normal; line-height:1.45; }
+  .list { display:block; width:100%; max-width:100%; overflow-x:auto;
+    -webkit-overflow-scrolling:touch; }
+  table { width:max-content; min-width:600px; }
+  th, td { padding:10px; font-size:12px; line-height:1.5; white-space:normal; }
+  img, canvas, video { max-width:100%; height:auto; }
+  .formcard button { margin-top:10px; }
+}
+@media (max-width:380px) {
+  nav { grid-template-columns:minmax(0,1fr); }
+  header.top, header, .top { padding:10px; }
+  main { padding:13px 10px; }
+  .brand { font-size:16px; }
+  .card, .formcard { padding:12px; }
+  .store-item > div { display:grid; grid-template-columns:1fr 1fr; }
+  .store-item a { justify-content:center; text-align:center; }
+}
+
+</style></head><body>
+<section id="auth"><div class="brand">Smart Growth OS</div><p class="sub">منظومة إدارة التسويق والمبيعات الذكية</p>
+<div id="loginPanel"><h2 style="margin-top:25px">تسجيل الدخول</h2>
+<label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username">
+<label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password">
+<div class="row2"><button id="loginBtn" onclick="signIn()">دخول</button><button class="secondary" onclick="signUp()">إنشاء حساب</button></div>
+<button class="secondary" onclick="sendPasswordReset()">نسيت كلمة المرور؟</button><p id="authMsg" class="msg"></p></div>
+<div id="resetPanel" class="hidden"><h2 style="margin-top:25px">تعيين كلمة مرور جديدة</h2><p class="sub">اكتب كلمة مرور جديدة لحسابك.</p><label>كلمة المرور الجديدة</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="8 أحرف على الأقل"><label>تأكيد كلمة المرور</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="أعد كتابة كلمة المرور"><button onclick="saveNewPassword()">حفظ كلمة المرور الجديدة</button><p id="resetMsg" class="msg"></p></div></section>
+<div id="app"><header class="top"><div><div class="brand">Smart Growth OS</div><div class="sub">مركز إدارة الشركة والعملاء والتسويق والمبيعات</div></div><div><details class="store-menu"><summary><span class="store-icon">▣</span><span class="store-label">المتجر الحالي</span><span class="store-chevron">⌄</span></summary><div class="store-popover"><div class="current-company"><label for="companySelect">اختيار مساحة التسويق</label><select id="companySelect" onchange="changeCompany()"></select></div><div class="store-list-title">كل المتاجر</div><div class="store-item"><strong>الأميرة</strong><div><a href="../al-amira/index.html">معاينة المتجر</a><a href="al-amira/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>أبو العنين</strong><div><a href="../abo-alanein/index.html">معاينة المتجر</a><a href="abo-alanein/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>الشروق للأدوات المكتبية</strong><div><a href="../al-shorouk-stationery/index.html">معاينة المتجر</a><a href="al-shorouk-stationery/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>سيدرا للعطور</strong><div><a href="../sidra-admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>ماك ليد للإضاءة</strong><div><a href="../makled-lighting/index.html">معاينة المتجر</a><a href="makled-lighting/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>الغانم للأثاث</strong><div><a href="../al-ghanem-furniture/index.html">معاينة المتجر</a><a href="al-ghanem-furniture/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>الوليد للأثاث</strong><div><a href="../al-waleed-furniture/index.html">معاينة المتجر</a><a href="al-waleed-furniture/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>موناليزا للأثاث</strong><div><a href="../monaliza-furniture/index.html">معاينة المتجر</a><a href="monaliza-furniture/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>الرحاب بلاست</strong><div><a href="../al-rehab-plast/index.html">معاينة المتجر</a><a href="al-rehab-plast/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>مربط آل يعقوب – YAAQUB</strong><div><a href="../YAAQUB/index.html">معاينة المتجر</a></div></div><div class="store-item"><strong>ليلى</strong><div><a href="../layla-store/index.html">معاينة المتجر</a><a href="layla-store/admin.html">إدارة المتجر</a></div></div><div class="store-item"><strong>الورشة | موبايلات وصيانة</strong><div><a href="../el-warsha/index.html">معاينة المتجر</a></div></div></div></details><a href="../operations.html" style="display:inline-block;margin-left:10px;padding:9px 12px;border-radius:9px;background:#203b49;color:#8ee7ce;text-decoration:none;font-size:13px">مركز إدارة المشاريع</a> <span id="userEmail" class="muted"></span> <button class="secondary" onclick="signOut()">خروج</button></div></header>
+<div class="shell"><aside><nav id="nav">
+<button class="active" data-page="overview" onclick="go('overview')">لوحة المؤشرات</button>
+<button data-page="leads" onclick="go('leads')">العملاء المحتملون</button>
+<button data-page="campaigns" onclick="go('campaigns')">الحملات التسويقية</button>
+<button data-page="content" onclick="go('content')">المحتوى</button>
+<button data-page="followups" onclick="go('followups')">المتابعات والمهام</button>
+<button data-page="inbox" onclick="go('inbox')">المحادثات</button>
+<button data-page="automations" onclick="go('automations')">سجل الأتمتة</button>
+<button data-page="company" onclick="go('company')">إعدادات المتجر</button><a class="nav-link" href="operations.html">إدارة المشاريع والتطبيقات ←</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav></aside>
+<main><div class="toolbar"><div><h1 id="pageTitle">لوحة المؤشرات</h1><div class="muted" id="pageDesc">ملخص أداء الشركة في مكان واحد</div></div><div style="margin-right:auto"><button class="secondary" onclick="refreshPage()">تحديث البيانات</button></div></div>
+<div id="message" class="msg"></div><section id="view"></section></main></div></div>
+<script>
+const SUPABASE_URL="https://pyliahdufrfxfuysojsp.supabase.co";
+const SUPABASE_KEY="sb_publishable_UtyXJM2eeBq7VXGo9ssorg_QC9bTb8q";
+const N8N_WEBHOOK_URL="https://asemhosam.app.n8n.cloud/webhook/sgos-new-lead";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let user=null,companyId=null,companyName="",page="overview",cache={};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say=t=>$("message").textContent=t||"";
+async function signUp(){ $("authMsg").textContent="جاري إنشاء الحساب...";const {data,error}=await db.auth.signUp({email:$("email").value.trim(),password:$("password").value});$("authMsg").textContent=error?error.message:(data.session?"تم إنشاء الحساب":"راجع بريدك لتأكيد الحساب ثم سجل الدخول");if(data.session)boot(data.session.user);}
+async function signIn(){ $("authMsg").textContent="جاري الدخول...";const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){$("authMsg").textContent=error.message;return;}boot(data.user);}
+async function sendPasswordReset(){const email=$("email").value.trim();if(!email){$("authMsg").textContent="اكتب بريدك الإلكتروني أولاً."; $("email").focus();return;}const btn=document.querySelector('#loginPanel button[onclick="sendPasswordReset()"]');btn.disabled=true;$("authMsg").textContent="جاري إرسال رابط الاستعادة...";try{const redirectTo=window.location.origin+window.location.pathname;const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});if(error)throw error;$("authMsg").textContent="لو البريد مسجل عندنا، هتوصلك رسالة فيها رابط تعيين كلمة مرور جديدة. راجع الوارد والرسائل غير المرغوب فيها.";}catch(e){$("authMsg").textContent="تعذر إرسال الرابط: "+e.message;}finally{btn.disabled=false;}}
+function showPasswordRecovery(){ $("app").style.display="none";$("auth").style.display="block";$("loginPanel").classList.add("hidden");$("resetPanel").classList.remove("hidden");}
+async function saveNewPassword(){const password=$("newPassword").value,confirm=$("confirmPassword").value;if(password.length<8){$("resetMsg").textContent="كلمة المرور لازم تكون 8 أحرف على الأقل.";return;}if(password!==confirm){$("resetMsg").textContent="كلمتا المرور غير متطابقتين.";return;}const btn=document.querySelector('#resetPanel button');btn.disabled=true;$("resetMsg").textContent="جاري تحديث كلمة المرور...";try{const {error}=await db.auth.updateUser({password});if(error)throw error;await db.auth.signOut();$("resetPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("password").value="";$("newPassword").value="";$("confirmPassword").value="";$("authMsg").textContent="تم تغيير كلمة المرور بنجاح. سجل الدخول بكلمة المرور الجديدة.";}catch(e){$("resetMsg").textContent="تعذر تحديث كلمة المرور: "+e.message;}finally{btn.disabled=false;}}
+db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY")showPasswordRecovery();});
+async function signOut(){await db.auth.signOut();location.reload();}
+async function boot(u){user=u;$("auth").style.display="none";$("app").style.display="block";$("userEmail").textContent=u.email||"";await loadCompanies();}
+async function loadCompanies(){
+ const defaults=[["الأميرة","fashion"],["أبو العنين","furniture_accessories"],["ماك ليد للإضاءة الحديثة","lighting"],["الغانم للأثاث","furniture"],["الوليد للأثاث","furniture"],["موناليزا للأثاث","furniture"],["الرحاب بلاست","plastics"],["الشروق للأدوات المكتبية","stationery"],["مربط آل يعقوب","arabian_horses"],["ليلى","fashion"],["سيدرا للعطور","perfumes"]];
+ let {data,error}=await db.from("companies").select("id,name").neq("industry","internal").order("created_at");
+ if(error){say(error.message);return;}
+ const existing=new Set((data||[]).map(c=>String(c.name||"").trim().toLocaleLowerCase("ar")));
+ for(const [name,industry] of defaults){
+  if(existing.has(name.toLocaleLowerCase("ar")))continue;
+  const seeded=await db.rpc("create_company",{p_name:name,p_industry:industry});
+  if(seeded.error){say("تعذر تجهيز مساحة "+name+": "+seeded.error.message);return;}
+ }
+ const fresh=await db.from("companies").select("id,name").neq("industry","internal").order("created_at");
+ if(fresh.error){say(fresh.error.message);return;}
+ data=fresh.data||[];
+ const s=$("companySelect");s.innerHTML="";
+ data.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;s.appendChild(o)});
+ if(!data.length){companyId=null;go("company");return;}
+ companyId=s.value;companyName=s.options[s.selectedIndex].text;await refreshPage();
+}
+async function changeCompany(){companyId=$("companySelect").value;companyName=$("companySelect").options[$("companySelect").selectedIndex]?.text||"";cache={};await refreshPage();}
+const titles={overview:["لوحة المؤشرات","ملخص أداء المتجر المحدد في مكان واحد"],leads:["العملاء المحتملون","إدارة العملاء ومراحل البيع"],campaigns:["الحملات التسويقية","خطط الحملات والميزانيات"],content:["المحتوى","إدارة المحتوى والمنشورات"],followups:["المتابعات والمهام","مواعيد المتابعة والإجراءات المطلوبة"],inbox:["المحادثات","قائمة المحادثات الواردة والصادرة"],automations:["سجل الأتمتة","متابعة تنفيذ سير العمل"],company:["إعدادات المتجر","بيانات المتجر وإضافة متجر آخر"]};
+function go(p){page=p;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));$("pageTitle").textContent=titles[p][0];$("pageDesc").textContent=titles[p][1];render();}
+async function refreshPage(){cache={};say("جاري تحميل البيانات...");await render();say("");}
+async function getRows(table,fields="*"){if(!companyId)return [];const {data,error}=await db.from(table).select(fields).eq("company_id",companyId).order("created_at",{ascending:false}).limit(100);if(error)throw error;return data||[];}
+const labels={new:"جديد",contacted:"تم التواصل",qualified:"مؤهل",proposal:"عرض سعر",won:"تم البيع",lost:"لم يتم البيع",draft:"مسودة",planned:"مخططة",active:"نشط",paused:"متوقف",completed:"مكتمل",pending:"معلق",pending_approval:"بانتظار الموافقة",approved:"معتمد",scheduled:"مجدول",published:"منشور",rejected:"مرفوض",open:"مفتوحة",in_progress:"قيد التنفيذ",cancelled:"ملغي",lead:"عميل محتمل",planning:"تخطيط",development:"تطوير",testing:"اختبار",live:"منشور",maintenance:"صيانة",closed:"مغلق",due:"مستحق قريبًا",overdue:"متأخر",monthly:"شهري",yearly:"سنوي",store:"متجر إلكتروني",website:"موقع إلكتروني",web_app:"تطبيق ويب",automation:"نظام أتمتة",other:"أخرى",low:"منخفضة",normal:"عادية",high:"عالية",urgent:"عاجلة",hosting:"استضافة",domain:"دومين",software:"برامج وخدمات",marketing:"تسويق",contractor:"مستقل/مطور",support:"دعم فني",EGP:"جنيه مصري",USD:"دولار أمريكي",SAR:"ريال سعودي"};function prettyValue(v){if(v===null||v===undefined||v==="")return "—";const s=String(v);if(labels[s])return labels[s];if(/^\d{4}-\d{2}-\d{2}$/.test(s)){const d=new Date(s+"T00:00:00");return Number.isNaN(d.getTime())?s:d.toLocaleDateString("ar-EG");}return s;}
+function tableHTML(headers,rows){if(!rows.length)return '<div class="empty">لا توجد بيانات حتى الآن</div>';return '<div class="list"><table><thead><tr>'+headers.map(h=>'<th>'+h[0]+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+headers.map(h=>'<td>'+esc(prettyValue(h[1](r)))+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';}
+function field(label,name,type="text",required=false,placeholder=""){return '<label>'+label+'</label><'+(type==="textarea"?"textarea":"input")+' name="'+name+'" '+(type!=="textarea"?'type="'+type+'"':"")+(required?" required":"")+' placeholder="'+placeholder+'"></'+(type==="textarea"?"textarea":"input")+'>';}
+function selectField(label,name,opts){return '<label>'+label+'</label><select name="'+name+'">'+opts.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("")+'</select>';}
+function formCard(title,fields,button="حفظ"){return '<form class="formcard" id="dataForm"><h2>'+title+'</h2>'+fields+'<button type="submit" style="width:100%;margin-top:14px">'+button+'</button></form>';}
+async function render(){const v=$("view");if(page==="company"){v.innerHTML=companyPanel();$("companyForm")?.addEventListener("submit",createCompany);return;}if(!companyId){v.innerHTML='<div class="card">أنشئ شركة أولاً لبدء استخدام النظام.</div>';return;}
+try{
+if(page==="overview"){const [a,b,c,d,e]=await Promise.all([getRows("leads","id,status"),getRows("campaigns","id,status"),getRows("content_items","id,status"),getRows("followups","id,status"),getRows("conversations","id,status")]);v.innerHTML='<div class="grid">'+metric("العملاء",a.length)+metric("الحملات",b.length)+metric("المحتوى",c.length)+metric("متابعات معلقة",d.filter(x=>x.status==="pending").length)+metric("محادثات مفتوحة",e.filter(x=>x.status==="open").length)+'</div><div class="card"><h2>مساحة العمل</h2><p class="muted">اختر القسم من القائمة الجانبية لإدارة بيانات المتجر الحالي. جميع البيانات مرتبطة بالمتجر المحدد.</p><span class="pill">'+esc(companyName)+'</span></div>';return;}
+if(page==="leads"){const rows=await getRows("leads");v.innerHTML='<div class="layout">'+formCard("إضافة عميل",field("اسم العميل","name","text",true)+field("رقم الهاتف","phone","tel",true)+field("البريد الإلكتروني","email","email")+field("المصدر","source")+field("ملاحظات","notes","textarea")+selectField("حالة العميل","status",[["new","جديد"],["contacted","تم التواصل"],["qualified","مؤهل"],["proposal","عرض سعر"],["won","تم البيع"],["lost","خسارة"]]))+'<div><h2>قائمة العملاء ('+rows.length+')</h2>'+tableHTML([["الاسم",r=>r.full_name],["الهاتف",r=>r.phone],["البريد",r=>r.email],["المصدر",r=>r.source],["الحالة",r=>r.status],["تاريخ الإضافة",r=>new Date(r.created_at).toLocaleDateString("ar-EG")]],rows)+'</div></div>';bindForm(saveLead);return;}
+if(page==="campaigns"){const rows=await getRows("campaigns");v.innerHTML='<div class="layout">'+formCard("إنشاء حملة",field("اسم الحملة","name","text",true)+field("الهدف","objective")+field("المنصة","platform")+field("الجمهور المستهدف","target_audience")+field("الميزانية","budget","number")+selectField("الحالة","status",[["draft","مسودة"],["planned","مخططة"],["active","نشطة"],["paused","متوقفة"],["completed","مكتملة"]]))+'<div><h2>الحملات ('+rows.length+')</h2>'+tableHTML([["الحملة",r=>r.name],["الهدف",r=>r.objective],["المنصة",r=>r.platform],["الميزانية",r=>r.budget],["الحالة",r=>r.status]],rows)+'</div></div>';bindForm(saveCampaign);return;}
+if(page==="content"){const rows=await getRows("content_items");v.innerHTML='<div class="layout">'+formCard("إضافة محتوى",field("العنوان","title","text",true)+field("النص","body","textarea")+selectField("نوع المحتوى","content_type",[["post","منشور"],["story","قصة"],["reel","ريلز"],["video","فيديو"],["article","مقال"]])+field("المنصة","platform")+selectField("الحالة","status",[["draft","مسودة"],["pending_approval","بانتظار الموافقة"],["approved","معتمد"],["scheduled","مجدول"],["published","منشور"],["rejected","مرفوض"]]))+'<div><h2>المحتوى ('+rows.length+')</h2>'+tableHTML([["العنوان",r=>r.title],["النوع",r=>r.content_type],["المنصة",r=>r.platform],["الحالة",r=>r.status],["تاريخ الإنشاء",r=>new Date(r.created_at).toLocaleDateString("ar-EG")]],rows)+'</div></div>';bindForm(saveContent);return;}
+if(page==="followups"){const rows=await getRows("followups");v.innerHTML='<div class="layout">'+formCard("إضافة متابعة",field("عنوان المتابعة","title","text",true)+field("التفاصيل","description","textarea")+field("موعد المتابعة","due_at","datetime-local")+selectField("الحالة","status",[["pending","معلقة"],["completed","مكتملة"],["cancelled","ملغاة"]]))+'<div><h2>المتابعات ('+rows.length+')</h2>'+tableHTML([["العنوان",r=>r.title],["التفاصيل",r=>r.description],["الموعد",r=>r.due_at?new Date(r.due_at).toLocaleString("ar-EG"):"—"],["الحالة",r=>r.status]],rows)+'</div></div>';bindForm(saveFollowup);return;}
+if(page==="inbox"){const rows=await getRows("conversations");v.innerHTML='<div class="card"><h2>المحادثات</h2><p class="muted">تظهر هنا المحادثات المرتبطة بالشركة عند وصولها من قنوات الربط.</p>'+tableHTML([["القناة",r=>r.channel],["الحالة",r=>r.status],["المعرف الخارجي",r=>r.external_id],["تاريخ الإنشاء",r=>new Date(r.created_at).toLocaleString("ar-EG")]],rows)+'</div>';return;}
+if(page==="automations"){const rows=await getRows("automation_logs");v.innerHTML='<div class="card"><h2>سجل تنفيذ الأتمتة</h2>'+tableHTML([["سير العمل",r=>r.workflow_name],["الحالة",r=>r.status],["رقم التنفيذ",r=>r.execution_id],["التفاصيل",r=>JSON.stringify(r.details||{})],["التاريخ",r=>new Date(r.created_at).toLocaleString("ar-EG")]],rows)+'</div>';return;}
+}catch(e){v.innerHTML='<div class="card">تعذر تحميل البيانات: '+esc(e.message)+'</div>';}}
+function metric(t,n){return '<div class="card"><div class="muted">'+t+'</div><div class="metric">'+n+'</div></div>';}
+function companyPanel(){return '<div class="layout"><form class="formcard" id="companyForm"><h2>إضافة متجر جديد</h2>'+field("اسم المتجر","name","text",true)+field("نشاط المتجر","industry")+'<button style="width:100%;margin-top:12px">إضافة المتجر</button></form><div class="card"><h2>المتجر الحالي</h2><p>'+esc(companyName||"لا توجد شركة مختارة")+'</p><p class="muted">اختر المتجر من القائمة بالأعلى لإدارة بياناته بشكل منفصل.</p></div></div>';}
+async function createCompany(e){e.preventDefault();const f=new FormData(e.target);say("جاري إضافة المتجر...");const {error}=await db.rpc("create_company",{p_name:f.get("name"),p_industry:f.get("industry")||"storefront"});if(error){say(error.message);return;}say("تمت إضافة المتجر");await loadCompanies();}
+function bindForm(fn){const f=$("dataForm");if(f)f.addEventListener("submit",fn);}
+async function saveLead(e){e.preventDefault();const f=new FormData(e.target),{data,error}=await db.auth.getSession();if(error||!data.session){say("انتهت الجلسة، سجل الدخول مجدداً");return;}const btn=e.target.querySelector("button");btn.disabled=true;say("جاري حفظ العميل عبر n8n...");try{const res=await fetch(N8N_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+data.session.access_token},body:JSON.stringify({company_id:companyId,name:f.get("name"),phone:f.get("phone"),email:f.get("email"),source:f.get("source")||"Website",notes:f.get("notes"),status:f.get("status")})});let j={};try{j=await res.json()}catch(_){}if(!res.ok||j.success===false)throw Error(j.message||j.error||("HTTP "+res.status));say("تم حفظ العميل بنجاح");await render();}catch(err){say("تعذر الحفظ: "+err.message);}finally{btn.disabled=false;}}
+async function insertRow(table,obj){const {error}=await db.from(table).insert({...obj,company_id:companyId});if(error)throw error;say("تم الحفظ بنجاح");await render();}
+async function formInsert(e,table,mapper){e.preventDefault();const f=new FormData(e.target),o=mapper(f);try{await insertRow(table,o);}catch(err){say("تعذر الحفظ: "+err.message);}}
+function saveCampaign(e){return formInsert(e,"campaigns",f=>({name:f.get("name"),objective:f.get("objective"),platform:f.get("platform"),target_audience:f.get("target_audience"),budget:Number(f.get("budget")||0),status:f.get("status")}));}
+function saveContent(e){return formInsert(e,"content_items",f=>({title:f.get("title"),body:f.get("body"),content_type:f.get("content_type"),platform:f.get("platform"),status:f.get("status")}));}
+function saveFollowup(e){return formInsert(e,"followups",f=>({title:f.get("title"),description:f.get("description"),due_at:f.get("due_at")?new Date(f.get("due_at")).toISOString():null,status:f.get("status")}));}
+(async()=>{const {data}=await db.auth.getSession();if(data.session)await boot(data.session.user);})();
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(err=>console.warn("PWA service worker:",err)));}</script></body></html>
