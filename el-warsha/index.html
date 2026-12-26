@@ -33,13 +33,45 @@ footer{padding:55px 0 25px;border-top:1px solid var(--line)}.foot{display:flex;j
 @media(max-width:900px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:70px;text-align:center}.hero .eyebrow,.heroactions,.micro{justify-content:center}.hero p{margin-inline:auto}.stage{height:440px;grid-row:1}.hero-copy{grid-row:2}.hero:before{left:50%;translate:-50% 0;top:0}.categories,.products{grid-template-columns:repeat(2,1fr)}.servicegrid{grid-template-columns:1fr 1fr}.repair{gap:25px}.booking{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}}
 @media(max-width:560px){.wrap{width:calc(100% - 28px)}.nav{height:66px}.brand{font-size:20px}.navtools .cta{display:none}.hero{min-height:0;padding:25px 0 60px}.stage{height:350px}.phone3d{transform:scale(.78)}.halo{width:300px;height:300px}.tag-a{right:-4px}.tag-b{left:-4px}.hero-copy h1{font-size:47px;letter-spacing:-2px}.hero p{font-size:12px}.micro{gap:17px}.micro b{font-size:18px}section{padding:70px 0}.categories{gap:9px}.cat{padding:15px;min-height:130px}.cat h3{font-size:12px}.products{gap:9px}.productvisual{height:190px}.mini-phone{transform:scale(.78) rotate(-9deg)}.pinfo{padding:12px}.pinfo h3{font-size:11px}.price{font-size:15px}.servicegrid{grid-template-columns:1fr}.repair{grid-template-columns:1fr}.repair-art{min-height:280px}.repair-art .gear{font-size:130px}.booking{padding:24px 18px}.booking h2{font-size:27px}.booking form{grid-template-columns:1fr}.booking textarea,.booking button{grid-column:auto}.foot{flex-direction:column}.footlinks{flex-wrap:wrap}.copy{gap:12px;flex-direction:column}.sectionhead p{margin:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* EL WARSHA identity refresh — suspended illuminated Arabic lettering */
+.brand{position:relative;gap:12px}
+.brand .word{position:relative;padding-top:17px;filter:drop-shadow(0 0 10px #e8b84b22)}
+.brand .word:before{content:"";position:absolute;top:-13px;right:13%;width:1px;height:25px;background:linear-gradient(#e6bd69,#e6bd6960)}
+.brand .word:after{content:"";position:absolute;top:-13px;left:18%;width:1px;height:25px;background:linear-gradient(#e6bd69,#e6bd6960)}
+.brand .bulb{--lime:#f5c45f;filter:drop-shadow(0 0 11px #ffc45b);transform:translateY(-5px) scale(1.12)}
+.brand .bulb:before{border-color:#f5c45f;background:#ffc45b35;box-shadow:0 0 22px #ffc45b,0 0 45px #ff9d3850}
+.brand .bulb:after{border-color:#f5c45f}
+@keyframes flicker{0%,3%,6%,9%,100%{opacity:1;filter:drop-shadow(0 0 12px #ffc45b)}4%,7%{opacity:.12;filter:none}5%,8%{opacity:.75;filter:drop-shadow(0 0 18px #ffc45b)}}
+.stage{background:radial-gradient(ellipse at 50% 80%,#e5a83b12,transparent 54%);border-radius:34px}
+.stage:before{content:"";position:absolute;inset:8% 2% 4%;background:url('assets/hero-lab.svg') center/contain no-repeat;opacity:.56;mix-blend-mode:screen;pointer-events:none}
+.phone3d{z-index:2}
+.halo{border-color:#d5a64a45;box-shadow:0 0 100px #d9a84b18,inset 0 0 90px #d9a84b12}
+.halo:before{border-color:#43bce055}
+.float-tag{border-color:#d8b15b44;box-shadow:0 15px 40px #0007,0 0 22px #d7a64b10}
+.float-tag b{color:#f4c66c}
+.ticker{background:linear-gradient(90deg,#0b111b,#151a20,#0b111b)}
+.cat{background:linear-gradient(145deg,#172332,#101722);min-height:166px}
+.cat .emoji{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#253b4c,#131e2a);box-shadow:inset 0 0 0 1px #ffffff12}
+.productvisual{background:radial-gradient(circle at 50% 40%,#35414c,#141b24 62%,#0e141d)}
+.productvisual:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff08,transparent 42%,#e7b84a08);pointer-events:none}
+.service{background:linear-gradient(145deg,#172535,#101923);min-height:250px}
+.service .sicon{display:grid;place-items:center;width:58px;height:58px;border:1px solid #e0b45a44;border-radius:18px;background:linear-gradient(145deg,#d9a94a22,#43e4df10);filter:drop-shadow(0 0 12px #e0b45a18)}
+.repair-art{background:url('assets/hero-lab.svg') center/cover no-repeat,radial-gradient(circle at 50% 40%,#263b45,#101923 65%);isolation:isolate}
+.repair-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080b12b8,transparent 65%);z-index:-1}
+.booking{background:linear-gradient(120deg,#f4c65f,#d9ff76);box-shadow:0 24px 65px #d9a84b20}
+.booking button{background:#111b29;color:#f5c45f}
+.cta{background:linear-gradient(115deg,#f2c15b,#ffe49b);color:#15120b;box-shadow:0 8px 28px #e6b54a28}
+.cta:hover{box-shadow:0 12px 34px #e6b54a45}
+@media(max-width:560px){.stage:before{inset:4% -4% 0;opacity:.45}.brand .word{padding-top:14px}.cat{min-height:145px}}
+
 </style>
 </head>
 <body><div class="noise"></div><div class="topline"></div>
 <header><div class="wrap nav"><a class="brand" href="#"><span class="word">الورشة<span class="bulb"></span></span><span><small>EL WARSHA</small></span></a><nav class="navlinks"><a href="#phones">الموبايلات</a><a href="#categories">الأقسام</a><a href="#services">الصيانة والسوفت</a><a href="#booking">احجز صيانة</a></nav><div class="navtools"><button class="iconbtn" aria-label="المفضلة">♡</button><button class="iconbtn" aria-label="السلة" onclick="toast('السلة التجريبية — هنربطها بلوحة المتجر')">⌑<span class="count" id="cartCount">0</span></button><a class="cta" href="#booking">اطلب خدمتك ↗</a></div></div></header>
 <main>
 <div class="wrap hero"><div class="hero-copy"><div class="eyebrow">YOUR DEVICE. OUR WORKSHOP.</div><h1>مش مجرد<br><span class="outline">موبايل.</span><br>دي حكاية جهاز.</h1><p>من أحدث الموبايلات والإكسسوارات، لأدق صيانة وأعقد سوفت وير. خبرة الورشة في كل تفصيلة — من أول لمسة لحد ما جهازك يرجع زي الجديد.</p><div class="heroactions"><a class="cta" href="#phones">اكتشف الأجهزة <span>↙</span></a><a class="ghost" href="#services">خدمات الورشة</a></div><div class="micro"><div><b>01</b> أجهزة أصلية</div><div><b>02</b> صيانة باحتراف</div><div><b>03</b> دعم مستمر</div></div></div>
-<div class="stage"><div class="halo"></div><div class="orbit-dot"></div><div class="phone3d"><div class="phone-front"><div class="dynamic"></div><div class="wall"></div><div class="screen-glow"></div></div><div class="phone-back"><div class="cam"><i class="lens"></i><i class="lens"></i><i class="lens"></i><i class="lens"></i></div><div class="backlogo">EL WARSHA</div></div></div><div class="float-tag tag-a"><b>360° EXPERIENCE</b>شوف الجهاز من كل زاوية</div><div class="float-tag tag-b"><b>REPAIR LAB</b>صيانة وسوفت وير</div></div></div>
+<div class="stage" aria-label="مشهد الورشة التقني"><div class="halo"></div><div class="orbit-dot"></div><div class="phone3d"><div class="phone-front"><div class="dynamic"></div><div class="wall"></div><div class="screen-glow"></div></div><div class="phone-back"><div class="cam"><i class="lens"></i><i class="lens"></i><i class="lens"></i><i class="lens"></i></div><div class="backlogo">EL WARSHA</div></div></div><div class="float-tag tag-a"><b>360° EXPERIENCE</b>شوف الجهاز من كل زاوية</div><div class="float-tag tag-b"><b>REPAIR LAB</b>صيانة وسوفت وير</div></div></div>
 <div class="ticker"><div class="ticker-track"><span><strong>SMARTPHONES</strong> — ACCESSORIES — REPAIR LAB — SOFTWARE — <strong>SMARTPHONES</strong> — ACCESSORIES — REPAIR LAB — SOFTWARE —</span><span><strong>SMARTPHONES</strong> — ACCESSORIES — REPAIR LAB — SOFTWARE — <strong>SMARTPHONES</strong> — ACCESSORIES — REPAIR LAB — SOFTWARE —</span></div></div>
 <section id="categories"><div class="wrap"><div class="sectionhead reveal"><div><div class="kicker">EXPLORE THE WORKSHOP</div><h2>كل اللي جهازك محتاجه.</h2></div><p>اختار القسم اللي بتدور عليه، وسيب الباقي علينا.</p></div><div class="categories"><a class="cat reveal" href="#phones"><div class="emoji">📱</div><h3>موبايلات</h3><p>أحدث الأجهزة والموديلات</p></a><a class="cat reveal" href="#phones"><div class="emoji">🎧</div><h3>إكسسوارات</h3><p>كل تفصيلة تكمل تجربتك</p></a><a class="cat reveal" href="#services"><div class="emoji">🛠️</div><h3>صيانة</h3><p>تشخيص وإصلاح باحتراف</p></a><a class="cat reveal" href="#services"><div class="emoji">💻</div><h3>سوفت وير</h3><p>حلول وبرمجة وتحديثات</p></a></div></div></section>
 <section id="phones"><div class="wrap"><div class="sectionhead reveal"><div><div class="kicker">THE DEVICE WALL</div><h2>اختار جهازك الجاي.</h2></div><p>عرض تجريبي لتصميم المنتجات — هنستبدل النماذج بمنتجاتك وأسعارك الفعلية.</p></div><div class="filters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="flagship">Flagship</button><button class="filter" data-filter="mid">Mid-range</button><button class="filter" data-filter="accessory">إكسسوارات</button></div><div class="products" id="productGrid">
