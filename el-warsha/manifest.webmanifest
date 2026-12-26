@@ -1,1 +1,27 @@
-{"name": "الورشة", "short_name": "الورشة", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#070b14", "theme_color": "#070b14", "lang": "ar", "dir": "rtl", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
+{
+  "id": "https://asemitqan-cell.github.io/smart-growth-os-5./el-warsha/",
+  "name": "الورشة - موبايلات وصيانة وسوفت وير",
+  "short_name": "الورشة",
+  "description": "الورشة لخدمات الموبايلات والصيانة والسوفت وير",
+  "start_url": "https://asemitqan-cell.github.io/smart-growth-os-5./el-warsha/index.html",
+  "scope": "https://asemitqan-cell.github.io/smart-growth-os-5./el-warsha/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "https://asemitqan-cell.github.io/smart-growth-os-5./el-warsha/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://asemitqan-cell.github.io/smart-growth-os-5./el-warsha/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
