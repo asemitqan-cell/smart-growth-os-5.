@@ -4,8 +4,9 @@
 
 ## روابط النظام
 
-- الموقع الرئيسي: https://asemitqan-cell.github.io/smart-growth-os-5./
-- مركز إدارة المشاريع والاشتراكات: https://asemitqan-cell.github.io/smart-growth-os-5./operations.html
+- الصفحة الافتراضية عند فتح Smart Growth OS (مربط آل يعقوب): https://asemitqan-cell.github.io/smart-growth-os-5./
+- مربط آل يعقوب مباشرة: https://asemitqan-cell.github.io/smart-growth-os-5./index.html
+- مركز إدارة المشاريع والاشتراكات (دخول منفصل عند الحاجة): https://asemitqan-cell.github.io/smart-growth-os-5./operations.html
 - مستودع GitHub: https://github.com/asemitqan-cell/smart-growth-os-5.
 
 ## المتاجر الحالية
