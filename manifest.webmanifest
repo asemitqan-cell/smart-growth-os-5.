@@ -1,11 +1,11 @@
 {
-  "id": "./",
+  "id": "./marketing.html",
   "name": "Smart Growth OS",
   "short_name": "Smart Growth",
   "description": "منظومة إدارة التسويق والمبيعات الذكية",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./",
+  "start_url": "./marketing.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
