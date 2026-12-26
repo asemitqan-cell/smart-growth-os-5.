@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <title>الورشة | موبايلات وصيانة وسوفت وير</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080b12"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./assets/icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070b14;--card:#111a2b;--ink:#eef2fa;--or:#ffb02e;--yl:#ffb02e;--deep:#070b14;--blue:#2aa8ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -160,57 +159,6 @@ html,body{overflow-x:clip;max-width:100%}
 .fixgrid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}.fixgrid>*{min-width:0}
 @media(max-width:600px){h2{font-size:clamp(1.3rem,6.6vw,2rem)}section,footer{padding-inline:14px}.ctr .row{flex-wrap:nowrap;gap:6px}.ctr .row .btn{padding:9px 14px;font-size:.85rem;white-space:nowrap}}
 
-/* Layout and PWA polish */
-:root{scrollbar-gutter:stable}
-body{min-width:320px}
-nav{padding-inline:clamp(12px,4vw,32px);min-height:64px}
-nav .brand img{max-width:min(44vw,180px);object-fit:contain}
-#burger{flex:0 0 auto}
-.shop{min-height:calc(100svh - 64px);display:flex;align-items:center;padding:clamp(20px,4vw,44px) clamp(12px,4vw,28px) 34px}
-.top{width:min(1120px,100%);grid-template-columns:minmax(0,1fr) clamp(112px,19vw,190px);gap:clamp(12px,3vw,32px)}
-#sign{width:100%;height:auto;max-height:54vh;object-fit:contain}
-.top .mob{min-height:clamp(210px,34vw,340px);padding:24px 8px 12px}
-.under{width:100%;text-align:center}
-.tag{margin:12px auto 18px;max-width:max-content}
-section{width:100%;max-width:1120px;margin-inline:auto;padding:clamp(34px,5vw,64px) clamp(14px,3vw,28px)}
-#phones .ring-wrap{height:clamp(280px,42vw,400px)}
-#ring{transform-origin:center}
-.goods{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
-.goods article{min-width:0}
-footer{padding:42px 16px calc(42px + env(safe-area-inset-bottom))}
-.pwa-install{display:none;margin:14px auto 0;background:linear-gradient(135deg,#ffca62,#ff9e20);color:#17120a;border:0;border-radius:999px;padding:11px 22px;font:700 1rem Cairo,sans-serif;box-shadow:0 8px 24px #ffae2d44;cursor:pointer}
-.pwa-hint{display:none;max-width:520px;margin:10px auto 0;padding:10px 14px;background:#111a2b;border:1px solid #ffb02e66;border-radius:14px;font-size:.88rem}
-.intro-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.17;pointer-events:none;z-index:0;mask-image:linear-gradient(to bottom,#000 0%,transparent 92%)}
-.shop>.top{z-index:1}
-@media(max-width:700px){
- nav{gap:8px;padding:8px 12px}
- nav .brand img{height:40px;max-width:58vw}
- .shop{min-height:auto;padding:22px 12px 30px}
- .top{grid-template-columns:minmax(0,1fr) 104px;gap:10px}
- #sign{max-height:none}
- .top .mob{min-height:210px;border-radius:19px;padding:22px 4px 8px;gap:7px}
- .mob>a,.find.sm{white-space:normal;line-height:1.35;font-size:.72rem;padding:5px 2px}
- .under{margin-top:4px}
- .net{max-width:360px}
- .net b{width:42px;height:42px}
- .net a{font-size:.72rem}
- section{padding:34px 14px}
- .fixgrid{grid-template-columns:1fr}
- .stage{height:300px}
- .ctr .row{flex-wrap:wrap}
- .ctr .row .btn{white-space:normal}
- .ring-wrap{height:310px}
- .goods{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .goods article{padding:10px}
- h2{max-width:100%;overflow-wrap:anywhere}
- .pwa-install{width:min(100%,320px)}
-}
-@media(max-width:370px){
- .top{grid-template-columns:minmax(0,1fr) 88px}
- .top .mob{min-height:190px}
- .logo{font-size:1.5rem}
-}
-
 </style>
 </head>
 <body>
@@ -220,9 +168,9 @@ footer{padding:42px 16px calc(42px + env(safe-area-inset-bottom))}
 <button data-c="calm">إيقاف الحركة</button><button data-c="light">الوضع الفاتح</button><button data-c="big">تكبير الخط</button><button data-c="nowire">إخفاء خطوط الخلفية</button><button id="share">مشاركة الموقع</button><a class="wa" data-msg="أهلًا">كلمنا واتساب</a>
 <p>ميدان سرور - دمياط<br>يوميًا من 10 ص لـ 12 بالليل</p></div></div></div>
 <dialog id="dlg"><input id="q" type="search" placeholder="بتدور على إيه؟" aria-label="بحث"><div id="res"></div><button id="x">إغلاق</button></dialog>
-<header class="shop" id="top"><img class="intro-scene" src="./assets/intro-scene.webp" alt="" fetchpriority="high">
+<header class="shop" id="top">
 <div class="top"><div><canvas id="sign" width="900" height="569" role="img" aria-label="الورشة"></canvas>
-</div><div class="pod"><div class="mob"><button class="find sm">🔍 بحث</button><a href="#phones">📱 موبايلات</a><a href="#store">🎧 إكسسوارات</a><a href="#fix">⚙️ صيانة</a><a href="#soft">💻 سوفت وير</a><a href="#faq">❓ أسئلة شائعة</a></div><div class="base"></div></div><div class="under"><button class="find big">🔍<span id="type"></span><b>بحث</b></button><p class="tag">في خدمة موبايلك</p><button id="installApp" class="pwa-install" type="button">⬇️ تثبيت تطبيق الورشة</button><p id="installHint" class="pwa-hint"></p><div class="net"><svg id="tree" viewBox="0 0 400 90" aria-hidden="true"></svg><div><a href="#phones"><b>🔥</b>العروض</a><a href="#store"><b>🛒</b>المنتجات</a><a href="#fix"><b>🔧</b>الصيانة</a><a href="#soft"><b>💾</b>سوفت وير</a></div></div></div></div>
+</div><div class="pod"><div class="mob"><button class="find sm">🔍 بحث</button><a href="#phones">📱 موبايلات</a><a href="#store">🎧 إكسسوارات</a><a href="#fix">⚙️ صيانة</a><a href="#soft">💻 سوفت وير</a><a href="#faq">❓ أسئلة شائعة</a></div><div class="base"></div></div><div class="under"><button class="find big">🔍<span id="type"></span><b>بحث</b></button><p class="tag">في خدمة موبايلك</p><div class="net"><svg id="tree" viewBox="0 0 400 90" aria-hidden="true"></svg><div><a href="#phones"><b>🔥</b>العروض</a><a href="#store"><b>🛒</b>المنتجات</a><a href="#fix"><b>🔧</b>الصيانة</a><a href="#soft"><b>💾</b>سوفت وير</a></div></div></div></div>
 </header>
 <section id="phones" class="ctr">
 <h2>المعروضات</h2>
@@ -364,44 +312,6 @@ document.querySelectorAll(".find").forEach(b=>b.onclick=()=>{$("q").value="";fin
 $("q").oninput=find;$("x").onclick=()=>$("dlg").close();
 const W=["تغيير شاشة","بطارية أصلية","موبايل وقع في المية","سماعات بلوتوث","سوفت وير وتفليش"];let wi=0,n=0;
 setInterval(()=>{const w=W[wi];if(still){$("type").textContent=W[0];return}n++;$("type").textContent=w.slice(0,n);if(n>w.length+12){n=0;wi=(wi+1)%W.length}},110);
-
-/* Progressive Web App: install prompt + offline worker */
-let installPrompt=null;
-const installBtn=$("installApp"),installHint=$("installHint");
-function showInstallHint(message){if(installHint){installHint.textContent=message;installHint.style.display="block"}}
-if(installBtn)installBtn.style.display="inline-block";
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js",{scope:"./"}).then(reg=>{
-   reg.update().catch(()=>{});
-  }).catch(err=>console.warn("Service worker registration failed",err));
- });
-}
-window.addEventListener("beforeinstallprompt",e=>{
- e.preventDefault();installPrompt=e;
- if(installBtn)installBtn.style.display="inline-block";
-});
-if(installBtn){
- installBtn.addEventListener("click",async()=>{
-  if(installPrompt){
-   installPrompt.prompt();
-   const choice=await installPrompt.userChoice;
-   installPrompt=null;
-   if(choice&&choice.outcome==="accepted")installBtn.textContent="✓ تم طلب التثبيت";
-   else showInstallHint("تقدر تثبت الموقع لاحقًا من قائمة المتصفح.");
-  }else{
-   showInstallHint(/iphone|ipad|ipod/i.test(navigator.userAgent)
-    ?"على iPhone: اضغط مشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية»."
-    :"من قائمة المتصفح ⋮ اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».");
-  }
- });
-}
-window.addEventListener("appinstalled",()=>{
- if(installBtn){installBtn.textContent="✓ التطبيق اتثبت";installBtn.style.display="inline-block"}
-});
-if(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone){
- if(installBtn){installBtn.textContent="✓ الورشة مثبتة على جهازك";installBtn.style.display="inline-block";installBtn.disabled=true}
-}
 
 </script>
 </body>
