@@ -1,9 +1,11 @@
-const CACHE_NAME = "el-warsha-v5";
+const CACHE_NAME = "el-warsha-v6";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/icon.svg",
+  "./assets/warsha-icon-192.png",
+  "./assets/warsha-icon-512.png",
   "./assets/logo-hanging.svg",
   "./assets/hero-lab.svg",
   "./assets/intro-scene.webp"
