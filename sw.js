@@ -1,10 +1,12 @@
-const CACHE_NAME = "smart-growth-shell-v1";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./logo.svg"];
+const CACHE_NAME = "smart-growth-shell-v2";
+const APP_SHELL = ["./marketing.html", "./manifest.webmanifest", "./logo.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(
+    keys.filter(key => key.startsWith("smart-growth-shell-") && key !== CACHE_NAME).map(key => caches.delete(key))
+  )).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", event => {
   const request = event.request;
@@ -12,10 +14,17 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
   if (request.mode === "navigate") {
     event.respondWith(fetch(request).then(response => {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      }
       return response;
-    }).catch(() => caches.match("./index.html")));
+    }).catch(async () => {
+      const cached = await caches.match(request);
+      if (cached) return cached;
+      if (url.pathname.endsWith("/marketing.html")) return caches.match("./marketing.html");
+      return caches.match("./marketing.html");
+    }));
     return;
   }
   event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
