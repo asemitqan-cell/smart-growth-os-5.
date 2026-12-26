@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <title>الورشة | موبايلات وصيانة وسوفت وير</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#080b12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الورشة">
+<link rel="apple-touch-icon" href="./assets/icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070b14;--card:#111a2b;--ink:#eef2fa;--or:#ffb02e;--yl:#ffb02e;--deep:#070b14;--blue:#2aa8ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -313,6 +318,13 @@ $("q").oninput=find;$("x").onclick=()=>$("dlg").close();
 const W=["تغيير شاشة","بطارية أصلية","موبايل وقع في المية","سماعات بلوتوث","سوفت وير وتفليش"];let wi=0,n=0;
 setInterval(()=>{const w=W[wi];if(still){$("type").textContent=W[0];return}n++;$("type").textContent=w.slice(0,n);if(n>w.length+12){n=0;wi=(wi+1)%W.length}},110);
 
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(error => console.error("PWA registration failed:", error));
+  });
+}
 </script>
 </body>
 </html>
