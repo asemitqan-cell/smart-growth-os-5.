@@ -16,7 +16,7 @@
 <g filter="url(#neon)">
  <text x="380" y="195" text-anchor="middle" font-family="Alexandria,Arial,sans-serif" font-size="150" font-weight="800" fill="url(#tube)" stroke="#fff0bb" stroke-width="1.2" paint-order="stroke fill" direction="rtl" unicode-bidi="bidi-override">
   الورشة
-  <animate attributeName="opacity" values="1;1;.18;1;.82;.12;1;1" keyTimes="0;.38;.395;.415;.43;.445;.47;1" dur="6.8s" repeatCount="indefinite"/>
+  
  </text>
 </g>
 <!-- A single loose tube/letter connection deliberately flickers -->
